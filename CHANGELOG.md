@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **A new session finds where you are.** Ask in your own words ("let's do the prototype", "all the pages, so I can click through") and the agent runs that step's skill instead of building its own way: each skill's description now starts with how people ask for it, and the router says to find the stage from the files first. A design doc that lives on another branch (each cloud thread starts its own) is found there and brought over, instead of sending you back a step, and each step's ending names the branch its files are on.
 - **Always the live page, never a screenshot.** Every design step now shows you the page itself (the board, the canvas, the screen), never a picture of it. In a cloud session, where you can't open the agent's files, it makes the page one file (`bundle.mjs`, pictures written in) and publishes it as a private page, then gives you the link.
 - **One canvas for every step.** The identity's type pairings and palettes, the prototype's pages (desktop and phone) and the wordmark's marks now sit on the same canvas as the direction's screens, in named rows you click through, instead of picture sheets.
 - **It tells you what's next, and when to start fresh.** Each step writes your yes down when you give it, then ends with what is decided, the next step and why, and to start it in a new session, with what to type. When the next step needs files this session won't keep (a cloud session), it says so and goes on in the same one.

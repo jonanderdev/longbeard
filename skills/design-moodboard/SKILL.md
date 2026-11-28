@@ -1,9 +1,10 @@
 ---
 name: design-moodboard
 description: >
-  References for the look: reads their own board, or finds a pool they mark
-  like or no, and fills only gaps. Writes docs/design/design-moodboard.md.
-  Runs after the design brief, or when a key screen has no reference.
+  Use when they share references or a board, or ask for inspiration or
+  examples of a look. Reads their board, or finds a pool they mark like or
+  no, and fills only gaps. Writes docs/design/design-moodboard.md, after the
+  design brief, or when a key screen has no reference.
 ---
 
 # Design moodboard
@@ -14,9 +15,11 @@ description: >
 
 Writes `docs/design/design-moodboard.md` (committed: what the board says, never a source) and works in `.longbeard/design/moodboard/` (gitignored): `board.md`, one card per keep, `refs/` (the captures), the picker pages. It chooses no look and ranks nothing.
 
-**At every stop,** say what is new and the one question, in up to five lines: one line per option, nothing they already know. They look at the page itself (the board, the canvas, a screen), never a picture of it: its path where they can open this machine's files; where they cannot (a cloud session), `bundle.mjs <page> --out <one file>`, publish that as a private page if your agent can, and give the link. Pictures are for your own checks. Each yes is written to its doc when it is given, so the session can end at any stop. Open the first stop with where they are in the design (the steps done, this one, the ones after), what this step decides, and when it is done. An ask that belongs to another step (another page during the direction, a new colour during the prototype) is named as that step's: say so, and whether to finish this one first. **At the end,** say what is now decided, the next step and why, and to start it in a new session (the files carry it), with what to type; when the next step needs this working folder and the folder will not outlive the session (a cloud session), go on here and say why.
+**At every stop,** say what is new and the one question, in up to five lines: one line per option, nothing they already know. They look at the page itself (the board, the canvas, a screen), never a picture of it: its path where they can open this machine's files; where they cannot (a cloud session), `bundle.mjs <page> --out <one file>`, publish that as a private page if your agent can, and give the link. Pictures are for your own checks. Each yes is written to its doc when it is given, so the session can end at any stop. Open the first stop with where they are in the design (the steps done, this one, the ones after), what this step decides, and when it is done. An ask that belongs to another step (another page during the direction, a new colour during the prototype) is named as that step's: say so, and whether to finish this one first. **At the end,** say what is now decided, the next step and why, and to start it in a new session, with what to type; the files carry it once committed, so name their branch when a new session would not start on it; when the next step needs this working folder and the folder will not outlive the session (a cloud session), go on here and say why.
 
 ## Gate
+
+**Missing here is not missing:** before sending them back a step, look for the doc on the other branches (`git fetch`, then `git log --all --oneline -- docs/ DESIGN.md`), since a session often starts its own branch; bring what you find onto this one (`git checkout <branch> -- <path>`) and say from where.
 
 1. No `docs/design/design-brief.md` → `design-brief` first. Stop.
 2. Called for one piece (a menu, an empty state) → **One piece**, below.

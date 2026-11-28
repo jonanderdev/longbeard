@@ -1,10 +1,10 @@
 ---
 name: idea
 description: >
-  Turn an idea, or an existing repo, into docs/brief.md: what the product
-  is, for whom, its core flows, key screens and surface. Runs first, when a
-  repo has no brief, or when the product itself changes; a feature goes to
-  to-spec.
+  Use when they bring an idea for a product, or ask to start one. Turns it, or
+  an existing repo, into docs/brief.md: what the product is, for whom, its
+  core flows, key screens and surface. Runs first, when a repo has no brief,
+  or when the product itself changes; a feature goes to to-spec.
 ---
 
 # Idea

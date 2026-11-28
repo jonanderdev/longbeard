@@ -1,10 +1,10 @@
 ---
 name: design-check
 description: >
-  Checks a Figma frame, a built UI or the design docs against the design
-  rules and DESIGN.md, and reports; hard findings block, soft ones are
-  reported. Runs after each Figma screen, after implement-spec, or on the
-  docs.
+  Use when they ask to check or review a screen, a Figma frame, the build or
+  the design docs against the design. Checks against the design rules and
+  DESIGN.md, and reports; hard findings block, soft ones are reported. Runs
+  after each Figma screen, after implement-spec, or on the docs.
 ---
 
 # design-check
