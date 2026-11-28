@@ -84,7 +84,7 @@ What the Design stage adds: an art director's process, built on references you c
 
 ## You need
 
-- Node 18+ for the installer; Node 22+ and Chrome for the design skills' screenshots.
+- Node 18+ for the installer; Node 22+ and Chrome for the design skills' pages and checks.
 - The Figma connection in your agent, for a project with a UI.
 
 ## Install
