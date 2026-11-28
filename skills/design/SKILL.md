@@ -1,9 +1,10 @@
 ---
 name: design
 description: >
-  The way into the design-* skills: reads the project and suggests the next
-  design skill, and why. Runs when a site, app or graphic brief has no
-  approved DESIGN.md, or when they ask what next on the look.
+  Use when they ask what's next on the look, to start or carry on the design,
+  or name a design step without its skill. Reads the project's files, on this
+  branch or others, and names the next design-* skill and why. Runs when a
+  site, app or graphic brief has no approved DESIGN.md.
 ---
 
 # Design
@@ -32,7 +33,7 @@ Each skill's top lines say what it **Needs**, **Uses if there** and **Writes**: 
 
 ## What to suggest
 
-Look at the repo; do not ask what is there. Read the design brief's `pace` first: at `quick`, skip what is marked optional and say so. Then say in up to four lines where the project stands and the one next step, with the reason.
+Look at the repo; do not ask what is there. **Missing here is not missing:** look for the doc on the other branches (`git fetch`, then `git log --all --oneline -- docs/ DESIGN.md`), since a session often starts its own branch; bring what you find onto this one (`git checkout <branch> -- <path>`) and say from where. Read the design brief's `pace` first: at `quick`, skip what is marked optional and say so. Then say in up to four lines where the project stands and the one next step, with the reason.
 
 1. No `docs/brief.md` → `idea`. The brief says no UI → nothing to design; say so.
 2. No `docs/design/design-brief.md` → `design-brief`.

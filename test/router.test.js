@@ -19,10 +19,10 @@ test("a project with a DESIGN.md is not sent to Design", () => {
   assert.match(generated.stdout, /^\| Design \| [^|]*no DESIGN\.md/m);
 });
 
-test("the router stays under 200 words", () => {
+test("the router stays under 200 words before add-ons", () => {
   const generated = spawnSync(process.execPath, [join(root, "bin/long-beard.js"), "router"], { encoding: "utf8" });
-  // Table pipes and separators are not words.
-  const words = generated.stdout.split(/[\s|]+/).filter((token) => /[\p{L}\p{N}]/u.test(token));
+  // Table pipes and separators are not words; the add-on offer is a line per add-on, outside the limit (docs/brief.md).
+  const words = generated.stdout.replace(/^Add-ons, offered once.*$/m, "").split(/[\s|]+/).filter((token) => /[\p{L}\p{N}]/u.test(token));
   assert.ok(words.length < 200, `${words.length} words`);
 });
 
