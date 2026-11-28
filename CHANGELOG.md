@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.16.0 — 2026-11-28
 
 - **Always the live page, never a screenshot.** Every design step now shows you the page itself (the board, the canvas, the screen), never a picture of it. In a cloud session, where you can't open the agent's files, it makes the page one file (`bundle.mjs`, pictures written in) and publishes it as a private page, then gives you the link.
 - **One canvas for every step.** The identity's type pairings and palettes, the prototype's pages (desktop and phone) and the wordmark's marks now sit on the same canvas as the direction's screens, in named rows you click through, instead of picture sheets.
@@ -11,6 +11,8 @@
 - **Kept across cloud sessions.** In a cloud session the chosen screen and approved pages are kept in `docs/design/prototype/`, with no reference left in them, so identity, prototype and Figma can start in a fresh session.
 - **A pool from many galleries.** The moodboard draws its candidates from every source that fits your brief, so no one gallery's taste sets what you pick from. `group.mjs` counts the rows per source and says when one gives over half.
 - **Another gallery for the moodboard:** ilovecreatives' Internet Gems, hand-picked sites browsed by category (portfolio, studio, food & beverage, shops and more), each naming the typefaces it uses. `sources.md` says how to read its cards.
+
+If you already ran `init`: run `npx longbeard update` to take the new design skills. The `AGENTS.md` block is unchanged. A direction or identity in progress keeps working.
 
 ## 0.15.0 — 2026-11-26
 
