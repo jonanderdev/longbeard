@@ -10,7 +10,7 @@ description: >
 # Design moodboard
 
 **Needs:** `docs/design/design-brief.md`  
-**Uses if there:** their own board (a Figma link, a folder, links)  
+**Uses if there:** their own board (a references folder such as a Taste export, a Figma link, a folder, links)  
 **Writes:** `docs/design/design-moodboard.md`
 
 Writes `docs/design/design-moodboard.md` (committed: what the board says, never a source) and works in `.longbeard/design/moodboard/` (gitignored): `board.md`, one card per keep, `refs/` (the captures), the picker pages. It chooses no look and ranks nothing.
@@ -23,7 +23,7 @@ Writes `docs/design/design-moodboard.md` (committed: what the board says, never 
 
 1. No `docs/design/design-brief.md` → `design-brief` first. Stop.
 2. Called for one piece (a menu, an empty state) → **One piece**, below.
-3. A board given in the design brief, or now → **Their board**.
+3. A board given in the design brief, or now, or a references folder (a `board.md` beside `refs/`, as a Taste export writes) → **Their board**.
 4. Otherwise → **Search**.
 
 A graphic (the brief's surface): read [graphic.md](references/graphic.md) first.
@@ -35,6 +35,8 @@ A graphic (the brief's surface): read [graphic.md](references/graphic.md) first.
 ## Their board
 
 Their board already holds their taste: it is the pool, with no search and no picker.
+
+**A references folder** ([references.md](references/references.md)): `check-refs.mjs <folder>` first, then copy its `board.md` and `refs/` into the working folder as they are. Its cards are already read: no capture, no Figma, their likes, leave-outs and stars kept. Go on to **Is it enough?**
 
 **Read it.** A folder: open every image. Links: capture each page. Figma, a section at a time:
 - `create_session` with the file key first. Over about 200 cards, ask once: the whole file, or one page or section?
@@ -57,11 +59,11 @@ A keep with a live link to a site or app gets its other screens as in **Search**
 
 **Keep every card that fits;** drop only what plainly fails (off-topic, broken, a duplicate) and say how many in one line. A poster, specimen, packaging or illustration is kept as `screen: no`.
 
-**Is it enough?** At least six screens; every key screen in the brief shown by at least one keep; when every keep is a screen, one far reference (print, signage, packaging; Fonts In Use has these, [sources.md](references/sources.md)); and, when the design brief's motion is present or leading, a keep that shows it moving (a card with `frames:`, or the site they pasted for its motion). All met: say so in one line. Otherwise say what it lacks in up to three lines:
+**Is it enough?** At least six screens; every key screen in the brief shown by at least one keep; when every keep is a screen, one far reference (print, signage, packaging; Fonts In Use has these, [sources.md](references/sources.md)); and, when the design brief's motion is present or leading, a keep that shows it moving (a card with `frames:`, or the site they pasted for its motion). All met: say so in one line. Otherwise say what it lacks in up to three lines. With Taste connected (its `taste_*` tools, or `npm run -s taste -- find` in its folder), look in their library first (`part=footer`, `kind=app`) and offer what it has:
 
 > Search for these, or go with what your board has?
 
-A gap: search only that, 20 to 60 candidates, one picker round. A motion gap is judged moving, never from a thumbnail: in the picker they open each candidate's link and watch it live, then like it with what moves that they like. Only a like is read, so the prototype can rebuild it: a live page from its code, a GIF or video from its own frames. Too thin: the full **Search**, their fits as seeds. "Go": what it lacks goes under `Missing`.
+A gap: search only that, 20 to 60 candidates, one picker round. With Taste connected, the candidates go into its To review inbox instead (`taste_inbox`, or `npm run -s taste -- inbox candidates.tsv`): they like or no them in the dashboard beside the rest of their library, and a fresh export brings the likes back as cards. A motion gap is judged moving, never from a thumbnail: in the picker they open each candidate's link and watch it live, then like it with what moves that they like. Only a like is read, so the prototype can rebuild it: a live page from its code, a GIF or video from its own frames. Too thin: the full **Search**, their fits as seeds. "Go": what it lacks goes under `Missing`.
 
 **Big boards.** Over about 60 keeps (not at `quick`), group them by eye so the board they choose from has headings: look at them on contact sheets (`contact-sheet.mjs`, never picture by picture), and give each card a `topic:` line naming its group for what is seen, in words a person outside design would use ("one huge word is the picture"). As many groups as there are looks; strays stay strays, and none is dropped. Their own board is never changed. Say the groups in one line each with the doc.
 

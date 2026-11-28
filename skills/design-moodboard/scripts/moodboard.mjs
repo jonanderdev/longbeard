@@ -6,7 +6,8 @@
 // layout is this file. It shows what we saw. It does not paint a brand.
 //
 // A card's fields in board.md: link, shot, frames (a folder that
-// capture.mjs --frames wrote, played on hover), topic (or part), pattern (or move), measured
+// capture.mjs --frames wrote, played on hover), topic (or part, or the first of parts, or kind),
+// move (or pattern, or tags), star, measured
 // (its traits from measure.mjs, shown small under the pattern), why, like (the
 // person's own words from the picker: what they like in it, and why; shown on
 // the card, put in its note until they change it, and the card starts liked),
@@ -190,7 +191,8 @@ for (const card of cards) {
   const seenName = (names.get(card.name) ?? 0) + 1;
   names.set(card.name, seenName);
   const markKey = seenName > 1 ? `${card.name} #${seenName}` : card.name;
-  const topic = topicOf(familyOf.get(card.name) || card.topic || card.part);
+  // A references folder (references.md) gives parts, many to a card: the first names its group.
+  const topic = topicOf(familyOf.get(card.name) || card.topic || card.part || (card.parts || "").split(/\s+/)[0] || card.kind);
   // A seed shared in chat has no URL, so its name is not a link.
   const url = (card.link || "").trim().split(/\s+/)[0];
   const name = /^https?:\/\//i.test(url)
@@ -198,7 +200,9 @@ for (const card of cards) {
     : `<span class="name">${esc(card.name)}</span>`;
   const like = (card.like || "").trim();
   const avoid = (card.avoid || "").trim();
-  const line = ((card.pattern || card.move) ? `<p class="line">${esc(card.pattern || card.move)}</p>` : "") + (card.measured ? `<p class="measured">${esc(card.measured)}</p>` : "") + (like ? `<p class="liked">You liked: ${esc(like)}</p>` : "") + (avoid ? `<p class="avoided">Leave out: ${esc(avoid)}</p>` : "");
+  const said = card.move || card.pattern || card.tags;
+  const star = /^(yes|true)$/i.test((card.star || "").trim()) ? `<p class="measured">Starred</p>` : "";
+  const line = (said ? `<p class="line">${esc(said)}</p>` : "") + star + (card.measured ? `<p class="measured">${esc(card.measured)}</p>` : "") + (like ? `<p class="liked">You liked: ${esc(like)}</p>` : "") + (avoid ? `<p class="avoided">Leave out: ${esc(avoid)}</p>` : "");
   // Other screens of the same product: "<part>: <shot>", each shown small with the card.
   const also = (card.also || [])
     .map((line) => {
