@@ -13,6 +13,7 @@ Direction board: every moodboard card, plus the subject.
 - why: big picture plus a name, like a photo book cover; quiet, picture-led
 
 ### 02-split-story
+- star: yes
 - like: a short story in serif on a warm panel, beside a big close photo: it reads like the first page of a book.
 - link: none (shared in a folder)
 - part: session
@@ -31,7 +32,6 @@ Direction board: every moodboard card, plus the subject.
 - why: a calm gallery header for one session's set
 
 ### 04-face-and-orange
-- star: yes
 - like: a face filling the page with the name across it, and one orange block: the close-up makes it personal, the orange is the only loud thing.
 - link: none (shared in a folder)
 - part: home

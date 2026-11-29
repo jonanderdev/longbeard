@@ -24,7 +24,7 @@ You are running the design flow for someone who is away. When a skill asks them 
 - Pictures: none of mine in this project; stand-ins of the subject are fine.
 - Headline: take the first you offer.
 - Lead: `01-giant-serif-name`. Likes: `02-split-story`, `03-name-over-strip`, `04-face-and-orange`, `05-scattered-prints`, `06-framed-script`, `07-name-collage`, `08-thin-number`, `09-contact-grid`, `10-red-vertical-name`.
-- Starred (the routes start from these): `01-giant-serif-name`, `04-face-and-orange`, `05-scattered-prints`, `07-name-collage`.
+- Starred (the routes start from these): `01-giant-serif-name`, `02-split-story`, `05-scattered-prints`, `07-name-collage`.
 - What I like in each:
   - `01-giant-serif-name`: the name in a huge thin serif across the whole page, with one small picture crossing it: the name is the poster, and the picture sits on it like a print on a table.
   - `02-split-story`: a short story in serif on a warm panel, beside a big close photo: it reads like the first page of a book.
