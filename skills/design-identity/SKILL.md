@@ -4,15 +4,15 @@ description: >
   Use when they ask to set the type, fonts or colours, to finish the design,
   or for a rebrand. Tunes them across every approved page from rendered
   options, then the identity board and DESIGN.md. Writes
-  docs/design/design-identity.md and DESIGN.md, after the pages.
+  docs/design/design-identity.md and DESIGN.md, after the direction's pages.
 ---
 
 # Design identity
 
-**Needs:** `docs/design/design-direction.md` with every page approved, and the concept pages in `docs/design/concepts/`  
+**Needs:** `docs/design/design-direction.md` with its pages approved, and the concept pages in `docs/design/concepts/`  
 **Writes:** `docs/design/design-identity.md`, `docs/design/design-identity.html`, `DESIGN.md`
 
-The pages were built in one look. This locks its type and colour across the whole set, as a studio signs them off: from what the pages were built with, with close alternatives rendered on the pages themselves. Every option comes from somewhere they can point to; you never invent a palette or pick a face by taste. Options live in `.longbeard/design/identity/`.
+The pages were built in one look. This locks its type and colour across them, and so across every page drawn later, as a studio signs them off: from what the pages were built with, with close alternatives rendered on the pages themselves. Every option comes from somewhere they can point to; you never invent a palette or pick a face by taste. Options live in `.longbeard/design/identity/`.
 
 If a `DESIGN.md` exists: an identity change goes in as an entry, never a rewrite. One they brought (no token tables) is theirs: ask before replacing it, and its faces and colours come first in every option row.
 

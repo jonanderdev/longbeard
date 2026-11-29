@@ -2,10 +2,11 @@
 name: design
 description: >
   Use when they want to design the look, share references, ask for
-  directions, options, the pages or a prototype of the design, or ask what's
+  directions, options, a new page or a prototype of the design, or ask what's
   next on it. Turns their references into three or four concepts drawn as pages,
-  then every key page of the one they pick. Writes
-  docs/design/design-direction.md and docs/design/concepts/.
+  and finishes the one they pick as the direction; later, each new page on its
+  own, in that direction. Writes docs/design/design-direction.md and
+  docs/design/concepts/.
 ---
 
 # Design
@@ -20,7 +21,7 @@ Concepts are drawings in HTML for deciding the design, never kept as the design.
 
 **A graphic** (a poster, a card, a social post): each concept is the piece itself, at its real size; it ends at the chosen one, exported with `capture.mjs`, and the graphics list of the rules applies.
 
-**Where they are.** `design-direction.md` with pages not approved: go on at **6**. `DESIGN.md` exists: design only a feature's new parts, on the pages around them. A site with no `DESIGN.md`: capture its pages first; they are the default the concepts move from. No design brief: offer `design-brief` once, and go on without it if they say no.
+**Where they are.** `design-direction.md` with pages not approved: go on at **6**. `DESIGN.md` exists: a new page, at **7**. A site with no `DESIGN.md`: capture its pages first; they are the default the concepts move from. No design brief: offer `design-brief` once, and go on without it if they say no.
 
 1. **Their references.** Read them where they are; a link: `capture.mjs <url> --out references/<name>.jpg` beside them, so a new session has it. Each `like:` and `avoid:` is their words; with none, ask what they like in each and why. Never search for references or pick them. Pictures of the subject: theirs, or stand-ins from `pictures.mjs "<query>"`, each marked `data-standin="picture"` (a fact the brief lacks: `data-standin="fact"`).
 2. **Understand each reference before you use it:** what they like and why, what they leave out. Then its goal (what it makes you feel) and its approach: the grid, the share of the screen each block takes, type sizes against the width, spacing, colour roles, faces (the closest free font), how pictures sit, how its small things are drawn: links, labels, rules, lists.
@@ -31,7 +32,8 @@ Concepts are drawings in HTML for deciding the design, never kept as the design.
    - **The first screen is the frame, as a system:** header, navigation, grid, type sizes, colour roles and spacing hold on every page; each page opens with its own job, never the first screen's hero again. A page carries only as much text as its base does.
    - **Look before you show.** Render every page and look at it. The floor holds (`screen-contrast.mjs`, `rules.mjs`): contrast, nothing a person must read or press cut off or hidden, no sideways scroll, labelled fields, visible focus. It never asks you to change the look: fix inside it, and a failing colour everywhere, never on one page.
 5. **Show the pages themselves:** paths, or in a cloud session `bundle.mjs <page> --out <file>` each, published as one private page. One line per concept: its base, the default it leaves, the brief line it serves best. Recommend by the brief, never your taste. They pick, graft ("1 with 3's header"), or ask for more. On a pick, write `design-direction.md`.
-6. **The pages.** Every key page of the brief, drawn from the chosen concept in `docs/design/concepts/` (committed only so a new session has them until Figma), linked as a site: real content, every width down to 390, the states a person meets. All load one `look.css` with faces and colours as custom properties. Before showing a page, `design-check` page mode, and fix what you agree with. Mark each approved on their yes. All approved: `design-identity` (type, colour, `DESIGN.md`), best in a new session.
+6. **Finish the direction, quickly.** A studio signs off a direction on a few pages, never the whole site. Finish only the chosen concept's pages (the first screen, its phone page, the key page) in `docs/design/concepts/` (committed only so a new session has them until Figma), linked: real content, every width down to 390, the states a person meets on them. All load one `look.css` with faces and colours as custom properties. Before showing a page, `design-check` page mode, and fix what you agree with. Mark each approved on their yes. All approved: `design-identity` (type, colour, `DESIGN.md`). The direction ends there; the rest of the site waits for 7.
+7. **A new page, later.** When a feature needs a page, or they ask for one: draw that page only, from `DESIGN.md` and the pages around it, the same way (real content, every width, its states, `design-check`, approved on their yes), and add its row to the Pages table. A component or token it adds goes into `DESIGN.md` as an entry. A page far from anything their references and pages show: ask for references for it (from Taste if they use it), read them as in 1 and 2, and take only their layout and details, never a new style.
 
 ```markdown
 # Direction: <product>

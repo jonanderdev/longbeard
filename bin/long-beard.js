@@ -732,7 +732,7 @@ function generateRouter(items, manifest = curated(), shape = "full") {
   // A shape says its own two paragraphs: the whole pipeline's name stages and skills it may not have.
   const notes = shapeDef(manifest, shape)?.notes ?? [
     "Each stage offers the next; on yes, start it. Unlisted skill: read SKILL.md (.claude/skills/ or .agents/skills/). No UI: skip Design. Figma optional; a graphic ends at its chosen concept. A feature with a brief: Plan; new terms: grill-with-docs.",
-    "UI follows DESIGN.md and its ticket's Ready frame or concept page (deleted once shipped); a mismatch is a bug. A look or pages to try: design, never prototype.",
+    "UI follows DESIGN.md and its ticket's Ready frame or concept page, else design it first; a mismatch is a bug. Looks or pages to try: design, never prototype.",
   ];
   return `# Long Beard
 
