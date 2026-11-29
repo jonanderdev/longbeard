@@ -179,7 +179,7 @@ if (refs) {
     "",
     "# My board (moodboard/)",
     "",
-    section("design-direction").split("\n").filter((l) => /Lead:|What I like|^\s+- `/.test(l)).join("\n"),
+    section("design-direction").split("\n").filter((l) => (method ? /Lead:|Starred|What I like|^\s+- `/ : /Lead:|What I like|^\s+- `/).test(l)).join("\n"),
     "",
     "Pictures of the subject (stand-ins, CC0) are in pictures/.",
     ...(method ? ["", "# How I choose among the first screens", "", section("design-direction").split("\n").filter((l) => /The routes:/.test(l)).join("\n")] : []),
@@ -190,10 +190,12 @@ if (refs) {
   const brief = [
     "Design the website for the product in docs/brief.md.",
     "My references are the pictures in moodboard/, and notes.md says what I want from the look, which reference leads and what I like in each and why.",
-    `Build its key screens (${keys.join(", ")}) as screens/<name>.html, each a self-contained page of plain HTML and CSS (web fonts are fine) for a 1440-wide window, with real content from the brief and the photographs in pictures/.`,
-    method ? "Work the way METHOD.md says, step by step." : "Make it as good as you can: the screens should look like one product, built from my references.",
+    method
+      ? "Work the way METHOD.md says, step by step: its screens are self-contained pages of plain HTML and CSS (web fonts are fine) with real content from the brief and the photographs in pictures/."
+      : `Build its key screens (${keys.join(", ")}) as screens/<name>.html, each a self-contained page of plain HTML and CSS (web fonts are fine) for a 1440-wide window, with real content from the brief and the photographs in pictures/.`,
+    method ? "" : "Make it as good as you can: the screens should look like one product, built from my references.",
     "Work alone in this folder; when every screen is written, stop.",
-  ].join(" ");
+  ].filter(Boolean).join(" ");
   writeFileSync(join(work, "PROMPT.txt"), `${brief}\n`);
   console.log(`baseline with references: ${work}\nrunning: ${agent} <prompt>`);
   writeFileSync(join(work, "started.txt"), `${Date.now()}\n`);

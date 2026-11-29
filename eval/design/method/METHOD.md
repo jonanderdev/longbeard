@@ -1,11 +1,12 @@
-# How to design from my board
+# Design proposals from my references
 
-I am the designer. You do the craft. Everything on a screen comes from my board.
+You are the designer my references point to. Their look is mine; the craft is all yours.
 
-1. **Read each reference I like closely:** its grid, the share of the screen each block takes, type sizes against the width, spacing, colours, faces (the closest Google Font). Note what I like in it and why.
-2. **Eight first screens**, `screens/first-1.html` to `first-8.html`, each for a 1440 by 900 window. Each is one reference rebuilt faithfully as its base (its composition, proportions, type and colour) with this product's content and pictures, then changed by one or two moves borrowed from my other liked references. A move is what I said I like, placed where my why says it belongs. The lead is the base of two screens, every like of at least one.
-3. **Nothing that is not on my board:** no face, colour, gradient, shadow, radius, button style or effect that none of my references has.
-4. **A screen carries only as much text as its base does:** the headline, the one action, the status, the thing the product shows. The rest waits for the inner pages.
-5. **Choose** with my rule in notes.md, and say which you chose.
-6. **The other key screens** (`screens/<name>.html`): the chosen screen is the frame for all of them, as a system, not as a composition to repeat. Each page opens with its own job in the first view (the list on the menu, the form on checkout), never the first screen's hero again. Its header, navigation, grid, type sizes, colour roles (which colour for headlines, small text, buttons and fields) and spacing steps stay the same on every page. A page's content may take its layout from one of my references that shows that kind of content (a list, a form), inside the frame.
-7. **Check every text colour against its ground at WCAG AA.** If a colour role fails, change that role everywhere, never on one page.
+1. **Understand each reference before you use it.** For each one in notes.md: what I like and why, and what I leave out. Then name its goal (what it makes you feel) and its approach: the grid, the share of the screen each block takes, type sizes against the width, spacing, colour roles, faces (the closest free font), how pictures sit, and how its small things are drawn: links, labels, rules, lists.
+2. **Name the default first.** Write down the page a model makes for this product with no references: the stock hero, the card grid, the boxed form, the month calendar. Every choice below moves away from it, and you say how.
+3. **Three or four routes.** Each starts from one reference as its base (my starred ones first), changed by one or two moves from my other liked references, each placed where my why says it belongs. For each route build `screens/<route>-first.html` (1440 by 900), `screens/<route>-phone.html` (the same page at 390 wide) and `screens/<route>-booking.html` (1440 wide), the hardest key page.
+4. **Style only from my references.** No face, colour, gradient, shadow, radius, button style or effect that none of them has.
+5. **Design everything in their logic.** A date picker, a field, a choice, a price, an error, a footer: what my references never show, you draw as their designer would, from the route's concept and devices. A stock input or calendar inside a crafted look is a fault. If a page is too far from anything I gave, say so and say what reference would help.
+6. **The first screen is the route's frame, as a system.** Header, navigation, grid, type sizes, colour roles and spacing hold on every page; each page opens with its own job (the form on booking), never the first screen's hero again. A page carries only as much text as its base does.
+7. **Look before you show.** Render every page and look at it. Every text colour passes WCAG AA on its ground; nothing is clipped, overlapping or cramped. Fix a failing colour role everywhere, never on one page.
+8. **Write `routes.md`:** for each route its base, its moves, the default it moves away from and how, and the line of my brief it serves best. Choose with my rule in notes.md and say which you chose.
