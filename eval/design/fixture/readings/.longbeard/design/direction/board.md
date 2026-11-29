@@ -3,6 +3,7 @@
 Direction board: every moodboard card, plus the subject.
 
 ### 01-giant-serif-name
+- star: yes
 - like: the name in a huge thin serif across the whole page, with one small picture crossing it: the name is the poster, and the picture sits on it like a print on a table.
 - link: none (shared in a folder)
 - part: home
@@ -30,6 +31,7 @@ Direction board: every moodboard card, plus the subject.
 - why: a calm gallery header for one session's set
 
 ### 04-face-and-orange
+- star: yes
 - like: a face filling the page with the name across it, and one orange block: the close-up makes it personal, the orange is the only loud thing.
 - link: none (shared in a folder)
 - part: home
@@ -39,7 +41,9 @@ Direction board: every moodboard card, plus the subject.
 - why: close-up makes it personal; one loud colour against a calm page
 
 ### 05-scattered-prints
-- like: a few prints dropped at angles over a big red serif word: playful without being cute, like photos on a desk.
+- star: yes
+- like: a few prints dropped at angles over a big red serif word, inside the cream page: playful without being cute, like photos on a desk.
+- avoid: the grey ground and wide margin around the cream page: that is how the shot was presented, not the site.
 - link: none (shared in a folder)
 - part: home
 - shot: .longbeard/design/moodboard/refs/05-scattered-prints.jpg
@@ -57,6 +61,7 @@ Direction board: every moodboard card, plus the subject.
 - why: quiet; the line leads the eye from picture to words
 
 ### 07-name-collage
+- star: yes
 - like: pictures overlapping with the name set over them: lively, a whole session at a glance.
 - link: none (shared in a folder)
 - part: home

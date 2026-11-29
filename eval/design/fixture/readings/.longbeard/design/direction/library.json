@@ -99,11 +99,11 @@
     },
     {
       "name": "05-scattered-prints",
-      "likes": [{ "what": "a few prints dropped at angles over a big red serif word", "why": "playful without being cute, like photos on a desk" }],
-      "avoid": [],
+      "likes": [{ "what": "a few prints dropped at angles over a big red serif word, inside the cream page", "why": "playful without being cute, like photos on a desk" }],
+      "avoid": ["the grey ground and wide margin around the cream page: that is how the shot was presented, not the site."],
       "concept": "Prints dropped on a desk over one big red word.",
       "move": "two white-bordered prints at slight angles over a giant red serif word",
-      "layout": "Warm grey frame; a cream page inset 7% each side, 21% to 79% high. A red serif word across the page middle, running off both edges, 46% to 61% high. Two prints over it: one tall (24% wide), one smaller (19%), rotated -2 and 3 degrees, white border. Small sans in the four corners of the page (name, nav, index, scroll). Above and below the page: the name and a line, centred.",
+      "layout": "The site is the cream page; the warm grey frame around it is the shot's presentation. Warm grey frame; a cream page inset 7% each side, 21% to 79% high. A red serif word across the page middle, running off both edges, 46% to 61% high. Two prints over it: one tall (24% wide), one smaller (19%), rotated -2 and 3 degrees, white border. Small sans in the four corners of the page (name, nav, index, scroll). Above and below the page: the name and a line, centred.",
       "type": {
         "display": { "face": "Gloock", "by": "eye", "stand-in": true, "kind": "serif", "size": 230, "weight": 400, "case": "none", "tracking": "-0.02em", "leading": 0.9, "lines": 1 },
         "small": { "face": "Inter Tight", "by": "eye", "size": 13, "weight": 400, "case": "uppercase", "tracking": "0" },
