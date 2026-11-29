@@ -92,7 +92,7 @@ A studio applies these while drawing each screen, not as a check after. Each is 
 - [hard] Colour is never the only signal. An error, a selected item or a required field also changes shape, weight, an icon or text.
 - [soft] Every colour on the screen is a token in `DESIGN.md`. Pick three at random: each maps to a named token.
 - [hard] A product with more than one theme has one set of colour tokens, with a value for each theme, and passes every check here in each theme. A colour that stays the same when the theme changes, and should not, fails.
-- [soft] The accent comes from the board: one it clearly shows, or one the person names. Otherwise it comes from harmony with the board's primary (complementary, split-complementary, analogous, or a colour from the subject's own pictures), matched to the board's lightness and chroma, and the person chooses it.
+- [soft] The accent comes from the board: one it clearly shows, or one the person names. With neither, there is no accent.
 - [soft] The accent colour marks action or state, and is not also used for decoration on the same screen.
 - [soft] The ground dominates, the primary supports and the accent stays small: about 60/30/10 of the screen's area. A board that clearly does otherwise wins, with a note.
 - [soft] Neutrals (greys, lines, quiet text) are steps of the board's own ground or primary, never a stock grey.
