@@ -8,7 +8,7 @@
 //
 // Exit 0 when every page was built and has no hard finding, 1 otherwise.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -39,6 +39,9 @@ function pagesOf(dir) {
 const pages = pagesOf(run);
 const shots = at(".longbeard/eval/shots");
 mkdirSync(shots, { recursive: true });
+// The rules run with the waivers the agent gave (each with its reason), so a finding it showed false is not counted again.
+mkdirSync(at(".longbeard/eval/rules"), { recursive: true });
+if (existsSync(at(".longbeard/design/waivers.json"))) cpSync(at(".longbeard/design/waivers.json"), at(".longbeard/eval/rules/waivers.json"));
 const rows = [];
 for (const p of pages) {
   const url = pathToFileURL(p.path).href;
@@ -47,7 +50,7 @@ for (const p of pages) {
   const shot = join(shots, `${p.name}.jpg`);
   const cap = node([script("capture.mjs"), url, "--out", shot, ...(phone ? ["--width", "390"] : first ? ["--clip", "0,0,1440,900"] : [])]);
   const contrast = node([script("screen-contrast.mjs"), url]);
-  const rules = node([script("rules.mjs"), url, "--screen", `eval-${p.name}`, "--widths", phone ? "390" : "1440", "--dir", at(".longbeard/eval/rules")]);
+  const rules = node([script("rules.mjs"), url, "--screen", p.name, "--widths", phone ? "390" : "1440", "--dir", at(".longbeard/eval/rules")]);
   const hard = (rules.stdout.match(/\|\s*hard\s*\|/g) || []).length;
   const tall = existsSync(shot) ? `${Math.round(statSync(shot).size / 1024)} KB` : "none";
   rows.push({ name: p.name, shot: cap.status === 0 ? tall : "failed", contrast: contrast.status === 0 ? "pass" : contrast.status === 1 ? "FAIL" : "not run", hard });
