@@ -29,9 +29,8 @@ Each stage writes a file the next one reads, so you can stop anywhere and come b
 
 - **You bring the references** and say what you like in each. Long Beard never searches for them: keep your own library (such as [Taste](https://github.com/jonanderdev/longbeard-taste)), or paste links.
 - **The agent designs as their designer would.** It names the default it is moving away from, then draws three or four concepts as pages: the first screen, the phone view and the hardest page (a form, a dense list). Every detail, down to a date picker, is drawn in your references' logic; style comes only from them.
-- **Scripts check, they don't decide:** contrast on the real page, clipped text, broken links.
+- **Guardrails, not someone else's taste.** Scripts check the floor on the real page (contrast, nothing cut off, no sideways scroll, labelled fields, visible focus) before you see it and again in the build. Your look is never a finding: giant type, overlaps and crops your references use are kept.
 - **One core skill and small helpers.** `design` does the work; the brief questions, type and colour, a mark and Figma are separate skills you run when you need them.
-
 - **Concepts are throwaway.** Each is deleted once what it drew exists for real, a Ready Figma frame or the shipped page; without Figma, the code is the design. A site you already have starts from its own pages.
 
 **You leave with** `DESIGN.md` with the reasons behind each choice, a Figma file that is yours if you use Figma, and code checked against those screens.
@@ -49,7 +48,7 @@ Long Beard's own skills live in [`skills/`](skills/). The others are installed f
 | &nbsp;&nbsp;&nbsp;↳ [design-figma](skills/design-figma/SKILL.md) | Optional: tokens, components and Ready screens in Figma | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-content](skills/design-content/SKILL.md) | Optional: copy and the picture list | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-wordmark](skills/design-wordmark/SKILL.md) | Optional: a mark made from your type | Long Beard |
-| [design-check](skills/design-check/SKILL.md) | Checks a Figma or built screen against the rules and its Ready frame. Reports; never redesigns | Long Beard |
+| [design-check](skills/design-check/SKILL.md) | Checks a page, a Figma frame or a built screen: the floor (what breaks it for a person) and fidelity to your references and `DESIGN.md`. Reports; never redesigns | Long Beard |
 | [framework-skills](skills/framework-skills/SKILL.md) | Finds skills for your stack (the framework's own first, else the most installed), reads them, and installs the ones you say yes to | Long Beard |
 | [Matt Pocock's skills](https://github.com/mattpocock/skills) | Grilling, specs, tickets, test-first building, review, pull requests, debugging, handoff | Matt Pocock |
 | [figma-use](https://github.com/figma/mcp-server-guide/tree/main/skills/figma-use), [figma-generate-library](https://github.com/figma/mcp-server-guide/tree/main/skills/figma-generate-library), [figma-generate-design](https://github.com/figma/mcp-server-guide/tree/main/skills/figma-generate-design) | How `design-figma` writes tokens, components and screens in Figma | Figma |
