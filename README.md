@@ -16,7 +16,7 @@ It is not an agent runtime or a marketplace, and it does not turn one prompt int
 | Stage | What happens | You get |
 |---|---|---|
 | 1. Idea | The agent grills the idea, each question with its recommendation | `docs/brief.md` |
-| 2. Design | Your references (a Taste export, any folder or links) become three or four concepts drawn as pages, every detail in their logic; you pick one, then every key page follows, then type and colour across them, each on your yes | `DESIGN.md`, and Figma screens marked Ready if you use Figma |
+| 2. Design | Your references (a Taste export, any folder or links) become three or four concepts drawn as pages, every detail in their logic; you pick one, it is finished as the direction with its type and colour, on your yes; every other page comes later, one at a time, when a feature needs it | `DESIGN.md`, and Figma screens marked Ready if you use Figma |
 | 3. Architecture | The stack and the words the product uses, then skills for that stack, on your yes | `GLOSSARY.md`, decisions |
 | 4. Plan | Each flow is grilled, then becomes a spec and tickets in the same session | specs and tickets |
 | 5. Build | One agent per ticket, red-green one slice at a time, reviewed, checked against its Figma frame or concept page. Type `/retro` after a build that went sideways | one pull request per spec |
@@ -42,7 +42,7 @@ Long Beard's own skills live in [`skills/`](skills/). The others are installed f
 | Skill | What it is for | Author |
 |---|---|---|
 | [idea](skills/idea/SKILL.md) | Grills an idea, or an existing repo, into `docs/brief.md` | Long Beard |
-| [design](skills/design/SKILL.md) | Your references into concepts drawn as pages, you pick one; then every key page in that look. Concepts are throwaway: Figma or the shipped code is the design | Long Beard |
+| [design](skills/design/SKILL.md) | Your references into concepts drawn as pages, you pick one and it is finished as the direction; later, each new page in that look. Concepts are throwaway: Figma or the shipped code is the design | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-brief](skills/design-brief/SKILL.md) | Optional: a studio's questions, in one message | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-identity](skills/design-identity/SKILL.md) | Type and colour, tuned across every page, then `DESIGN.md` | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-figma](skills/design-figma/SKILL.md) | Optional: tokens, components and Ready screens in Figma | Long Beard |

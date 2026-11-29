@@ -98,7 +98,7 @@
       "license": "MIT",
       "source": "local",
       "when": "A site, app or graphic brief, no DESIGN.md, or a look, options or pages to try",
-      "why": "Your references into three or four concepts drawn as pages, every detail in their logic, never the generic default; then every key page of the one you pick. Never searches."
+      "why": "Your references into three or four concepts drawn as pages, every detail in their logic, never the generic default; the one you pick finished as the direction, then each new page on its own when a feature needs it. Never searches."
     },
     {
       "name": "design-brief",
@@ -114,8 +114,8 @@
       "author": "Long Beard",
       "license": "MIT",
       "source": "local",
-      "when": "Every page approved, no DESIGN.md",
-      "why": "Type and colours tuned across every page from rendered options; the identity board, then DESIGN.md.",
+      "when": "The direction's pages approved, no DESIGN.md",
+      "why": "Type and colours tuned across the direction's pages from rendered options; the identity board, then DESIGN.md.",
       "via": "design"
     },
     {
