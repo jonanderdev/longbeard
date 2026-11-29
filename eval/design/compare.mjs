@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Two scored runs side by side, blind: one sheet per route (in each run's order), set A above set B,
+// Two scored runs side by side, blind: one sheet per concept (in each run's order), set A above set B,
 // the first screen, the phone view and the key page. Which run is A changes from sheet to sheet at
 // random; key.json says which, for after the owner has picked.
 //

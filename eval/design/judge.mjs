@@ -8,7 +8,7 @@
 //   node eval/design/judge.mjs <run> --agent 'claude -p {prompt} --allowedTools Read Write'
 //   node eval/design/judge.mjs <run> --agent …  --timeout 20      minutes, default 20
 //
-// Which pages: the run's routes (.longbeard/design/routes/, or a plain run's screens/), by route; the
+// Which pages: the run's concepts (.longbeard/design/concepts/, or a plain run's screens/), by concept; the
 // pictures score.mjs took when there are any.
 // The judge works in a fresh folder outside the run, so it sees only what the owner would hand a
 // critic: each page's picture and source, the pictures of the references it is built from, the
@@ -43,7 +43,7 @@ const capture = [at(".claude/skills/design/scripts/capture.mjs"), join(repo, "sk
 
 // ------------------------------------------------------------------ the pages, and the references
 const pages = [];
-for (const sub of [".longbeard/design/routes", "screens"]) {
+for (const sub of [".longbeard/design/concepts", ".longbeard/design/routes", "screens"]) {
   if (pages.length || !existsSync(at(sub))) continue;
   for (const f of readdirSync(at(sub)).filter((f) => /^[\w]+-[\w-]+\.html$/.test(f)).sort()) {
     const id = f.replace(/\.html$/, "");
@@ -52,7 +52,7 @@ for (const sub of [".longbeard/design/routes", "screens"]) {
   }
 }
 if (!pages.length) {
-  console.error(`judge: no route pages in ${run}`);
+  console.error(`judge: no concept pages in ${run}`);
   process.exit(1);
 }
 // The person's references: every card, its picture and their own words on it.

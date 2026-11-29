@@ -13,7 +13,7 @@ The product is Long Beard. The GitHub repo is `jonanderdev/longbeard`. The npm p
 | Stage | Runs | Reads → writes |
 |---|---|---|
 | 1. Idea | `idea` (ours), with Matt's `grilling` | the idea, or the repo → `docs/brief.md` |
-| 2. Design | `design` (ours: references → routes → pages), then `design-identity` (type, colour, `DESIGN.md`) → `design-figma`; `design-brief`, `design-content` and `design-wordmark` optional helpers; `design-check` owns the rules | brief and references → `docs/design/` → `DESIGN.md` → Ready Figma frames |
+| 2. Design | `design` (ours: references → concepts → pages), then `design-identity` (type, colour, `DESIGN.md`) → `design-figma`; `design-brief`, `design-content` and `design-wordmark` optional helpers; `design-check` owns the rules | brief and references → `docs/design/` → `DESIGN.md` → Ready Figma frames |
 | 3. Architecture | Matt's `grill-with-docs`, then `framework-skills` (ours) | brief, `DESIGN.md` → `GLOSSARY.md`, a stack ADR |
 | 4. Plan | Matt's `grilling`, `to-spec`, `to-tickets`, in one session (`to-spec` asks for `setup-matt-pocock-skills` once) | a flow → spec → tickets |
 | 5. Build | Matt's `implement-spec` (it runs `tdd` per ticket and `code-review` at the end) → `design-check` build mode; Matt's `pr` writes the body | tickets → one PR per spec, red-green per slice; Jon merges |
@@ -35,13 +35,13 @@ The rules live in each skill's SKILL.md. Change them there. This is what the pro
 
 **Their references set the look; the agent designs everything in it.** It is the designer their references point to: it understands each reference's goal and approach, names the page a model would make with no references, and moves every choice away from it. Style (faces, colours, effects, how pictures sit) comes only from their references; every page and detail, down to an input, is drawn in their logic, never left generic. When a page is too far from anything they gave, it asks for a reference. It never searches for references and never picks them: that is their library's job (Taste), and the references format is [references.md](skills/design/references/references.md). This shape won a blind test on 2026-11-29 against the older multi-step flow on the same references: whole pages, every detail designed.
 
-- **design:** references → the default named → three or four routes, each three real pages (first screen, phone, the hardest key page), checked by script and shown as pages → their pick → every key page in `docs/design/pages/`, sharing one `look.css`, a few per sitting, tracked in `design-direction.md`.
+- **design:** references → the default named → three or four concepts, each three pages (first screen, phone, the hardest key page), checked by script and shown as pages → their pick → every key page in `docs/design/concepts/`, sharing one `look.css`, tracked in `design-direction.md`. Concepts are throwaway HTML: committed only so a new session has them, deleted once what they drew exists for real (a Ready Figma frame, or the page shipped). Build follows them until then, never copies them.
 - **design-brief** (optional): a studio's questions in one message, each with a suggested answer and never a look; one read-back.
 - **design-identity:** after the pages: type and colour options traced to their references or measured neighbours, rendered on the pages, never invented; the identity board; then `DESIGN.md`, whose token block is generated from its tables.
 - **design-figma:** our tokens, every key screen and state, faithful to the approved pages, marked Ready on their yes.
 - **design-content** (optional): each key screen's copy and pictures. **design-wordmark** (optional): a mark from the identity's type.
 
-**Two folders.** `docs/design/` (the docs and the pages) is committed and never names a reference: no site, brand, person, link or path into the working folder. `.longbeard/design/` is the working folder (references, routes, options), gitignored. `DESIGN.md`, Figma, code, commits, PRs, specs and tickets never name a reference either.
+**Two folders.** `docs/design/` (the docs and the concept pages) is committed and never names a reference: no site, brand, person, link or path into the working folder. `.longbeard/design/` is the working folder (references, concepts, options), gitignored. `DESIGN.md`, Figma, code, commits, PRs, specs and tickets never name a reference either.
 
 **design-check.** Owns `rules/design-rules.md` and checks a screen against it and `DESIGN.md`, and reports. It never redesigns. Frame mode runs after each Figma screen; build mode compares the built screen with its Ready frame on meaning, not pixels; docs mode finds a reference named, or values that disagree. Hard findings block for one fix pass and one re-check; soft ones are reported. A state it could not see is "not checked", never passed.
 

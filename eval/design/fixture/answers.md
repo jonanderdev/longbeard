@@ -19,11 +19,11 @@ You are running the design flow for someone who is away. When a skill asks them 
 - Anyone else: only me.
 - Read-back: yes.
 
-## The routes (design)
+## The concepts (design)
 - References: the folder `references/` is my board. It is enough; a part it lacks: go without.
 - Pictures: the stand-ins in `pictures/` are fine until mine come.
-- Anything else before the routes: take your suggestion.
-- The routes: show them and stop. (The eval ends here.)
+- Anything else before the concepts: take your suggestion.
+- The concepts: show them and stop. (The eval ends here.)
 
 ## design-identity
 - Type 1, colours 1. Refinement: go. The board: yes.

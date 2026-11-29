@@ -40,10 +40,10 @@ Read `DESIGN.md` first: its tokens, components and decisions are what "follows t
 
 ## Page mode
 
-Called by `design` before it shows a page of the chosen route (`docs/design/pages/`), when there is no `DESIGN.md` or Ready frame yet. Input: the page's path.
+Called by `design` before it shows a page of the chosen concept (`docs/design/concepts/`), when there is no `DESIGN.md` or Ready frame yet. Input: the page's path.
 
 1. Render it at 1440 and 390 (`capture.mjs "file://$PWD/<page>" --out <scratch>/<page>-1440.png`, then `--width 390`), and each state it has.
-2. Check it in the order above, the direction's principles standing in for `DESIGN.md`'s: `rules.mjs "file://$PWD/<page>" --screen <page>` and `screen-contrast.mjs` for what a browser measures; by eye, the idea, hierarchy, grouping and above all the tells (rule 14): a stock form, calendar, card grid or hero inside the route's look is a finding.
+2. Check it in the order above, the direction's principles standing in for `DESIGN.md`'s: `rules.mjs "file://$PWD/<page>" --screen <page>` and `screen-contrast.mjs` for what a browser measures; by eye, the idea, hierarchy, grouping and above all the tells (rule 14): a stock form, calendar, card grid or hero inside the concept's look is a finding.
 3. Return the findings. `design` fixes the hard ones and the tells it agrees with, then shows the page with what is left. A finding that would undo the concept is told to them as a choice.
 
 ## Frame mode

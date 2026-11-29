@@ -2,7 +2,7 @@
 // A repeatable run of the design skill: a fresh project with a fixed product brief, design brief,
 // a references folder as a Taste export writes it, the subject's stand-in pictures, the person's
 // answers, and the skills as an install lays them out. One prompt asks for the look; the run ends
-// when the routes are shown. Then score.mjs checks the pages, and compare.mjs puts two runs side by
+// when the concepts are shown. Then score.mjs checks the pages, and compare.mjs puts two runs side by
 // side, blind.
 //
 //   node eval/design/run.mjs --out ../lb-eval --agent 'claude -p {prompt} …'   the skills as they are here
@@ -96,7 +96,7 @@ if (plain) {
     "Let's design the look of this site. My references are in references/, and pictures of the subject are in pictures/.",
     "I'm away: answer every question you would ask me from answers.md, as my words, and go on.",
     "Keep eval-log.md: one line per step you took, and anything in the skills you could not follow as written, and why.",
-    "When the routes are built, checked and shown, stop there: that is the end of this run.",
+    "When the concepts are drawn, checked and shown, stop there: that is the end of this run.",
   ].join(" ");
 }
 spawnSync("git", ["init", "-q"], { cwd: out });

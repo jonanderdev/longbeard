@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks what a run built: every route page captured, contrast and the measurable rules run on it,
+// Checks what a run built: every concept page captured, contrast and the measurable rules run on it,
 // the committed docs searched for a reference's name, and the run's own log of what it could not
 // follow. Writes <run>/.longbeard/eval/score.md and prints it. It measures; the owner judges the
 // look, blind, with compare.mjs.
@@ -24,9 +24,9 @@ const at = (...p) => join(run, ...p);
 const script = (name) => [at(".claude/skills/design/scripts", name), join(repo, "skills/design/scripts", name)].find(existsSync);
 const node = (args, opts = {}) => spawnSync(process.execPath, args, { encoding: "utf8", timeout: 180000, ...opts });
 
-// The pages: a skills run's routes, or a plain run's screens.
+// The pages: a skills run's concepts (routes in runs before the rename), or a plain run's screens.
 function pagesOf(dir) {
-  for (const sub of [".longbeard/design/routes", "screens"]) {
+  for (const sub of [".longbeard/design/concepts", ".longbeard/design/routes", "screens"]) {
     const d = join(dir, sub);
     if (existsSync(d)) {
       const files = readdirSync(d).filter((f) => /^[\w-]+-(first|phone|[\w]+)\.html$/.test(f)).sort();
@@ -68,13 +68,13 @@ for (const f of [...walk(at("docs/design")), at("DESIGN.md")].filter((f) => exis
 const log = existsSync(at("eval-log.md")) ? readFileSync(at("eval-log.md"), "utf8").split("\n").filter((l) => /could not|couldn't|uncovered/i.test(l)) : [];
 const t0 = Number(existsSync(at(".longbeard/eval/started.txt")) ? readFileSync(at(".longbeard/eval/started.txt"), "utf8") : 0);
 const t1 = Number(existsSync(at(".longbeard/eval/ended.txt")) ? readFileSync(at(".longbeard/eval/ended.txt"), "utf8") : 0);
-const routes = new Set(pages.map((p) => p.name.split("-")[0]));
+const concepts = new Set(pages.map((p) => p.name.split("-")[0]));
 const failing = rows.filter((r) => r.contrast === "FAIL" || r.hard || r.shot === "failed");
 
 const out = [
   `# Score: ${run}`,
   "",
-  `- routes: ${routes.size}, pages: ${pages.length}${t0 && t1 ? `, ${Math.round((t1 - t0) / 60000)} min` : ""}`,
+  `- concepts: ${concepts.size}, pages: ${pages.length}${t0 && t1 ? `, ${Math.round((t1 - t0) / 60000)} min` : ""}`,
   `- pages with a contrast failure or a hard rule finding: ${failing.length} of ${pages.length}`,
   `- a reference named in a committed file: ${leaks.length ? leaks.join("; ") : "none"}`,
   `- what the log says it could not follow: ${log.length ? "" : "nothing"}`,

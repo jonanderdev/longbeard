@@ -21,7 +21,7 @@ Load `figma-use`, `figma-generate-library` and `figma-generate-design`, and foll
 1. No `DESIGN.md` → `design-identity` first (or `design` while a page is not approved). Stop.
 2. No Figma connection → say Figma is required for UI projects, and stop.
 
-Open the approved pages (`docs/design/pages/`) beside every screen you build.
+Open the approved concept pages (`docs/design/concepts/`) beside every screen you build.
 
 ## Rules
 
@@ -56,7 +56,7 @@ If a Figma decision changes a rule (a new token, a variant, a spacing step), upd
 
 Say in two lines what they now have: a Figma file of their own, with its link, built from variables and components, so a change to a token changes every screen. They can keep working in it by hand or by asking; a change to a rule goes into `DESIGN.md` too.
 
-Offer to delete `.longbeard/design/` working files: the docs, `DESIGN.md` and Figma carry the result. On no, leave them; they are gitignored. Then the next stage the router lists: architecture, which they start by typing `/grill-with-docs`: the stack, and the words the brief and these screens use, ending with the stack as an ADR in `docs/adr/`. A design-only install has none, and ends here.
+Every key screen Ready: delete the concepts (`docs/design/concepts/`, in a commit of its own, so git keeps them) and offer to delete `.longbeard/design/`. From here Figma is the design and `DESIGN.md` its rules; a concept is never the source again. Then the next stage the router lists: architecture, which they start by typing `/grill-with-docs`: the stack, and the words the brief and these screens use, ending with the stack as an ADR in `docs/adr/`. A design-only install has none, and ends here.
 
 ## Do not
 

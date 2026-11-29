@@ -9,7 +9,7 @@ description: >
 
 # Design identity
 
-**Needs:** `docs/design/design-direction.md` with every page approved, and the pages in `docs/design/pages/`  
+**Needs:** `docs/design/design-direction.md` with every page approved, and the concept pages in `docs/design/concepts/`  
 **Writes:** `docs/design/design-identity.md`, `docs/design/design-identity.html`, `DESIGN.md`
 
 The pages were built in one look. This locks its type and colour across the whole set, as a studio signs them off: from what the pages were built with, with close alternatives rendered on the pages themselves. Every option comes from somewhere they can point to; you never invent a palette or pick a face by taste. Options live in `.longbeard/design/identity/`.
@@ -20,7 +20,7 @@ If a `DESIGN.md` exists: an identity change goes in as an entry, never a rewrite
 
 **Type, three to five pairings** (display and text face), the first as built. Neighbours are measured, never from memory: `fonts.mjs "<face>" --weight <n>` lists free faces of the same kind, nearest in shape first, with how widely each is used; at least two options from beyond the hundred most used. A face another of their references uses is an option too.
 
-**Colour, three to five palettes** (ground, ink, accent, each colour with a role), the first as built: even steps around it from `colours.mjs --ground <#> --ink <#> --accent <#> --level <AA|AAA>`, a palette whole from another of their references, and theirs if they own one. The accent is asked even when the route had one. A colour they liked by name is never stepped to pass contrast: fix the pair with its other colour, or keep it with its warning.
+**Colour, three to five palettes** (ground, ink, accent, each colour with a role), the first as built: even steps around it from `colours.mjs --ground <#> --ink <#> --accent <#> --level <AA|AAA>`, a palette whole from another of their references, and theirs if they own one. The accent is asked even when the concept had one. A colour they liked by name is never stepped to pass contrast: fix the pair with its other colour, or keep it with its warning.
 
 **Rendered, never listed.** Each option is a copy of the pages' `look.css` with its faces and colours (`.longbeard/design/identity/type-2.css`); render the first page and the hardest page at 1440 and the first at 390 with it, and show them side by side, numbered, one line each on where it comes from ("as built", "a narrower, less used cousin"), and a fact where it sits against the design brief. Never rank them.
 

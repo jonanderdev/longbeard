@@ -3,12 +3,12 @@
 ## Unreleased
 
 - **Your agent now sees Long Beard in the cloud.** `init` and `update` put `@AGENTS.md` at the top of `CLAUDE.md` (made if missing, the rest kept). Claude Code reads `CLAUDE.md`, and a cloud session reads only that, so until now the router never reached it there. When a skill isn't in the agent's list, the router now says to read its `SKILL.md`, instead of asking you to type `/<name>`.
-- **One design skill instead of a pipeline.** `design` takes your references and does the work: it names the page a model would make with no references, then builds three or four routes as real pages (the first screen, the phone view and the hardest page, such as the booking form), every detail drawn in your references' logic. You pick one, and it builds every key page in that look. In a blind test on the same references it beat the old multi-step flow on every route: whole pages instead of one fixed screen each, and no stock forms or calendars.
+- **One design skill instead of a pipeline.** `design` takes your references and does the work: it names the page a model would make with no references, then draws three or four concepts as pages (the first screen, the phone view and the hardest page, such as the booking form), every detail drawn in your references' logic. You pick one, and it draws every key page in that look. Concepts are throwaway HTML: each is deleted once what it drew exists for real (a Ready Figma frame, or the page shipped), so Figma or the code is the design. A site with no `DESIGN.md` starts from its own pages. In a blind test on the same references it beat the old multi-step flow on every concept: whole pages instead of one fixed screen each, and no stock forms or calendars.
 - **Small helpers, each optional:** `design-brief` (the questions), `design-identity` (type and colour across the pages, then `DESIGN.md`), `design-content`, `design-wordmark`, `design-figma`. `design-check` owns the design rules. The moodboard, direction and prototype steps are gone, and so are their canvas, sheets, picker, gallery search and page template.
 - **Your references, never a search.** Long Beard reads what you bring: a Taste export, a folder of pictures, or links. When a key page has no reference, it asks you once, or goes without.
 - **Smaller.** Nearly 10,000 fewer words of design skills, and 11 scripts instead of 25.
 
-If you already ran `init`: run `npx longbeard update`. A design in progress: your direction doc is read, and the pages are rebuilt into `docs/design/pages/` from your chosen route.
+If you already ran `init`: run `npx longbeard update`. A design in progress: your direction doc is read, and the pages are redrawn into `docs/design/concepts/` from your chosen concept.
 
 ## 0.16.0 — 2026-11-28
 

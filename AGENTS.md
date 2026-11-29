@@ -12,7 +12,7 @@ Each ask: find its stage in the files (this branch, else another) and run its sk
 
 Each stage offers the next; start it on yes. A skill not listed: read its SKILL.md in .agents/skills/. No UI: skip Design. A graphic ends at Figma. A feature with a brief: Plan; new terms: grill-with-docs.
 
-UI tickets link their Ready Figma frame. UI work follows DESIGN.md and that frame; a mismatch is a bug. A look or pages to try: design, never prototype.
+UI follows DESIGN.md and its ticket's Ready Figma frame, else its concept page (deleted once shipped); a mismatch is a bug. A look or pages to try: design, never prototype.
 
 - A hard bug: diagnosing-bugs
 - Handing off, when asked: handoff

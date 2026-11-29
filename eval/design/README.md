@@ -16,14 +16,14 @@ A repeatable run of the `design` skill on a fixed product, judged by what it bui
 node eval/design/run.mjs --out ../lb-eval --agent 'claude -p {prompt} --permission-mode acceptEdits --allowedTools "Bash(node:*)" "Bash(git:*)" "Bash(mkdir:*)" "Bash(cp:*)" Read Write Edit Glob Grep Task'
 node eval/design/run.mjs --out ../lb-plain --plain --agent '…'       # the baseline: same inputs, no skills
 node eval/design/run.mjs --out ../lb-b --skills ../variant/skills --agent '…'   # a variant
-node eval/design/compare.mjs --out ../sheets ../lb-eval ../lb-plain   # blind sheets, one per route
+node eval/design/compare.mjs --out ../sheets ../lb-eval ../lb-plain   # blind sheets, one per concept
 node eval/design/usage.mjs ../lb-eval                                 # tokens and time
 ```
 
-`run.mjs` builds a fresh project outside this repo (the brief, the references, the pictures, the answers, the design skills as an install lays them out, `AGENTS.md` and `CLAUDE.md`), runs the agent with one plain prompt and a time limit (`--timeout`, 60 minutes), and ends when the routes are shown. Then `score.mjs` captures every route page, runs `screen-contrast.mjs` and `rules.mjs` on each, looks for a reference's name in the committed files, and lists what the agent's `eval-log.md` says it could not follow. It needs Chrome and the network for Google Fonts.
+`run.mjs` builds a fresh project outside this repo (the brief, the references, the pictures, the answers, the design skills as an install lays them out, `AGENTS.md` and `CLAUDE.md`), runs the agent with one plain prompt and a time limit (`--timeout`, 60 minutes), and ends when the concepts are shown. Then `score.mjs` captures every concept page, runs `screen-contrast.mjs` and `rules.mjs` on each, looks for a reference's name in the committed files, and lists what the agent's `eval-log.md` says it could not follow. It needs Chrome and the network for Google Fonts.
 
 The score is facts, not a verdict. The look is judged by the owner on `compare.mjs`'s sheets, blind: which run is A changes from sheet to sheet, and `key.json` says which after the picks. A failing run is read, never fixed by adding a rule for it to the skills.
 
 ## A second look
 
-`node eval/design/judge.mjs <run> --agent 'claude -p {prompt} --allowedTools Read Write'` gives a fresh agent the route pages, the references with the person's words, and the briefs, never the run's log, and asks per page: adapted or too close, anything generic, clean craft, one product per route. About 2 minutes. It writes `.longbeard/eval/judge/judge.md`: a report read beside the sheets, never a gate, and never something to tune the skills against.
+`node eval/design/judge.mjs <run> --agent 'claude -p {prompt} --allowedTools Read Write'` gives a fresh agent the concept pages, the references with the person's words, and the briefs, never the run's log, and asks per page: adapted or too close, anything generic, clean craft, one product per concept. About 2 minutes. It writes `.longbeard/eval/judge/judge.md`: a report read beside the sheets, never a gate, and never something to tune the skills against.

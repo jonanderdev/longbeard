@@ -31,7 +31,7 @@ Ask once which marks they like and why: the cards on their board that show a mar
 
 Four to six marks, each a small HTML page in `.longbeard/design/wordmark/`, made only from the identity's faces and colours and devices that belong to them: a cut, a ligature, a case, a rule, a shape, the accent. One of them is the name set plainly in the display face, so not making a mark is a choice too. Never a stock icon, a generic symbol, or a reference's letterforms or shapes; a kind of device they liked in step 0 is fine.
 
-Each is shown where the name actually sits on the first page (`docs/design/pages/`), at that size and on that ground, and once large on its own. Where the first page does not show the name at all, that stays so: the mark is for the places that do (the navigation, the tab, the favicon). Render them and show them side by side:
+Each is shown where the name actually sits on the first page (`docs/design/concepts/`), at that size and on that ground, and once large on its own. Where the first page does not show the name at all, that stays so: the mark is for the places that do (the navigation, the tab, the favicon). Render them and show them side by side:
 
 ```
 node <skill>/scripts/capture.mjs "file://$PWD/.longbeard/design/wordmark/1.html" --out .longbeard/design/wordmark/1.jpg

@@ -79,7 +79,7 @@
       },
       "notes": [
         "Each stage offers the next; start it on yes. A skill not listed: read its SKILL.md in .agents/skills/. Nothing here builds code: design-check runs on Figma frames and the design docs, and checking built UI needs the build stage.",
-        "UI work follows DESIGN.md and its Ready Figma frames; a mismatch is a bug."
+        "UI work follows DESIGN.md and its Ready Figma frames, else its concept page; a mismatch is a bug."
       ]
     }
   },
@@ -98,7 +98,7 @@
       "license": "MIT",
       "source": "local",
       "when": "A site, app or graphic brief, no DESIGN.md, or a look, options or pages to try",
-      "why": "Your references into three or four routes as real pages, every detail in their logic, never the generic default; then every key page of the one you pick. Never searches."
+      "why": "Your references into three or four concepts drawn as pages, every detail in their logic, never the generic default; then every key page of the one you pick. Never searches."
     },
     {
       "name": "design-brief",
