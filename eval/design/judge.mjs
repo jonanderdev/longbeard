@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // A second look at a finished run, by a fresh agent with no stake in the build. score.mjs measures
-// facts (contrast, clipped text, the tells); this asks what only an eye can: is each page its
+// facts (contrast, clipped text, the floor); this asks what only an eye can: is each page its
 // reference adapted, or copied? Is any part of it generic? Is the craft clean? Do a route's pages
 // look like one product? It is a report the owner reads beside the sheets, never a gate and never
 // something to tune the skills against: it exits 0 whatever it says.

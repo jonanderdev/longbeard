@@ -45,7 +45,7 @@ The rules live in each skill's SKILL.md. Change them there. This is what the pro
 
 **design-check.** Owns `rules/design-rules.md` and checks a screen against it and `DESIGN.md`, and reports. It never redesigns. Frame mode runs after each Figma screen; build mode compares the built screen with its Ready frame on meaning, not pixels; docs mode finds a reference named, or values that disagree. Hard findings block for one fix pass and one re-check; soft ones are reported. A state it could not see is "not checked", never passed.
 
-**Design rules.** `rules/design-rules.md` is our own text: an Idea check, 14 sections of checks you can pass or fail from a screenshot, site and app lists, and dated tells. Hard rules are the floor; soft rules can be overridden in `DESIGN.md` with a reason. The rules never suggest a look. One rules file, one owner: no second rule set is installed by default.
+**Design rules.** `rules/design-rules.md` is our own text, in two layers: the floor (what breaks a page for a person, from WCAG; hard, mostly measured by `rules.mjs` and `screen-contrast.mjs`) and fidelity (the screen follows their references, then `DESIGN.md`; soft). The rules hold no taste of their own: no look rules, no list of tells. One rules file, one owner: no second rule set is installed by default.
 
 **Scripts measure and check; the model decides.** A script earns its place by giving a fact a model cannot get by looking (a live page's real values, font metrics, contrast ratios, clipped text, broken links) or by doing bookkeeping. One that judges a design, or reads a picture by heuristic where the model's eye can, caps the result at the script's day: make it a fallback, or drop it.
 
@@ -100,12 +100,11 @@ A release is one number in three places: `package.json`, the git tag `vX.Y.Z`, a
 
 Change the number by hand, and only in that release commit. A push to `main`, and a pull request into `main`, do not get a new version. Those commits stack under `Unreleased` in `CHANGELOG.md`. Ship a version when someone who already ran `init` should take the new copy: the installer, the catalog, a skill in this repo, or the public install story. A wording fix can wait for that release. Do not add a bot that publishes on every merge.
 
-1. Review the tells in `rules/design-rules.md`: add new ones, retire stale ones, update the date, run `npm run share`.
-2. If it carries a design change, the short eval passes: `node eval/design/run.mjs --short --out <folder outside the repo> --agent …` (`eval/design/README.md`).
-3. Write what changed under a heading `## X.Y.Z — date` in `CHANGELOG.md`. Include what a person who already ran `init` must do.
-4. Set that same number in `package.json`.
-5. Commit that, and merge it into `main`.
-6. Start `.github/workflows/release.yml` on `main`: Actions, release, Run workflow (an agent can start it too). Pushing the tag `vX.Y.Z` with `./scripts/release.sh` starts it as well.
+1. If it carries a design change, run the design eval once and pick blind: `node eval/design/run.mjs --out <folder outside the repo> --agent …` (`eval/design/README.md`).
+2. Write what changed under a heading `## X.Y.Z — date` in `CHANGELOG.md`. Include what a person who already ran `init` must do.
+3. Set that same number in `package.json`.
+4. Commit that, and merge it into `main`.
+5. Start `.github/workflows/release.yml` on `main`: Actions, release, Run workflow (an agent can start it too). Pushing the tag `vX.Y.Z` with `./scripts/release.sh` starts it as well.
 
 The workflow checks that the tag (when one was pushed), `package.json` and a `CHANGELOG.md` section agree and that npm does not have the version, runs `npm test`, publishes with provenance, and makes the GitHub release from that section, which creates the tag when the run was started by hand. It stops at the first of those that fails. npm trusts the workflow by name (Trusted Publisher on npmjs.com, set once by the package's owner), so no npm token is stored in the repo or on GitHub; never add one. `./scripts/release.sh` runs the same checks before it tags, so a bad tag is caught on your machine. After a publish the site can lag: check with `npm view @jonandev/longbeard version` before trying a number again. Do not publish that number again.
 

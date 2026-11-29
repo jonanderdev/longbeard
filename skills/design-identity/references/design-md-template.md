@@ -71,7 +71,7 @@ Contrast (scripts/contrast.mjs, at the level under Accessibility):
 - Written even when empty: "Nothing: every picture and fact is theirs."
 
 ## Decisions
-- <date>: <what was decided> — <the reason>. <Soft rule overridden, if any: rule number and why>
+- <date>: <what was decided> — <the reason>. 
 
 ## Do not
 - <what we leave, as ideas: "a bright brand accent", never whose>

@@ -77,9 +77,11 @@ test("a graphic reference says a piece counts as a screen, and names no source",
   }
 });
 
-test("the rules have a Graphics list after Apps, and design-check reads it", () => {
+test("the rules are two layers, the floor and fidelity, with no taste of their own", () => {
   const rules = readFileSync(join(root, "rules/design-rules.md"), "utf8");
   const headings = [...rules.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
-  assert.ok(headings.indexOf("Graphics") > headings.indexOf("Apps"), "Graphics comes after Apps");
-  assert.match(text("design-check"), /site, app or graphics list/);
+  assert.deepEqual(headings, ["The floor", "Fidelity", "Sources"]);
+  assert.match(rules, /\*\*Graphics\*\*/);
+  assert.doesNotMatch(rules, /60\/30\/10|complementary|tells/i);
+  assert.match(text("design-check"), /site, app or graphics lines/);
 });
