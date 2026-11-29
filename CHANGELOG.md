@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Improve what's built.** Ask to improve the design and `design` captures your built pages, then lists three to five places furthest from your references and `DESIGN.md` (a page still stock, a part that drifted, a detail never drawn in your look), each with its shot. You pick one, and it redraws only that. It never judges by its own taste, and it asks for references when there are none. A new direction, or new references, starts the concepts again from your built pages, even when `DESIGN.md` exists.
+
+If you already ran `init`: run `npx longbeard update`. In the `AGENTS.md` block, a redesign now goes to `design`.
+
 ## 0.17.0 — 2026-11-29
 
 - **Your agent now sees Long Beard in the cloud.** `init` and `update` put `@AGENTS.md` at the top of `CLAUDE.md` (made if missing, the rest kept). Claude Code reads `CLAUDE.md`, and a cloud session reads only that, so until now the router never reached it there. When a skill isn't in the agent's list, the router now says to read its `SKILL.md`, instead of asking you to type `/<name>`.
