@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.18.0 — 2026-11-29
 
 - **Improve what's built.** Ask to improve the design and `design` captures your built pages, then lists three to five places furthest from your references and `DESIGN.md` (a page still stock, a part that drifted, a detail never drawn in your look), each with its shot. You pick one, and it redraws only that. It never judges by its own taste, and it asks for references when there are none. A new direction, or new references, starts the concepts again from your built pages, even when `DESIGN.md` exists.
 
