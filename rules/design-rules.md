@@ -5,13 +5,14 @@ How a screen is checked, in two layers. `design-check` owns them. Neither one ju
 - **The floor** is what breaks a page for a person. It is hard: a finding blocks. Most of it is measured (`rules.mjs`, `screen-contrast.mjs`); the rest is seen on a shot at real size.
 - **Fidelity** is whether the screen follows the person's own decisions. It is soft: a finding is reported, and the person decides.
 
-Never a finding: a choice their references or `DESIGN.md` make. Giant type, a crop off the edge, small labels where the look puts them, a cream ground with a red accent, one word in italics, one radius on everything: theirs, so kept. These rules hold no taste of their own: no colour proportion, no harmony, no count of sizes, no list of things that look like AI. Taste is theirs.
+Never a finding: a choice their references or `DESIGN.md` make. Giant type, an overlap, a crop off the edge, small labels where the look puts them, a cream ground with a red accent, one word in italics, one radius on everything: theirs, so kept. These rules hold no taste of their own: no colour proportion, no harmony, no count of sizes, no list of things that look like AI. Taste is theirs.
 
 A finding is four things: the layer and the check, hard or soft, where on the screen, and the smallest fix inside their look (their own ink, another crop, a device they already use). Never a new colour, face or component.
 
 ## The floor
 
-- **Phone width:** at 360 to 390px nothing scrolls sideways, nothing is clipped, nothing overlaps.
+- **Phone width:** at 360 to 390px nothing scrolls sideways, and nothing a person must read or press is cut off or hidden.
+- **Overlap is the look's to use.** A picture across a word, type over a photo, a print over the edge: on purpose, kept. A finding only when it hides what a person must read or press (a price, a label, a field, a button), or when it is plainly accidental: the same layout without it at another width.
 - **Text:** nothing is cut by its box or cut mid-word (a crop on purpose carries `data-crop`). Nothing is under 12px; body text, running text a person reads, is at least 16px. A size the person liked or asked for is kept and marked `data-board-size`: a warning with its measure.
 - **Contrast:** text against what is behind it, across its whole area, over pictures too: 4.5:1, and 3:1 for large text (24px, or 18.66px bold) and for the visible edge of a control. AAA when `DESIGN.md` or the design brief asks: 7:1 and 4.5:1. Display type laid over a picture as the look's own move: the look wins, and the measure is written down for them. A colour they liked by name and kept under the level: `WARN liked, kept` in `DESIGN.md`, a warning.
 - **Controls:** each looks like it can be used, without hovering, and nothing looks usable that is not. Targets are at least 24 by 24px, or have that much clear space (an app on touch: 44pt or 48dp). Every field has a visible label; a placeholder is not one. Focus is visible, at 3:1. Colour is never the only signal of an error, a choice or a required field.
