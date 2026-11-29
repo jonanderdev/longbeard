@@ -1,7 +1,7 @@
 <div align="center">
   <img src="logo.png" alt="Long Beard" width="350">
   <h1>Long Beard</h1>
-  <p><strong>Designs like an Art director. Codes like a Senior Engineer.</strong></p>
+  <p><strong>Designs from your references, not the model's defaults. Codes like a Senior Engineer.</strong></p>
 </div>
 
 A beard like this takes years: moving logos two pixels left, reviewing pull requests at midnight.  
@@ -16,29 +16,25 @@ It is not an agent runtime or a marketplace, and it does not turn one prompt int
 | Stage | What happens | You get |
 |---|---|---|
 | 1. Idea | The agent grills the idea, each question with its recommendation | `docs/brief.md` |
-| 2. Design | A short brief and your moodboard, then you pick a direction and variants of it. Type, colour and the other screens follow, each on your yes. [How it flows](assets/design-flow.png) | `DESIGN.md` and Figma screens marked Ready |
+| 2. Design | Your references (a Taste export, any folder or links) become three or four concepts drawn as pages, every detail in their logic; you pick one, then every key page follows, then type and colour across them, each on your yes | `DESIGN.md`, and Figma screens marked Ready if you use Figma |
 | 3. Architecture | The stack and the words the product uses, then skills for that stack, on your yes | `GLOSSARY.md`, decisions |
 | 4. Plan | Each flow is grilled, then becomes a spec and tickets in the same session | specs and tickets |
-| 5. Build | One agent per ticket, red-green one slice at a time, reviewed, checked against its Figma frame. Type `/retro` after a build that went sideways | one pull request per spec |
+| 5. Build | One agent per ticket, red-green one slice at a time, reviewed, checked against its Figma frame or concept page. Type `/retro` after a build that went sideways | one pull request per spec |
 
 Each stage writes a file the next one reads, so you can stop anywhere and come back, or join with a project that already has some of them. A CLI, API or library skips Design.
 
 ## How it designs
 
-> A product's look should be chosen by the people who own it, and built with a designer's care.
+> A model left alone makes the same page everyone gets: the stock hero, the card grid, the boxed form. Your references are how it makes yours.
 
-**You are the designer.** An AI has no taste of its own, only an average of what once looked good. So Long Beard follows an art director's process:
+- **You bring the references** and say what you like in each. Long Beard never searches for them: keep your own library (such as [Taste](https://github.com/jonanderdev/longbeard-taste)), or paste links.
+- **The agent designs as their designer would.** It names the default it is moving away from, then draws three or four concepts as pages: the first screen, the phone view and the hardest page (a form, a dense list). Every detail, down to a date picker, is drawn in your references' logic; style comes only from them.
+- **Scripts check, they don't decide:** contrast on the real page, clipped text, broken links.
+- **One core skill and small helpers.** `design` does the work; the brief questions, type and colour, a mark and Figma are separate skills you run when you need them.
 
-- **You choose.** You pick references you love, say what you like in each, and choose the result.
-- **The agent does the craft.** It adapts your references to your product as a designer would, keeping what makes each work and never copying it, develops the concepts you liked, combines what you took from each, and adds no style that is not on your board.
+- **Concepts are throwaway.** Each is deleted once what it drew exists for real, a Ready Figma frame or the shipped page; without Figma, the code is the design. A site you already have starts from its own pages.
 
-**No board yet?** It searches award-winning and most-liked work, and you mark what you like. **Have a brand?** Your colours, faces and references go in first.
-
-**Small steps.** Each design skill does one job and ends with a doc, so you run only what you need and a long run never drifts.
-
-**You leave with** a Figma file that is yours (variables, styles, components, every key screen and its states), `DESIGN.md` with the reasons behind each choice, and code checked against those screens. A poster or social post goes through the same steps and ends at an exported Figma frame.
-
-It takes some of your time, on purpose. If you want one prompt and a pretty result, another tool will serve you better.
+**You leave with** `DESIGN.md` with the reasons behind each choice, a Figma file that is yours if you use Figma, and code checked against those screens.
 
 ## The kit
 
@@ -47,13 +43,10 @@ Long Beard's own skills live in [`skills/`](skills/). The others are installed f
 | Skill | What it is for | Author |
 |---|---|---|
 | [idea](skills/idea/SKILL.md) | Grills an idea, or an existing repo, into `docs/brief.md` | Long Beard |
-| [design](skills/design/SKILL.md) | The way in: suggests which design skill to run next | Long Beard |
-| &nbsp;&nbsp;&nbsp;↳ [design-brief](skills/design-brief/SKILL.md) | A studio's questions, in one message | Long Beard |
-| &nbsp;&nbsp;&nbsp;↳ [design-moodboard](skills/design-moodboard/SKILL.md) | Your board, or a search you mark like or no | Long Beard |
-| &nbsp;&nbsp;&nbsp;↳ [design-direction](skills/design-direction/SKILL.md) | First screens from your references; you pick a direction and variants of it | Long Beard |
-| &nbsp;&nbsp;&nbsp;↳ [design-identity](skills/design-identity/SKILL.md) | Type and colour, refined on the chosen screen | Long Beard |
-| &nbsp;&nbsp;&nbsp;↳ [design-prototype](skills/design-prototype/SKILL.md) | The key screens and their states, then `DESIGN.md` | Long Beard |
-| &nbsp;&nbsp;&nbsp;↳ [design-figma](skills/design-figma/SKILL.md) | Tokens, components and Ready screens in Figma | Long Beard |
+| [design](skills/design/SKILL.md) | Your references into concepts drawn as pages, you pick one; then every key page in that look. Concepts are throwaway: Figma or the shipped code is the design | Long Beard |
+| &nbsp;&nbsp;&nbsp;↳ [design-brief](skills/design-brief/SKILL.md) | Optional: a studio's questions, in one message | Long Beard |
+| &nbsp;&nbsp;&nbsp;↳ [design-identity](skills/design-identity/SKILL.md) | Type and colour, tuned across every page, then `DESIGN.md` | Long Beard |
+| &nbsp;&nbsp;&nbsp;↳ [design-figma](skills/design-figma/SKILL.md) | Optional: tokens, components and Ready screens in Figma | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-content](skills/design-content/SKILL.md) | Optional: copy and the picture list | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-wordmark](skills/design-wordmark/SKILL.md) | Optional: a mark made from your type | Long Beard |
 | [design-check](skills/design-check/SKILL.md) | Checks a Figma or built screen against the rules and its Ready frame. Reports; never redesigns | Long Beard |
@@ -78,14 +71,14 @@ Add-ons are your choice: `init` lets you tick them, and the agent offers one whe
 
 ## The difference
 
-What the Design stage adds: an art director's process, built on references you choose.
+What the Design stage adds: your references, carried into every page, instead of the model's defaults.
 
 <img src="assets/comparison.jpg" alt="Two first screens made by asking the agent directly, beside two made with Long Beard from references">
 
 ## You need
 
 - Node 18+ for the installer; Node 22+ and Chrome for the design skills' pages and checks.
-- The Figma connection in your agent, for a project with a UI.
+- Optional: the Figma connection in your agent, to keep the design in Figma.
 
 ## Install
 
@@ -107,7 +100,7 @@ npx longbeard init
 npx longbeard init --design
 ```
 
-Only the Idea and Design stages: `idea`, the design skills, `design-check` and the Figma skills. It ends in Figma and `DESIGN.md`. Take the rest later with `npx longbeard update --full`; your design files stay as they are.
+Only the Idea and Design stages: `idea`, the design skills, `design-check` and the Figma skills. It ends in `DESIGN.md`, and in Figma if you use it. Take the rest later with `npx longbeard update --full`; your design files stay as they are.
 
 ## Start
 

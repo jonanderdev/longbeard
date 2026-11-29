@@ -1,8 +1,8 @@
 ---
 name: design-figma
 description: >
-  Use when they ask to put the design in Figma, or for its frames or
-  components. Tokens, the identity board, components and every key screen
+  Optional: use when they keep the design in Figma and ask for it there, or
+  for its frames or components. Tokens, the identity board, components and every key screen
   and state, marked Ready on approval. Runs once DESIGN.md exists, or for a
   feature's screens.
 ---
@@ -12,28 +12,22 @@ description: >
 **Needs:** `DESIGN.md`, `docs/design/design-identity.html`  
 **Writes:** Ready Figma frames
 
-Figma is the truth for screens. `DESIGN.md` is the written summary of the rules behind them. This skill builds the first from the second, faithful to the approved prototype.
+Figma is optional. With it, Figma is the truth for screens and `DESIGN.md` the written summary of the rules behind them; without it, `DESIGN.md` and the concept pages lead until the code ships, and the code is the design. This skill builds the first from the second, faithful to the approved pages.
 
 Load `figma-use`, `figma-generate-library` and `figma-generate-design`, and follow them. This skill adds only what they do not decide.
 
-**At every stop,** say what is new and the one question, in up to five lines: a path or a link instead of pasted content, one line per option, nothing they already know. Each yes is written to its doc when it is given, so the session can end at any stop. Open the first stop with where they are in the design (the steps done, this one, the ones after), what this step decides, and when it is done. An ask that belongs to another step (another page during the direction, a new colour during the prototype) is named as that step's: say so, and whether to finish this one first. **At the end,** say what is now decided, the next step and why, and to start it in a new session, with what to type; the files carry it once committed, so name their branch when a new session would not start on it; when the next step needs this working folder and the folder will not outlive the session (a cloud session), go on here and say why.
-
 ## Gate
 
-**Missing here is not missing:** before sending them back a step, look for the doc on the other branches (`git fetch`, then `git log --all --oneline -- docs/ DESIGN.md`), since a session often starts its own branch; bring what you find onto this one (`git checkout <branch> -- <path>`) and say from where.
+1. No `DESIGN.md` → `design-identity` first (or `design` while a page is not approved). Stop.
+2. No Figma connection → say the design goes on without Figma (the code becomes the design), and stop.
 
-1. No `DESIGN.md` → `design-prototype` first. Stop.
-2. No Figma connection → say Figma is required for UI projects, and stop.
-
-A graphic (the brief's surface): read [graphic.md](references/graphic.md) first.
-
-Open the approved prototype (`.longbeard/design/prototype/`, or its kept copy in `docs/design/prototype/`) beside every screen you build. If both are gone, work from `DESIGN.md` and say so.
+Open the approved concept pages (`docs/design/concepts/`) beside every screen you build.
 
 ## Rules
 
 - **One file per product.** A new one if the project has none. Its URL goes in `DESIGN.md`.
 - **Our tokens, not a kit.** Variables and styles come from `DESIGN.md`. New files can come with community kits attached; their steps say to reuse them. Do not: search the file only, and build what is missing from `DESIGN.md`. Read its tables or the token block at the top (the same tokens, written from the tables); if they differ, the tables win and `design-check` docs mode reports it.
-- **Build, do not capture.** Compose screens from tokens and components. Never run `generate_figma_design` on the prototype. For pictures, create the image frames, then `upload_assets` the prototype's own files.
+- **Build, do not capture.** Compose screens from tokens and components. Never run `generate_figma_design` on the pages. For pictures, create the image frames, then `upload_assets` the pages's own files.
 - **Themes are modes.** One colour collection, a mode per theme; each screen built once. If Figma refuses the modes, stop and ask.
 - **Pages:** Cover, Foundations, Components, one `Screens — <flow>` per flow in the brief, `Explorations` for anything kept for later.
 - **Order:** tokens and styles → the Cover board → only the components the key screens need → the key screens → their states. The library grows with features.
@@ -44,8 +38,8 @@ Open the approved prototype (`.longbeard/design/prototype/`, or its kept copy in
 - **Trust the file, not the picture.** Screenshot only after an edit returns, and read text back from the nodes. Re-wire a cloned variant's text properties; replace a swapped instance that keeps old overrides.
 - **Stand-ins are said on the frame.** Each item under Still to supply in `DESIGN.md` gets a short note beside the frame that shows it (what is a stand-in or assumed, and what replaces it), and a stand-in picture's layer is named `… (stand-in)`. The note is not part of the design. It stays until the real one is in.
 - **Finish and motion.** A static finish (a grain, a shadow, a blend) is built as fills and effects from the Finish line. Motion Figma cannot carry (scroll, physics) is a note beside the frame, from the Motion section, and not built.
-- **Faithful.** Match the approved prototype. Anything that cannot be built the same way: say so and ask. Never simplify silently.
-- **Check each screen** with `design-check` frame mode, passing the prototype shot. Fix its hard findings.
+- **Faithful.** Match the approved pages. Anything that cannot be built the same way: say so and ask. Never simplify silently.
+- **Check each screen** with `design-check` frame mode, passing the pages shot. Fix its hard findings.
 - **Ready:** on their yes to a frame, add `— Ready` to its name. Tickets link Ready frames.
 
 ## The Cover: the identity board
@@ -62,7 +56,7 @@ If a Figma decision changes a rule (a new token, a variant, a spacing step), upd
 
 Say in two lines what they now have: a Figma file of their own, with its link, built from variables and components, so a change to a token changes every screen. They can keep working in it by hand or by asking; a change to a rule goes into `DESIGN.md` too.
 
-Offer to delete `.longbeard/design/` working files: the docs, `DESIGN.md` and Figma carry the result. On no, leave them; they are gitignored. Then the next stage the router lists: architecture, which they start by typing `/grill-with-docs`: the stack, and the words the brief and these screens use, ending with the stack as an ADR in `docs/adr/`. A design-only install has none, and ends here.
+Every key screen Ready: delete the concepts (`docs/design/concepts/`, in a commit of its own, so git keeps them) and offer to delete `.longbeard/design/`. From here Figma is the design and `DESIGN.md` its rules; a concept is never the source again. Then the next stage the router lists: architecture, which they start by typing `/grill-with-docs`: the stack, and the words the brief and these screens use, ending with the stack as an ADR in `docs/adr/`. A design-only install has none, and ends here.
 
 ## Do not
 

@@ -20,7 +20,7 @@
         "figma-generate-library",
         "figma-generate-design"
       ],
-      "writes": "docs/design/, DESIGN.md, Ready Figma frames"
+      "writes": "docs/design/, DESIGN.md, Ready Figma frames (if Figma)"
     },
     {
       "name": "Architecture",
@@ -78,8 +78,8 @@
         ]
       },
       "notes": [
-        "Each stage offers the next; start it on yes. A skill you can't load: they type /<name>. Nothing here builds code: design-check runs on Figma frames and the design docs, and checking built UI needs the build stage.",
-        "UI work follows DESIGN.md and its Ready Figma frames; a mismatch is a bug."
+        "Each stage offers the next; start it on yes. A skill not listed: read its SKILL.md in .agents/skills/. Nothing here builds code: design-check runs on Figma frames and the design docs, and checking built UI needs the build stage.",
+        "UI work follows DESIGN.md and its Ready Figma frames, else its concept page; a mismatch is a bug."
       ]
     }
   },
@@ -97,34 +97,16 @@
       "author": "Long Beard",
       "license": "MIT",
       "source": "local",
-      "when": "A site, app or graphic brief, no DESIGN.md, or what next on the look",
-      "why": "Reads the project and suggests the next design skill. The way in."
+      "when": "A site, app or graphic brief, no DESIGN.md, or a look, options or pages to try",
+      "why": "Your references into three or four concepts drawn as pages, every detail in their logic, never the generic default; then every key page of the one you pick. Never searches."
     },
     {
       "name": "design-brief",
       "author": "Long Beard",
       "license": "MIT",
       "source": "local",
-      "when": "Before any other design skill",
-      "why": "The designer's questions: feel, never, apart from, fixed. Writes docs/design/design-brief.md.",
-      "via": "design"
-    },
-    {
-      "name": "design-moodboard",
-      "author": "Long Beard",
-      "license": "MIT",
-      "source": "local",
-      "when": "A design brief and no references, or a gap",
-      "why": "Read their board or search; they mark likes. Writes docs/design/design-moodboard.md.",
-      "via": "design"
-    },
-    {
-      "name": "design-direction",
-      "author": "Long Beard",
-      "license": "MIT",
-      "source": "local",
-      "when": "A moodboard, no direction",
-      "why": "A few pictures of the subject, then eight first screens, each one of your references rebuilt with your content and changed by a move or two borrowed from others, nothing off your board; you pick. Writes docs/design/design-direction.md.",
+      "when": "Before design, when they want to say how it should feel",
+      "why": "Optional. The designer questions: feel, never, apart from, fixed. Writes docs/design/design-brief.md.",
       "via": "design"
     },
     {
@@ -132,17 +114,8 @@
       "author": "Long Beard",
       "license": "MIT",
       "source": "local",
-      "when": "A direction, no identity",
-      "why": "The chosen screen's type and colours refined on it from rendered options; the identity board. Writes docs/design/design-identity.md.",
-      "via": "design"
-    },
-    {
-      "name": "design-prototype",
-      "author": "Long Beard",
-      "license": "MIT",
-      "source": "local",
-      "when": "A direction, no DESIGN.md, or a feature with screens",
-      "why": "The key screens and states, approved, then DESIGN.md.",
+      "when": "Every page approved, no DESIGN.md",
+      "why": "Type and colours tuned across every page from rendered options; the identity board, then DESIGN.md.",
       "via": "design"
     },
     {
@@ -151,7 +124,7 @@
       "license": "MIT",
       "source": "local",
       "when": "DESIGN.md, no Ready frames",
-      "why": "Tokens, the identity board, components and Ready frames in Figma.",
+      "why": "Optional: tokens, the identity board, components and Ready frames in Figma, for a design kept there.",
       "via": "design"
     },
     {
@@ -169,7 +142,7 @@
       "license": "MIT",
       "source": "local",
       "when": "An identity, and a mark wanted",
-      "why": "Optional, after the identity. A mark from its type, judged in the chosen screen.",
+      "why": "Optional, after the identity. A mark from its type, judged on the pages.",
       "via": "design"
     },
     {

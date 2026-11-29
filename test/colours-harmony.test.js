@@ -70,7 +70,3 @@ test("colours --harmony: an option under the contrast level is left out and name
   assert.match(plain.stdout.split("\n")[0], /^accent\tcomplementary\t#[0-9a-f]{6}\t\d/);
 });
 
-test("design-direction ships colours.mjs for the accent options", () => {
-  const r = spawnSync(process.execPath, [join(root, "skills/design-direction/scripts/colours.mjs"), "--harmony", "--primary", "#2b4c7e", "--ground", "#f1ede4", "--json"], { encoding: "utf8" });
-  assert.equal(r.status, 0, r.stderr);
-});

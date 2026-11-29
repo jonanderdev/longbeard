@@ -20,16 +20,11 @@ Comes out:
 - **`docs/design/design-content.md`**, committed: per key screen, what it says and shows.
 - New stand-ins join `.longbeard/design/pictures/` (gitignored), with `credits.tsv`.
 
-**At every stop,** say what is new and the one question, in up to five lines: a path or a link instead of pasted content, one line per option, nothing they already know. Each yes is written to its doc when it is given, so the session can end at any stop. Open the first stop with where they are in the design (the steps done, this one, the ones after), what this step decides, and when it is done. An ask that belongs to another step (another page during the direction, a new colour during the prototype) is named as that step's: say so, and whether to finish this one first. **At the end,** say what is now decided, the next step and why, and to start it in a new session, with what to type; the files carry it once committed, so name their branch when a new session would not start on it; when the next step needs this working folder and the folder will not outlive the session (a cloud session), go on here and say why.
-
 ## Gate
 
-**Missing here is not missing:** before sending them back a step, look for the doc on the other branches (`git fetch`, then `git log --all --oneline -- docs/ DESIGN.md`), since a session often starts its own branch; bring what you find onto this one (`git checkout <branch> -- <path>`) and say from where.
+1. A content doc exists → a change: ask what changes, and update only that.
 
-1. No `docs/design/design-brief.md` → `design-brief` first. Stop.
-2. A content doc exists → a change: ask what changes, and update only that.
-
-Read the brief (flows, key screens, identity nouns), the design brief (takeaway, voice, what is fixed) and, if they exist, the direction (what it carries, what waits for the prototype, the headline) and the identity (how pictures should feel).
+Read the brief (flows, key screens, identity nouns), the design brief (takeaway, voice, what is fixed) and, if they exist, the direction (what it carries, what waits for the pages, the headline) and the identity (how pictures should feel).
 
 ## 1. Facts first, then the draft, then ask once
 
@@ -45,7 +40,7 @@ Copy is made from facts the product has, never from plausible inventions. Before
 
 The voice is the design brief's `voice` line, as confirmed in its read-back. Do not add to it.
 
-An empty field stays empty. Never fill it with a likely fact. Each section is built from fields that have something in them. A section with none is shortened or dropped, and the doc lists what they must supply. A fact you assumed to go on is marked as assumed (see the prototype's stand-in marks), not stated as true.
+An empty field stays empty. Never fill it with a likely fact. Each section is built from fields that have something in them. A section with none is shortened or dropped, and the doc lists what they must supply. A fact you assumed to go on is marked as assumed (marked `data-standin="fact"` on the page), not stated as true.
 
 Each rhetorical device (a heading in two fragments, "X, not Y", a row of three figures) is used once per screen, where it lands hardest. A generic line gets a fact or a decision, never a synonym.
 
@@ -68,17 +63,13 @@ A fact the brief does not give (a price, an hour, a number, a name) is an assume
 
 ## 2. The picture list, and stand-ins for the gaps
 
-`design-direction` already found three or four pictures of the subject in `.longbeard/design/pictures/`. Here, list every picture the key screens need, mark which exist (theirs, or those stand-ins), and find only the missing ones: one query per picture, of the product's own subject, never the references'.
+`design` may already have found a few pictures of the subject in `.longbeard/design/pictures/`. Here, list every picture the key screens need, mark which exist (theirs, or those stand-ins), and find only the missing ones: one query per picture, of the product's own subject, never the references'.
 
 ```
 node <skill>/scripts/pictures.mjs "baker shaping dough" --out .longbeard/design/pictures --count 1
 ```
 
-It keeps only licences that hold everywhere (CC0, CC BY, CC BY-SA, public domain marked as worldwide), large enough for a screen, and adds each to `credits.tsv` with a ready credit line. Credits required by a licence must appear in the product, and the ready line is in `credits.tsv`; a share-alike picture, cropped or toned, stays under the same licence. Of the kind the look uses, treated the way the direction says (crop, toning). Show what was added on a contact sheet; they drop any they dislike. Never ranked.
-
-```
-node <skill>/scripts/contact-sheet.mjs .longbeard/design/pictures/credits.tsv --out <scratch>/pictures
-```
+It keeps only licences that hold everywhere (CC0, CC BY, CC BY-SA, public domain marked as worldwide), large enough for a screen, and adds each to `credits.tsv` with a ready credit line. Credits required by a licence must appear in the product, and the ready line is in `credits.tsv`; a share-alike picture, cropped or toned, stays under the same licence. Of the kind the look uses, treated the way the direction says (crop, toning). Show what was added; they drop any they dislike. Never ranked.
 
 Stand-ins stay marked as stand-ins everywhere they are used, until theirs replace them: each one on a screen carries `data-standin="picture"` in the markup.
 

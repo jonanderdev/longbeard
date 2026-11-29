@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 
-const scripts = join(dirname(fileURLToPath(import.meta.url)), "../skills/design-moodboard/scripts");
+const scripts = join(dirname(fileURLToPath(import.meta.url)), "../skills/design/scripts");
 const { check, PARTS, KINDS } = await import(join(scripts, "check-refs.mjs"));
 
 function folder(board, pictures = ["a.jpg", "b.jpg"]) {
@@ -58,16 +58,4 @@ test("the format doc lists the same parts and kinds as the checker", () => {
   const doc = readFileSync(join(scripts, "../references/references.md"), "utf8");
   assert.ok(doc.includes("`" + PARTS.join(" ") + "`"));
   assert.ok(doc.includes(KINDS.join(" | ")));
-});
-
-test("the moodboard groups a references card by its first part and shows its tags and star", () => {
-  const dir = folder(good);
-  const out = join(dir, "board.html");
-  const r = spawnSync(process.execPath, [join(scripts, "moodboard.mjs"), join(dir, "board.md"), "--out", out], { cwd: dir, encoding: "utf8" });
-  assert.equal(r.status, 0, r.stderr);
-  const html = readFileSync(out, "utf8");
-  assert.match(html, /data-title="r1" data-topic="Home"/);
-  assert.match(html, /data-title="r2" data-topic="Footer"/);
-  assert.match(html, /serif, airy/);
-  assert.match(html, /Starred/);
 });

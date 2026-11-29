@@ -1,61 +1,52 @@
 ---
 name: design
 description: >
-  Use when they ask what's next on the look, to start or carry on the design,
-  or name a design step without its skill. Reads the project's files, on this
-  branch or others, and names the next design-* skill and why. Runs when a
-  site, app or graphic brief has no approved DESIGN.md.
+  Use when they want to design the look, share references, ask for
+  directions, options, the pages or a prototype of the design, or ask what's
+  next on it. Turns their references into three or four concepts drawn as pages,
+  then every key page of the one they pick. Writes
+  docs/design/design-direction.md and docs/design/concepts/.
 ---
 
 # Design
 
-The design work is a family of small skills. Each does one job, reads its inputs from files, writes one doc, and ends by naming the next step, so each starts best in a fresh session: say so with every step you suggest. This skill only reads the project and suggests.
+You are the designer their references point to. Their look is theirs; the craft is all yours.
 
-It ends in work they can deliver: `DESIGN.md`, and a Figma file of their own (variables, styles, the identity board, components, every key screen with its states). Say so in one line the first time you suggest a step in a project with no design docs, never again.
+Concepts are drawings in HTML for deciding the design, never kept as the design. A concept is deleted once what it drew exists for real: a Ready Figma frame, or the page shipped in code. The build follows it until then and never copies its code.
 
-## The family
+**Needs:** `docs/brief.md`, and their references: a folder as Taste exports it ([the format](references/references.md)), a folder of pictures, or links  
+**Uses if there:** `docs/design/design-brief.md`, `docs/design/design-content.md`  
+**Writes:** `docs/design/design-direction.md`, `docs/design/concepts/`; works in `.longbeard/design/` (add it to `.gitignore`)
 
-Each skill's top lines say what it **Needs**, **Uses if there** and **Writes**: read those, not this table, to see what a skill is missing.
+**A graphic** (a poster, a card, a social post): each concept is the piece itself, at its real size; it ends at the chosen one, exported with `capture.mjs`, and the graphics list of the rules applies.
 
-| Skill | Job |
+**Where they are.** `design-direction.md` with pages not approved: go on at **6**. `DESIGN.md` exists: design only a feature's new parts, on the pages around them. A site with no `DESIGN.md`: capture its pages first; they are the default the concepts move from. No design brief: offer `design-brief` once, and go on without it if they say no.
+
+1. **Their references.** Read them where they are; a link: `capture.mjs <url> --out references/<name>.jpg` beside them, so a new session has it. Each `like:` and `avoid:` is their words; with none, ask what they like in each and why. Never search for references or pick them. Pictures of the subject: theirs, or stand-ins from `pictures.mjs "<query>"`, each marked `data-standin="picture"` (a fact the brief lacks: `data-standin="fact"`).
+2. **Understand each reference before you use it:** what they like and why, what they leave out. Then its goal (what it makes you feel) and its approach: the grid, the share of the screen each block takes, type sizes against the width, spacing, colour roles, faces (the closest free font), how pictures sit, how its small things are drawn: links, labels, rules, lists.
+3. **Name the default first:** the page a model makes for this product with no references (the stock hero, the card grid, the boxed form, the month calendar). Every choice moves away from it, and you say how.
+4. **Three or four concepts.** Each from one reference as its base (starred first), changed by one or two moves from their other likes, placed where their why says. Each concept is three pages in `.longbeard/design/concepts/`: `<concept>-first.html` (1440 by 900), `<concept>-phone.html` (the same page, 390 wide) and `<concept>-<key>.html`, the hardest key page (a form, the densest list).
+   - **Style only from their references:** no face, colour, gradient, shadow, radius, button style or effect none of them has. Never a copy: their idea, rebuilt for this product.
+   - **Design everything in their logic.** A date picker, a field, a price, an error, a footer: what they never show, draw as their designer would. A stock input or calendar in a crafted look is a fault. Too far from anything they gave: say so and ask for a reference.
+   - **The first screen is the frame, as a system:** header, navigation, grid, type sizes, colour roles and spacing hold on every page; each page opens with its own job, never the first screen's hero again. A page carries only as much text as its base does.
+   - **Look before you show.** Render every page and look at it. The floor holds (`screen-contrast.mjs`, `rules.mjs`): contrast, nothing a person must read or press cut off or hidden, no sideways scroll, labelled fields, visible focus. It never asks you to change the look: fix inside it, and a failing colour everywhere, never on one page.
+5. **Show the pages themselves:** paths, or in a cloud session `bundle.mjs <page> --out <file>` each, published as one private page. One line per concept: its base, the default it leaves, the brief line it serves best. Recommend by the brief, never your taste. They pick, graft ("1 with 3's header"), or ask for more. On a pick, write `design-direction.md`.
+6. **The pages.** Every key page of the brief, drawn from the chosen concept in `docs/design/concepts/` (committed only so a new session has them until Figma), linked as a site: real content, every width down to 390, the states a person meets. All load one `look.css` with faces and colours as custom properties. Before showing a page, `design-check` page mode, and fix what you agree with. Mark each approved on their yes. All approved: `design-identity` (type, colour, `DESIGN.md`), best in a new session.
+
+```markdown
+# Direction: <product>
+- concept: <the chosen concept's idea, as a designer would defend it>
+- away from: <the default, and how this moves off it>
+- holds on every page: <header, grid, type sizes, colour roles, spacing, pictures>
+- look as built: <display face> with <body face>; ground <#…>, ink <#…>, accent <#… or none>
+
+## Principles
+- <three to five things every page does, in their words where they gave some>
+
+## Pages
+| Page | State |
 |---|---|
-| `design-brief` | The questions a designer asks before looking: what the first screen must do, feel and never-feel, who to stand apart from, what is fixed |
-| `design-moodboard` | Read their board and fill its gaps, or find references they mark like or no; each like keeps its product's other screens; a big board is grouped by eye into headings |
-| `design-direction` | Pictures of the subject, then eight first screens, each one of their references adapted to the product as a designer would (never a copy), with a move or two from the others; nothing off the board, nothing they said to leave out. One agent builds them, scripts check contrast and clipped text; they choose, or ask for more or a mix |
-| `design-identity` | The chosen screen's type and colours, refined on it from rendered options and a few bounded controls; the identity board |
-| `design-prototype` | The key screens and their states in the chosen screen's frame, each page opening with its own job, one page per session, checked by script and shown as one set; every page approved → `DESIGN.md` |
-| `design-figma` | Tokens, the identity board, components and Ready frames |
-| `design-content` | Optional, any time. What each screen says and shows: copy, and the full picture list |
-| `design-wordmark` | Optional, after the identity. A mark made from the chosen type |
-| `design-check` | Checks a screen against the rules and `DESIGN.md` |
+| home | approved |
+```
 
-**Two folders.** `docs/design/` is committed: the docs describe the style, never a source (no brand, site, person, link, or path into `.longbeard/`). `.longbeard/design/` is the agents' working folder, gitignored, and may not survive; the docs carry the meaning. Where it will not outlive the session (a cloud session), the chosen screen and approved pages are kept in `docs/design/prototype/`, with no reference left in them. On the first write of either, add `.longbeard/design/` to `.gitignore` if it is missing, and say why in one line. An older `design-exploration/` folder is left alone.
-
-## What to suggest
-
-Look at the repo; do not ask what is there. **Missing here is not missing:** look for the doc on the other branches (`git fetch`, then `git log --all --oneline -- docs/ DESIGN.md`), since a session often starts its own branch; bring what you find onto this one (`git checkout <branch> -- <path>`) and say from where. Read the design brief's `pace` first: at `quick`, skip what is marked optional and say so. Then say in up to four lines where the project stands and the one next step, with the reason.
-
-1. No `docs/brief.md` → `idea`. The brief says no UI → nothing to design; say so.
-2. No `docs/design/design-brief.md` → `design-brief`.
-3. No moodboard (no `design-moodboard.md`, and no board or folder named) → `design-moodboard`. Never skipped.
-4. **The board's size:** under about 8, or a key screen nothing shows → `design-moodboard` for the gap only (at `quick`, three are enough).
-5. No `design-direction.md` → `design-direction`.
-6. No `design-identity.md` → `design-identity`.
-7. No `DESIGN.md` → `design-prototype`; its ledger, `docs/design/design-prototype.md`, names the next page.
-8. `DESIGN.md` and no Ready frames → `design-figma`.
-9. `DESIGN.md` exists → a feature: `design-prototype` (feature loop). A rebrand starts again at `design-direction`.
-
-A graphic takes the same steps and ends at its exported Figma frame; never offer Architecture.
-
-Offered once, never pushed, not at `quick`: `design-content` when they ask about copy or imagery or need more pictures than the direction found; `design-wordmark` once the identity is chosen and the name is only set in the display face. A no stands.
-
-> You have a brief, a design brief and a moodboard of 34 references. Next: **design-direction**, eight first screens built from them, best in a new session: type `/design-direction`. Your board is small enough to skip sorting.
-
-Then stop. They type the skill, or say yes and you load it.
-
-**A `DESIGN.md` they bring** has no token tables of ours (rows like `color/ink`). Until `design-prototype` writes ours, steps 7 to 9 treat it as none: say so once, and offer it as the identity's starting point, every value in it kept unless they change it.
-
-## Do not
-
-- Run a skill without their yes, or two at once.
-- Write any doc yourself. Each belongs to its skill.
+Nothing kept names a reference, a link or a path into `.longbeard/`.

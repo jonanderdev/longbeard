@@ -36,6 +36,7 @@ function setup(manifest = { agents: ["claude-code"], items: catalog }) {
   write(join(fake, "npx"), `#!/bin/sh\necho "$@" >> "${log}"\n`);
   chmodSync(join(fake, "npx"), 0o755);
   const run = (...flags) => {
+    if (flags[0] === "--claude") writeFileSync(join(project, "CLAUDE.md"), flags.splice(0, 2)[1]);
     const command = flags[0] === "update" ? flags.shift() : "init";
     const result = spawnSync(process.execPath, [join(pkg, "bin/long-beard.js"), command, ...flags], {
       cwd: project,
@@ -49,6 +50,7 @@ function setup(manifest = { agents: ["claude-code"], items: catalog }) {
     return {
       calls,
       router: readFileSync(join(project, "AGENTS.md"), "utf8"),
+      claude: readFileSync(join(project, "CLAUDE.md"), "utf8"),
       taken: Object.keys(lock.skills).sort(),
       shape: lock.shape,
     };
@@ -172,4 +174,12 @@ test("init --design stops on a whole-pipeline project, and refuses --full beside
   run("--yes");
   assert.throws(() => run("--yes", "--design"), /whole pipeline already/);
   assert.throws(() => run("--yes", "--design", "--full"), /opposites/);
+});
+
+test("init makes CLAUDE.md read AGENTS.md, once, keeping what was there", skip, () => {
+  assert.equal(setup()("--yes").claude, "@AGENTS.md\n");
+  const run = setup();
+  const { claude } = run("--claude", "# Ours\n", "--yes");
+  assert.equal(claude, "@AGENTS.md\n\n# Ours\n");
+  assert.equal(run("update").claude, claude);
 });

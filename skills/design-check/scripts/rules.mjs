@@ -1,32 +1,27 @@
 #!/usr/bin/env node
 // The hard rules a browser can measure, measured. Opens a page headless at a
 // desktop and a phone width and prints findings in design-check's table, each
-// tied to a rule in design-rules.md. Node 22+, an installed Chrome, no
+// tied to the floor in design-rules.md. Node 22+, an installed Chrome, no
 // dependencies.
 //
-//   node rules.mjs "file://$PWD/.longbeard/design/prototype/home.html" --screen home
+//   node rules.mjs "file://$PWD/docs/design/concepts/home.html" --screen home
 //   node rules.mjs http://localhost:3000/orders --screen orders --cookie "session=abc" --app
 //
 // Checks (all hard):
-//   13 Responsive     nothing runs past the screen's edge at phone width (sideways scroll)
-//   10 Accessibility  targets at least 24x24 CSS px, or 24 px of clear space around them
+//   Phone width      nothing runs past the screen's edge at phone width (sideways scroll)
+//   Access           targets at least 24x24 CSS px, or 24 px of clear space around them
 //                     (--app: 44x44 at phone width, no spacing exception; links inside a
 //                     sentence are exempt, as WCAG 2.2 exempts them)
-//   10 Accessibility  every input has a visible label (a placeholder or an aria-label alone is not one)
-//   10 Accessibility  a focused control shows a change (outline, ring, fill, border). Real Tab
+//   Access           every input has a visible label (a placeholder or an aria-label alone is not one)
+//   Access           a focused control shows a change (outline, ring, fill, border). Real Tab
 //                     presses; the 3:1 contrast of the indicator is NOT measured
-//   11 Copy           no lorem ipsum, and no text that is only "Title", "Button", "User Name"...
-//   5  Typography     text cut by its container, including an ellipsis. Text cut on purpose
+//   Copy             no lorem ipsum, and no text that is only "Title", "Button", "User Name"...
+//   Text             text cut by its container, including an ellipsis. Text cut on purpose
 //                     carries data-crop on the element (or one above it) and is skipped
-//   5  Typography     text size: nothing under 12px; text a person acts on (links, buttons,
-//                     labels, fields, navigation) at least 14px; body (running text of 60
-//                     characters or more) at least 16px. Text marked data-board-size (on it or
+//   Text             text size: nothing under 12px; body (running text of 60 characters or
+//                     more, not a control) at least 16px. Text marked data-board-size (on it or
 //                     above it: the board shows it that small and the person kept it) is a
 //                     warning with its measure, not a block
-// Soft (reported, never blocking):
-//   6  Colour         proportion on the first screen, text and pictures left out: the ground
-//                     (the largest colour) under 50%, or the accent over 20% (--accent "#hex"
-//                     names it; else the most saturated colour). A board that does otherwise wins
 // Not checked, on purpose: overlap, collision, alignment, empty space, section height. They are
 // the look's own moves. Not checked either: contrast (screen-contrast.mjs), states, hierarchy.
 //
@@ -34,8 +29,8 @@
 //   rounds.json    per screen: a run on a changed page is a round. Fix after every run, then
 //                  run again: two runs with no fix between are one round, and so is a first run
 //                  of another state of the same screen (another url, same --screen). After
-//                  --rounds (2: a check and one re-check) it says "rounds used up": stop fixing,
-//                  report what is open.
+//                  --rounds (2: a check and one re-check) it says "rounds used up": no more rounds;
+//                  a real fault is still fixed, the rest reported as open.
 //   waivers.json   --waive <id> --reason "why this finding is false", one finding at a time. The id
 //                  is in the Where cell. A reason of fewer than three words is refused. Waived
 //                  findings are still listed, with the reason.
@@ -46,8 +41,7 @@
 // run. A check that could not run is "not checked", never passed. The first failure on a screen
 // says what to do; the second says to report it as not checked and go on.
 //   --widths 1440,390, --screen name, --app, --cookie "a=b; c=d", --wait 300 (ms), --timeout 120000
-//   (ms for the whole run; every browser call also has its own 15 s limit), --rounds 2, --dir,
-//   --accent "#hex" (the accent from DESIGN.md, for the proportion), --json
+//   (ms for the whole run; every browser call also has its own 15 s limit), --rounds 2, --dir, --json
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -75,12 +69,11 @@ const reason = flag("reason");
 const shipWords = flag("ship");
 const app = has("app");
 const json = has("json");
-const accentArg = flag("accent");
 const [url] = args;
-const usage = 'usage: node rules.mjs "<file:// or http(s):// url>" [--screen name] [--widths 1440,390] [--app] [--cookie "a=b"] [--wait 300] [--timeout 120000] [--rounds 2] [--dir .longbeard/design] [--accent "#hex"] [--json]\n       node rules.mjs --screen name --waive <id> --reason "why this finding is false"\n       node rules.mjs --screen name --ship "the person\'s words"';
+const usage = 'usage: node rules.mjs "<file:// or http(s):// url>" [--screen name] [--widths 1440,390] [--app] [--cookie "a=b"] [--wait 300] [--timeout 120000] [--rounds 2] [--dir .longbeard/design] [--json]\n       node rules.mjs --screen name --waive <id> --reason "why this finding is false"\n       node rules.mjs --screen name --ship "the person\'s words"';
 const recording = Boolean(waiveId || shipWords);
 const usageOk = recording ? Boolean(screenArg || url) && args.length <= 1 : url && args.length === 1 && /^(https?|file):/.test(url);
-if (!usageOk || widths.some((w) => !(w >= 200 && w <= 3840)) || !(wait >= 0 && wait <= 10000) || !(totalMs >= 5000) || !(limit >= 1) || (waiveId && shipWords) || (reason && !waiveId) || (accentArg && !/^#?[0-9a-f]{6}$/i.test(accentArg))) {
+if (!usageOk || widths.some((w) => !(w >= 200 && w <= 3840)) || !(wait >= 0 && wait <= 10000) || !(totalMs >= 5000) || !(limit >= 1) || (waiveId && shipWords) || (reason && !waiveId)) {
   console.error(usage);
   process.exit(2);
 }
@@ -184,7 +177,9 @@ function findChrome() {
 const exe = findChrome();
 if (!exe) couldNot("No Chrome/Edge/Chromium found. Install one or set CHROME_PATH.");
 const dir = mkdtempSync(join(tmpdir(), "rules-"));
-const proc = spawn(exe, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--force-color-profile=srgb", "--hide-scrollbars", "--allow-file-access-from-files", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const proc = spawn(exe, ["--headless=new",
+    // Chrome refuses to start as root (a cloud container) without this.
+    ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--force-color-profile=srgb", "--hide-scrollbars", "--allow-file-access-from-files", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 process.once("exit", () => {
   try {
     proc.kill("SIGKILL");
@@ -283,7 +278,7 @@ function staticChecks(opt) {
 
   // 13: nothing runs past the screen's edge at phone width.
   if (phone)
-    run("13 sideways", () => {
+    run("sideways", () => {
       const root = document.scrollingElement;
       // A page whose root or body clips sideways does not scroll sideways: it cuts instead.
       const hx = getComputedStyle(document.documentElement).overflowX, bx = getComputedStyle(document.body).overflowX;
@@ -312,13 +307,13 @@ function staticChecks(opt) {
         over.push({ el, by: Math.round(Math.max(r.right - vw, -r.left)) });
       }
       const outer = over.filter((o) => !over.some((p) => p.el !== o.el && p.el.contains(o.el)));
-      for (const o of outer.slice(0, 6)) add("13 Responsive", "sideways", o.el, `runs ${o.by}px past the screen's edge${scrolls ? ", so the page scrolls sideways" : ", and is cut"}`);
-      if (scrolls && !outer.length) add("13 Responsive", "sideways", document.body, `the page is ${root.scrollWidth - root.clientWidth}px wider than the screen`);
+      for (const o of outer.slice(0, 6)) add("Phone width", "sideways", o.el, `runs ${o.by}px past the screen's edge${scrolls ? ", so the page scrolls sideways" : ", and is cut"}`);
+      if (scrolls && !outer.length) add("Phone width", "sideways", document.body, `the page is ${root.scrollWidth - root.clientWidth}px wider than the screen`);
     });
 
   // 10: targets.
   const min = opt.app && phone ? 44 : 24;
-  run("10 targets", () => {
+  run("targets", () => {
     const sel = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=link], [role=checkbox], [role=radio], [role=tab], [role=menuitem], [role=switch], [onclick]';
     const targets = [];
     for (const el of document.body.querySelectorAll(sel)) {
@@ -350,12 +345,12 @@ function staticChecks(opt) {
         });
         if (clear && r.width >= 1 && r.height >= 1 && small(b)) continue;
       }
-      add(min === 44 ? "10 Accessibility, apps list" : "10 Accessibility", "target", el, `${Math.round(r.width)}×${Math.round(r.height)}px, needs ${min}×${min}${min === 24 ? " or 24px of clear space around it" : " for touch"}`);
+      add(min === 44 ? "Access, apps" : "Access", "target", el, `${Math.round(r.width)}×${Math.round(r.height)}px, needs ${min}×${min}${min === 24 ? " or 24px of clear space around it" : " for touch"}`);
     }
   });
 
   // 10: every input has a visible label.
-  run("10 labels", () => {
+  run("labels", () => {
     const shown = (l) => {
       if (!l || !visible(l)) return false;
       const r = l.getBoundingClientRect();
@@ -368,12 +363,12 @@ function staticChecks(opt) {
       const labelled = [...(el.labels || [])].some(shown) || (el.getAttribute("aria-labelledby") || "").split(/\s+/).some((id) => shown(document.getElementById(id)));
       if (labelled) continue;
       const how = el.getAttribute("placeholder") ? "only a placeholder" : el.getAttribute("aria-label") || el.title ? "only a hidden name (aria-label or title), none you can see" : "no label";
-      add("10 Accessibility", "label", el, `input with ${how}`);
+      add("Access", "label", el, `input with ${how}`);
     }
   });
 
   // 11: placeholder copy.
-  run("11 copy", () => {
+  run("copy", () => {
     const stock = new Set(["title", "button", "user name", "heading", "subheading", "subtitle", "placeholder", "your text here", "body text", "sample text", "text here"]);
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -383,16 +378,16 @@ function staticChecks(opt) {
       const lorem = /lorem ipsum|dolor sit amet|consectetur adipiscing/i.test(t);
       // A field's own name ("Title" on a label or a column) is a label, not placeholder copy.
       const stockWord = stock.has(t.toLowerCase()) && !el.closest("label, legend, th, option, dt, summary");
-      if (lorem || stockWord) add("11 Copy", "placeholder", el, `"${t.length > 40 ? `${t.slice(0, 39)}…` : t}" is ${lorem ? "lorem ipsum" : "placeholder copy"}`);
+      if (lorem || stockWord) add("Copy", "placeholder", el, `"${t.length > 40 ? `${t.slice(0, 39)}…` : t}" is ${lorem ? "lorem ipsum" : "placeholder copy"}`);
     }
     for (const el of document.body.querySelectorAll("[placeholder], img[alt]")) {
       const t = el.getAttribute("placeholder") || el.getAttribute("alt") || "";
-      if (/lorem ipsum|dolor sit amet/i.test(t) && visible(el)) add("11 Copy", "placeholder", el, "lorem ipsum in its placeholder or alt");
+      if (/lorem ipsum|dolor sit amet/i.test(t) && visible(el)) add("Copy", "placeholder", el, "lorem ipsum in its placeholder or alt");
     }
   });
 
   // 5: text cut by its container. Text cut on purpose carries data-crop.
-  run("5 clipped", () => {
+  run("clipped", () => {
     const cuts = (v) => v === "hidden" || v === "clip";
     const done = new Set();
     for (const el of all) {
@@ -437,12 +432,12 @@ function staticChecks(opt) {
           if (shows && cut) how = "some of its text is cut by the box around it";
         }
       }
-      if (how && !done.has(el)) (done.add(el), add("5 Typography", "clipped", el, how));
+      if (how && !done.has(el)) (done.add(el), add("Text", "clipped", el, how));
     }
   });
 
-  // 5: text size. Nothing under 12px; what a person acts on 14px; body 16px.
-  run("5 size", () => {
+  // 5: text size. Nothing under 12px; body 16px. Small labels where the look puts them are the look's.
+  run("size", () => {
     const act = 'a, button, label, input, select, textarea, summary, legend, nav, [role=button], [role=link], [role=tab], [role=menuitem], [role=option]';
     const done = new Set();
     const size = (el) => parseFloat(getComputedStyle(el).fontSize);
@@ -453,10 +448,10 @@ function staticChecks(opt) {
       const acts = !!el.closest(act);
       const block = el.closest("p, li, dd, blockquote");
       const body = !acts && block && !el.closest("figcaption, small, footer, aside, sup, sub") && (block.innerText || "").trim().length >= 60;
-      const [floor, role] = acts ? [14, "text a person acts on"] : body ? [16, "body text"] : [12, "text"];
+      const [floor, role] = body ? [16, "body text"] : [12, "text"];
       if (px >= floor - 0.05) return;
       const board = !!el.closest("[data-board-size]");
-      found.push({ rule: "5 Typography", check: "size", level: board ? "warn" : "hard", path: path(el), desc: desc(el), detail: `${Math.round(px * 10) / 10}px ${role}, floor ${floor}px${board ? " (data-board-size: the board's size, kept)" : ""}` });
+      found.push({ rule: "Text", check: "size", level: board ? "warn" : "hard", path: path(el), desc: desc(el), detail: `${Math.round(px * 10) / 10}px ${role}, floor ${floor}px${board ? " (data-board-size: the board's size, kept)" : ""}` });
     };
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -470,71 +465,6 @@ function staticChecks(opt) {
   });
 
   return { found, notChecked };
-}
-
-// Colour proportion of the first screen, from a shot with the text hidden. Pictures are left out.
-// Returns { shares: [{ hex, share, chroma }], ground, accent } in shares of the pixels counted.
-async function colourProportion(opt) {
-  const out = [];
-  for (const el of document.body.querySelectorAll("*")) {
-    const s = getComputedStyle(el);
-    if (el.matches("img, video, canvas, picture, iframe, svg image, object, embed") || /url\(/.test(s.backgroundImage)) {
-      const r = el.getBoundingClientRect();
-      if (r.width >= 1 && r.height >= 1) out.push(r);
-    }
-  }
-  const img = new Image();
-  img.src = `data:image/png;base64,${opt.png}`;
-  await img.decode();
-  const c = document.createElement("canvas");
-  c.width = img.naturalWidth;
-  c.height = img.naturalHeight;
-  const g = c.getContext("2d", { willReadFrequently: true });
-  g.drawImage(img, 0, 0);
-  const px = g.getImageData(0, 0, c.width, c.height).data;
-  const lin = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-  const lab = (r, gr, b) => {
-    const [R, G, B] = [lin(r), lin(gr), lin(b)];
-    const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B), m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B), s2 = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
-    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s2, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s2, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s2];
-  };
-  const buckets = new Map();
-  let total = 0;
-  const step = 2;
-  for (let y = 0; y < c.height; y += step)
-    for (let x = 0; x < c.width; x += step) {
-      if (out.some((r) => x >= r.left && x < r.right && y >= r.top && y < r.bottom)) continue;
-      const i = (y * c.width + x) * 4;
-      const key = ((px[i] >> 3) << 10) | ((px[i + 1] >> 3) << 5) | (px[i + 2] >> 3);
-      const b = buckets.get(key) || { n: 0, r: px[i], g: px[i + 1], b: px[i + 2] };
-      b.n++;
-      buckets.set(key, b);
-      total++;
-    }
-  if (!total) return { shares: [], ground: null, accent: null };
-  // Near colours are one colour: a bucket joins the biggest cluster within a small distance.
-  const clusters = [];
-  for (const b of [...buckets.values()].sort((a, z) => z.n - a.n)) {
-    const L = lab(b.r, b.g, b.b);
-    const near = clusters.find((k) => Math.hypot(k.lab[0] - L[0], k.lab[1] - L[1], k.lab[2] - L[2]) < 0.06);
-    if (near) near.n += b.n;
-    else clusters.push({ n: b.n, lab: L, rgb: [b.r, b.g, b.b] });
-  }
-  const hex = (rgb) => `#${rgb.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
-  const shares = clusters.sort((a, z) => z.n - a.n).map((k) => ({ hex: hex(k.rgb), share: k.n / total, chroma: Math.hypot(k.lab[1], k.lab[2]), lab: k.lab }));
-  const ground = shares[0];
-  let accent = null;
-  if (opt.accent) {
-    const h = opt.accent.replace("#", "");
-    const A = lab(parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16));
-    const near = shares.filter((k) => Math.hypot(k.lab[0] - A[0], k.lab[1] - A[1], k.lab[2] - A[2]) < 0.06);
-    accent = { hex: `#${h.toLowerCase()}`, share: near.reduce((a, k) => a + k.share, 0), named: true };
-  } else {
-    // Unnamed, the accent is the most saturated colour other than the ground.
-    const pick = shares.slice(1).filter((k) => k.chroma >= 0.1 && k.share >= 0.005).sort((a, z) => z.chroma - a.chroma)[0];
-    if (pick) accent = { hex: pick.hex, share: pick.share, named: false };
-  }
-  return { shares: shares.slice(0, 4).map(({ hex: h, share }) => ({ hex: h, share })), ground: { hex: ground.hex, share: ground.share }, accent };
 }
 
 // The focus check. Called once to take the baseline, then after each Tab.
@@ -599,12 +529,10 @@ const FIX = {
   placeholder: "Write the real copy, in the product's voice.",
   clipped: "Let the box grow or the text wrap, so no word is cut. If the cut is the look, mark that element data-crop.",
   size: "Scale the step up, keeping the reference's proportions between sizes. If the board shows it this small and the person kept it, mark it data-board-size.",
-  proportion: "Let the ground dominate, the primary support and the accent stay small (about 60/30/10). If the board clearly does otherwise, keep it and say so in a note.",
 };
-const RULE_OF = { focus: "10 Accessibility" };
+const RULE_OF = { focus: "Access" };
 const found = new Map();
 const notChecked = [];
-const proportions = [];
 const checkedAt = new Map();
 const evaluate = async (expression, call) => {
   const r = await call("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
@@ -659,26 +587,7 @@ try {
         if (step.done) break;
       }
     } catch (e) {
-      notChecked.push({ check: "10 focus", width: w, why: String(e.message).slice(0, 80) });
-    }
-    // Colour proportion, last: it hides the text. The first screen only, as a person meets it.
-    try {
-      await evaluate(`(() => {
-  window.scrollTo(0, 0);
-  if (document.activeElement) document.activeElement.blur();
-  const s = document.createElement("style");
-  s.textContent = "* { color: transparent !important; text-shadow: none !important; -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important; caret-color: transparent !important; outline: none !important; }";
-  document.head.appendChild(s);
-  return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(true))));
-})()`, call);
-      const shot = await call("Page.captureScreenshot", { format: "png" });
-      const p = await evaluate(`(${colourProportion})(${JSON.stringify({ png: shot.result.data, accent: accentArg })})`, call);
-      proportions.push({ width: w, ...p });
-      const pct = (x) => `${Math.round(x * 100)}%`;
-      if (p.ground && p.ground.share < 0.5) record1({ rule: "6 Colour", level: "soft", path: "ground", desc: "first screen", detail: `the ground (${p.ground.hex}) covers ${pct(p.ground.share)}; it should dominate (about 60%)` }, w, "proportion");
-      if (p.accent && p.accent.share > 0.2) record1({ rule: "6 Colour", level: "soft", path: "accent", desc: "first screen", detail: `the accent (${p.accent.hex}${p.accent.named ? "" : ", read as the most saturated colour"}) covers ${pct(p.accent.share)}; it should stay small (about 10%)` }, w, "proportion");
-    } catch (e) {
-      notChecked.push({ check: "6 proportion", width: w, why: String(e.message).slice(0, 80) });
+      notChecked.push({ check: "focus", width: w, why: String(e.message).slice(0, 80) });
     }
     checkedAt.set(w, true);
   }
@@ -712,11 +621,11 @@ rounds[screen] = { round, fps: { ...fps, [key]: fingerprint }, at: today(), fail
 writeJson(roundsFile, rounds);
 
 const widthNote = widths.join(" and ");
-const checks = [["13 sideways", "13 sideways scroll (phone width)"], ["10 targets", `10 targets (${app ? "44 on phone, 24 otherwise" : "24"})`], ["10 labels", "10 visible labels"], ["10 focus", "10 focus shown (not its contrast)"], ["11 copy", "11 placeholder copy"], ["5 clipped", "5 clipped text (data-crop skipped)"], ["5 size", "5 text size (12 / 14 / 16)"], ["6 proportion", "6 colour proportion (soft)"]];
-if (!widths.some((w) => w <= 480)) notChecked.push({ check: "13 sideways", width: widths.join(","), why: "no phone width (480 or less) in --widths" });
+const checks = [["sideways", "sideways scroll (phone width)"], ["targets", `targets (${app ? "44 on phone, 24 otherwise" : "24"})`], ["labels", "visible labels"], ["focus", "focus shown (not its contrast)"], ["copy", "placeholder copy"], ["clipped", "clipped text (data-crop skipped)"], ["size", "text size (12, body 16)"]];
+if (!widths.some((w) => w <= 480)) notChecked.push({ check: "sideways", width: widths.join(","), why: "no phone width (480 or less) in --widths" });
 const done = checks.filter(([key]) => !notChecked.some((n) => n.check === key)).map(([, label]) => label);
 if (json) {
-  console.log(JSON.stringify({ screen, round, limit, roundsUsedUp: round >= limit && open.length > 0, closed, open, reported, waived, proportions, notChecked, checked: done }, null, 1));
+  console.log(JSON.stringify({ screen, round, limit, roundsUsedUp: round >= limit && open.length > 0, closed, open, reported, waived, notChecked, checked: done }, null, 1));
 } else {
   console.log(`rules: ${screen} at ${widthNote}, round ${round} of ${limit}${beyond ? " (this page changed after the last round: not counted)" : changed || !used ? "" : seen ? " (the page has not changed since the last run)" : " (another state of this screen: same round)"}`);
   if (closed) console.log(`closed by the person on ${closed.at}: "${closed.words}". Do not fix more. Report what is open.`);
@@ -735,13 +644,12 @@ if (json) {
     for (const f of reported.slice(0, 20)) console.log(`| ${f.rule} | ${f.level} | ${f.where.replace(/\|/g, "/")} [${f.id}] | ${FIX[f.check]} |`);
     if (reported.length > 20) console.log(`(${reported.length - 20} more, not listed: --json has all)`);
   }
-  for (const p of proportions) if (p.ground) console.log(`colour proportion at ${p.width}: ground ${p.ground.hex} ${Math.round(p.ground.share * 100)}%${p.shares.slice(1).map((k) => `, ${k.hex} ${Math.round(k.share * 100)}%`).join("")}${p.accent ? `; accent ${p.accent.hex} ${Math.round(p.accent.share * 100)}%` : ""}`);
   if (waived.length) {
     console.log(`waived (${waived.length}), listed so the person sees them:`);
     for (const f of waived) console.log(`- ${f.rule}: ${f.where} [${f.id}]: ${waivers.find((w) => w.screen === screen && w.id === f.id).reason}`);
   }
   for (const n of notChecked) console.log(`not checked: ${n.check} at ${n.width} (${n.why})`);
-  if (open.length && !closed && round >= limit) console.log("rounds used up: stop fixing. Report the findings above as open.");
+  if (open.length && !closed && round >= limit) console.log("rounds used up: no more rounds. Still fix a finding that is a real fault you can fix inside the look; report every one left as open.");
   else if (open.length && !closed) console.log(`${open.length} hard finding${open.length > 1 ? "s" : ""} open. Fix them (or waive one that is false: --waive <id> --reason "…"), then run again.`);
 }
 process.exit(open.length && !closed ? 1 : notChecked.length ? 3 : 0);

@@ -10,8 +10,8 @@ An engineer-designer who ships products with agents and wants work worth deliver
 
 ## Flows
 1. Start from an idea: install in an empty folder, say what to make, and have a one-page brief that was grilled and agreed.
-2. Choose a look: pick references and say what is liked in each, choose from rendered screens, and leave with `DESIGN.md` and Figma frames marked Ready. A poster or social post ends at an exported frame.
-3. Build a flow: turn it into a spec, then tickets, then one pull request checked against its Ready frames.
+2. Choose a look: pick references and say what is liked in each, choose from concepts drawn as pages, and leave with `DESIGN.md` (and Figma frames marked Ready, if they use Figma). A poster or social post ends at its chosen concept, exported.
+3. Build a flow: turn it into a spec, then tickets, then one pull request checked against its Ready frames or concept pages.
 4. Catch up an existing project: the agent drafts the brief from what is there, asks only about the gaps, and skips the stages already done.
 5. Update the kit: new skills arrive, dropped ones go, and edited ones stay.
 
@@ -19,7 +19,7 @@ An engineer-designer who ships products with agents and wants work worth deliver
 - None.
 
 ## Surface
-no UI. An installer and a set of agent skills. The pages a person clicks (the picker, the board, the canvas) are steps inside a skill.
+no UI. An installer and a set of agent skills. The pages a person looks at (the concepts) are steps inside a skill.
 
 ## V1 and later
 - v1: all five flows, already shipped.
@@ -40,7 +40,7 @@ no UI. An installer and a set of agent skills. The pages a person clicks (the pi
 - personality: wry, patient, exacting. Says: "It asks before it draws, and it draws before it codes." Never: "One prompt, a stunning page."
 
 ## Identity nouns
-Beard, moodboard, reference, frame, brief, ticket, pull request.
+Beard, reference, concept, frame, brief, ticket, pull request.
 
 ## Out of scope
 - An agent runtime.

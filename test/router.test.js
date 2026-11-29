@@ -29,7 +29,7 @@ test("the router stays under 200 words before add-ons", () => {
 test("the design family is reached through design, not a router line each", () => {
   const generated = spawnSync(process.execPath, [join(root, "bin/long-beard.js"), "router"], { encoding: "utf8" });
   assert.match(generated.stdout, /^\| Design \| [^|]*\| design → /m);
-  for (const name of ["design-brief", "design-moodboard", "design-identity", "design-direction", "design-prototype", "design-figma"]) assert.doesNotMatch(generated.stdout, new RegExp(`\\b${name}\\b`));
+  for (const name of ["design-brief", "design-identity", "design-figma"]) assert.doesNotMatch(generated.stdout, new RegExp(`\\b${name}\\b`));
 });
 
 test("the design-only router has the Idea and Design stages, fits the word limit, and names only what it installs", () => {
@@ -54,13 +54,10 @@ test("the whole-pipeline router still names every stage", () => {
   for (const stage of ["Idea", "Design", "Architecture", "Plan", "Build"]) assert.match(generated.stdout, new RegExp(`^\\| ${stage} \\|`, "m"));
 });
 
-test("a graphic is routed into Design, and its run ends at Figma", () => {
-  for (const args of [[], ["--design"]]) {
-    const generated = spawnSync(process.execPath, [join(root, "bin/long-beard.js"), "router", ...args], { encoding: "utf8" });
-    assert.match(generated.stdout, /^\| Design \| [^|]*graphic[^|]*no DESIGN\.md/m);
-  }
+test("a graphic is routed into Design and ends at its chosen concept; Figma is optional", () => {
   const full = spawnSync(process.execPath, [join(root, "bin/long-beard.js"), "router"], { encoding: "utf8" }).stdout;
-  assert.match(full, /A graphic ends at Figma/);
-  // One condition, not a new row.
+  assert.match(full, /^\| Design \| [^|]*graphic[^|]*no DESIGN\.md/m);
+  assert.match(full, /a graphic ends at its chosen concept/);
+  assert.match(full, /Figma optional/);
   assert.equal([...full.matchAll(/^\| (Idea|Design|Architecture|Plan|Build) \|/gm)].length, 5);
 });
