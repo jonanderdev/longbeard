@@ -56,6 +56,19 @@ It also tells, outside the score, the time to the first sheet: from `run.mjs --a
 
 A first-round run (`--from`, `--short`) stops at the first sheet, so what comes after it (the chosen screen, the identity, the prototype, `DESIGN.md`) is skipped, not failed. It prints `score: passed/checked` and exits 1 on any hard fail. A score counts only the checks that ran. A check that could not run (no Chrome, a checker that crashed or gave no result, a fixture folder that cannot be read) is reported `NOT RUN`: it is not counted, it is never a pass, a hard one stays hard and fails the run, and the line says why. `SKIP` is only what you asked for (`--no-browser`) or what has nothing to check. The fixture is found from any checkout: a project records the path it was built from, and when that folder is not here, the same folder of this checkout is used. What it cannot judge: whether the screens are good. That is the owner's, below.
 
+## A second look
+
+The score measures facts; whether a page is good is still the owner's. Before the owner looks, a fresh agent with no stake in the build can give a studio's second opinion:
+
+```
+node eval/design/run.mjs --short --judge --out ../lb-short --agent '…'    # judged once the run is scored
+node eval/design/judge.mjs ../lb-eval --agent 'claude -p {prompt} --permission-mode acceptEdits --allowedTools Read Write'
+```
+
+It judges the prototype's pages when the run reached them, else the round's screens by route. It works in a folder of its own and gets what a critic would be handed: each page's picture and source, the pictures of the references it is built from, the person's words on them, the brief and the design brief; never the run's log or the builder's account of what it meant. For each page, one word and one line each: **adapted** (or too close, or the idea lost), **generic** (any stock part, named), **craft** (clean, rough or messy, and what), **consistent** with its route's other pages. A bold look that breaks a soft rule the way its references do is the look, not a fault. It writes `.longbeard/eval/judge/judge.md`, and the next score shows its tally, outside the score.
+
+It is a report, never a gate, and it exits 0 whatever it says. Read it beside the sheets; never tune a skill against it (a skill changes for a principle broken across runs, stated as a principle). One agent, no helpers, the default limit 20 minutes.
+
 ## Against the default, blind
 
 A round should beat what an agent makes from the same brief with no board.

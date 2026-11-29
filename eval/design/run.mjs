@@ -90,6 +90,9 @@ const method = methodAt !== -1 && Boolean(args.splice(methodAt, 1));
 const leadArg = flag("lead");
 const likeAllAt = args.indexOf("--like-all");
 const likeAll = likeAllAt !== -1 && Boolean(args.splice(likeAllAt, 1));
+// --judge: once the agent is done (and a short run scored), a fresh agent judges the pages (judge.mjs): a report, never a gate.
+const judgeAt = args.indexOf("--judge");
+const judge = judgeAt !== -1 && Boolean(args.splice(judgeAt, 1));
 const liveAt = args.indexOf("--live");
 const live = liveAt !== -1 && Boolean(args.splice(liveAt, 1));
 // A build-only run takes its board from the finished run it builds on, so the readings and the board always agree.
@@ -102,8 +105,8 @@ const fx = (rel) => (existsSync(join(fixture, rel)) ? join(fixture, rel) : join(
 // What the agent is given of this shell's environment: the basics a command needs, the network's settings, and
 // the agent's own variables. Everything else (other tools' keys and tokens) stays out unless --env names it.
 const allowed = /^(PATH|HOME|USER|LOGNAME|SHELL|TERM|LANG|LANGUAGE|LC_[A-Z_]+|TMPDIR|TZ|PWD|CHROME_PATH|NODE_EXTRA_CA_CERTS|SSL_CERT_FILE|SSL_CERT_DIR|(HTTPS?|NO|ALL)_PROXY|ANTHROPIC_[A-Z0-9_]+|CLAUDE_[A-Z0-9_]+)$/i;
-const usage = "usage: node eval/design/run.mjs --out <new folder outside this repo> [--short] [--lead <card>] [--like-all] [--pace full|quick] [--from <a finished run>] [--live] [--fixture <folder>] [--skills <folder>] [--plain | --refs [--method]] [--agent \"claude -p {prompt}\"] [--timeout <minutes, default 180>] [--env NAME]";
-if (!out || args.length || ((leadArg || likeAll) && !from) || (short && plain) || (refs && (plain || short || from || !agent)) || (method && !refs) || !["full", "quick"].includes(pace) || !(timeoutMinutes > 0) || extraEnv.some((n) => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(n)) || (plain && (!from || !agent))) {
+const usage = "usage: node eval/design/run.mjs --out <new folder outside this repo> [--short] [--lead <card>] [--like-all] [--pace full|quick] [--from <a finished run>] [--live] [--fixture <folder>] [--skills <folder>] [--plain | --refs [--method]] [--judge] [--agent \"claude -p {prompt}\"] [--timeout <minutes, default 180>] [--env NAME]";
+if (!out || args.length || ((leadArg || likeAll) && !from) || (short && plain) || (refs && (plain || short || from || !agent)) || (method && !refs) || (judge && (!agent || plain || refs)) || !["full", "quick"].includes(pace) || !(timeoutMinutes > 0) || extraEnv.some((n) => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(n)) || (plain && (!from || !agent))) {
   if (plain && (!from || !agent)) console.error("run: --plain needs --from (the brief, pictures and content it builds from) and --agent");
   console.error(usage);
   process.exit(2);
@@ -339,7 +342,10 @@ console.log(`running: ${agent} <prompt>`);
 const run = await runAgent(dir, prompt);
 console.log(`agent ${run.timedOut ? `stopped after ${timeoutMinutes} minutes (--timeout); what it wrote so far can still be scored` : `exited ${run.status}`}. Score it: node ${join(here, "score.mjs")} ${dir}`);
 // A short run scores itself: one command for the check before a release.
-if (short) process.exit(spawnSync(process.execPath, [join(here, "score.mjs"), dir], { stdio: "inherit" }).status || (run.timedOut || run.status ? 1 : 0));
+const scored = short ? spawnSync(process.execPath, [join(here, "score.mjs"), dir], { stdio: "inherit" }).status : 0;
+// The judge reports and never changes the exit: a run is not failed by its opinion.
+if (judge) spawnSync(process.execPath, [join(here, "judge.mjs"), dir, "--agent", agent], { stdio: "inherit" });
+if (short) process.exit(scored || (run.timedOut || run.status ? 1 : 0));
 process.exit(run.timedOut ? 1 : run.status ?? 1);
 
 function agentEnv(text) {

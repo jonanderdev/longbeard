@@ -177,6 +177,12 @@ else {
   const sheet = at(".longbeard/design/direction/grid/sheet.png");
   if (started && existsSync(sheet)) check("time to the first sheet", false, null, `${((statSync(sheet).mtimeMs - started) / 60000).toFixed(1)} min`);
 }
+// The judge's second look (judge.mjs), when one ran: its tally, told and never scored.
+{
+  const md = read(".longbeard/eval/judge/judge.md");
+  const line = md?.split("\n").find((l) => l.startsWith("adapted: "));
+  if (line) check("the judge (told, not scored)", false, null, `${line}; .longbeard/eval/judge/judge.md`);
+}
 
 // ------------------------------------------------------------------ the direction and identity docs
 const identity = read("docs/design/design-identity.md");
