@@ -38,7 +38,7 @@ You are running the design flow for someone who is away. When a skill asks them 
 - The routes: take the lowest-numbered route on a light ground; if none, route 1. No more, no graft.
 - Principles and the direction: fine as they are.
 - The list of pages: fine as it is.
-- A part no reference shows (the booking form, the footer): take it from the chosen route's own system.
+- A part no reference shows (the booking form, the footer): design it from the chosen route's concept.
 - Options: no.
 - Is this the product: yes, for every page.
 

@@ -14,9 +14,9 @@ description: >
 **Uses if there:** `docs/design/design-content.md`  
 **Writes:** `docs/design/design-direction.md`, `docs/design/design-pages.md`
 
-**They are the designer; you do the craft.** Everything on a page comes from their references. Understand what they like in each and why, and carry that concept onto this product. Make the craft decisions it leaves open, and add no taste of your own.
+**Their references set the look; you design everything in it.** Each reference is a designer's answer to a goal. Understand that goal and the approach (what it does, why it works, the logic behind its type, spacing, colour and every small choice) well enough that you could have designed it. Then design this product as that designer would: every page and every detail, down to an input, a date picker, a list row, an error, in the same logic and with full craft. A detail the reference never showed is designed, never left generic: a stock input or calendar inside a crafted look is a fault. What you never add is a style of your own their references do not carry. When a page's job is so far from anything they gave that you cannot tell how its designer would solve it, ask for a reference.
 
-**Style is theirs; structure can be yours.** Faces, colours, finishes, devices and how pictures are treated come only from their references. How this product's content is arranged (composition, hierarchy, pacing) may be your design, as long as it carries a concept they liked: what you know about design serves their taste, never replaces it.
+**Style is theirs; structure and detail are your craft.** Faces, colours, finishes, devices and how pictures are treated come only from their references. How this product's content is arranged, and how each small part is drawn, is your design, in their references' logic: what you know about design serves their taste, never replaces it.
 
 **Their references, never a search.** Finding and picking references is theirs, in their own library (Taste) or by hand. This skill reads what they bring, and asks for what is missing.
 
@@ -73,7 +73,7 @@ Read every like closely: its grid, the share of the screen each block takes, typ
 
 ## 5. Three or four routes
 
-**Name the default first.** In one line, what a competent, generic page for this kind of product would be (the layout, type and colour every one of them has). Each route says, in its `away` line, how their references move it away from that. A route that could be the default goes.
+**Name the default first,** for every page a route carries: in one line each, what a competent, generic version of that page would be for this kind of product (the layout, type and colour every one of them has). Each route says, in its `away` line, how its concept moves every page away from that. A page that could be the default is drawn again; a route that could be, goes.
 
 **A route is one liked reference's concept, developed as a designer would, never copied,** carried to three pages: the first screen at 1440 by 900 (an app, or `first seen on: phone`: 390 by 844), its phone view (390 wide), and the brief's key screen that is hardest for this look (the densest list, a form), each opening with its own job.
 
@@ -83,7 +83,7 @@ Read every like closely: its grid, the share of the screen each block takes, typ
 - **At most two moves** per route from their other likes, only where they help the idea, never a collage. A move is what they said they like, placed where their why says it belongs, and it changes only what it names.
 - **What they like is taken whole:** a scene or device keeps the form, the job and the space around it that it has there.
 - **Nothing off their board's character:** no face, colour, gradient, shadow, radius, button style or effect their references do not show in kind. `PROVENANCE` names the reference for each; before the checks, go through the CSS, and anything it cannot name goes.
-- **Where the board shows nothing for a part,** take it from the base's own system; if the base has none, from another of their references, marked `data-standin`. The name is set in the base's type; a mark is `design-wordmark`'s.
+- **A page or part the board shows nothing for** is designed from the route's concept and devices, as the base's designer would have drawn it, never from the common pattern for that kind of page; the brief's personality holds on it as on the first screen. Marked `data-standin`. The name is set in the base's type; a mark is `design-wordmark`'s.
 
 **Build them in parallel** where your agent runs helpers: one helper per route, each given this step, the readings, the default line and its base; wait for every one. Otherwise one after another. Read [Before you build](references/design-floor.md#before-you-build) first, and apply it while you draw. Each page is `screens/<route>-<page>.html` (`1-first`, `1-phone`, `1-menu`) from [screen-template.html](references/screen-template.html), the phone view at `?size=390x844` as its default; copy [screen.js](references/screen.js) once to `screens/`: every page loads it, and none repeats it.
 
@@ -158,7 +158,7 @@ Read the brief, the design brief, the direction and `design-content.md` if there
 - **The direction's principles hold on every page.** A page that would break one is drawn again, or the clash goes to them as a choice.
 - **The chosen route is the frame, as a system, not a composition to repeat:** header, navigation, grid, type sizes, colour roles and spacing steps stay the same on every page. One menu, one card, one row, one heading style.
 - **Each page opens with its own job** (the list on the menu, the form on checkout), never the first screen's hero again. The direction's devices carry over where the page has room (`data-crop` on text cropped on purpose).
-- **Every part** comes from, in order: the frame and its concept; their liked references that show that part, minus their leave-outs (its layout, inside the frame, never its content, faces or colours); else ask once for links or pictures, as in step 1, and build it meanwhile from the frame's own system, marked `data-standin`.
+- **Every part** comes from, in order: the frame and its concept; their liked references that show that part, minus their leave-outs (its layout, inside the frame, never its content, faces or colours); else ask once for links or pictures, as in step 1, and design it meanwhile from the frame's concept and devices, never the common pattern for that part, marked `data-standin`.
 - **Motion:** exactly the design brief's `motion` line, from the direction's; nothing beyond, `prefers-reduced-motion` honoured. When motion is present or leading, show two or three versions of each moment the brief names (two at most), each rebuilt from a reference that shows it moving (from its code, or its frames), as `data-variant` with `data-from`. The pick is the motion system on every page.
 - **Density** as the design brief's `dense` asks. **Real content:** the voice, the longest real names, every section a person needs; `design-content.md` if there, else only what the brief gives, and say what they must supply. Pictures: theirs or the subject's; never grey boxes.
 - **States:** empty, loading and error where reachable (`?state=empty`), every width, each theme. **Marked, not hidden:** `data-standin="picture"` or `"fact"`, with `data-standin-note`.
@@ -233,6 +233,7 @@ No reference names, links or paths. Then the direction in up to five lines, and 
 
 - Search for references, or show picks in a page of your own: finding and picking are theirs.
 - Take a reference's content, pictures or words.
+- Leave a page or a detail generic because no reference showed it: design it in their references' logic, or ask.
 - Repeat the first screen's composition on a page that has another job, or change the frame on one page.
 - Undo the concept because a check flagged it.
 - Ship a page with grey boxes, lorem, or an item it needs missing.

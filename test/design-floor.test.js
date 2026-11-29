@@ -65,7 +65,7 @@ test("every route is a concept that keeps an idea and is never a copy, away from
   const body = text("design-direction");
   assert.match(body, /A route is one liked reference's concept, developed as a designer would, never copied/);
   assert.match(body, /Would a designer call it the same concept \(yes\) and a copy \(no\)\?/);
-  assert.match(body, /\*\*Name the default first\.\*\*/);
+  assert.match(body, /\*\*Name the default first,\*\* for every page a route carries/);
   assert.match(body, /"kind": "concept"/);
 });
 
