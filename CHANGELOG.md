@@ -2,13 +2,13 @@
 
 ## Unreleased
 
-- **Four design steps instead of six.** Design is now brief, direction, identity, Figma. The moodboard and the prototype are gone as separate steps: the direction reads your references and builds the pages, and the identity writes `DESIGN.md`.
-- **Your references, never a search.** Long Beard reads what you bring: a Taste export, a folder of pictures, or links. It no longer searches galleries or shows you a picker. Finding and picking references is your library's job. When a key screen has no reference, it asks you once for links or pictures, or builds it from the closest one you have if you say "go without".
-- **Three or four routes, each carried further.** The direction first names the generic page for your kind of product, then builds three or four routes from your references. Each route is carried to its first screen, its phone view and the hardest key screen, so you judge it on real content. You pick one, or graft parts of several ("1 with 3's header"). Routes are built in parallel where your agent can.
-- **The pages, one per session, then type and colour across all of them.** Once you pick, every key page is built in that look, one per session, tracked in `docs/design/design-pages.md`. Then the identity tunes type and colour on the whole set, not on one hero, and writes `DESIGN.md`.
-- **Smaller.** About 3,700 fewer words of skills to read, and the picker, gallery scrapers, grouping, Figma-board reading and card cropping are gone.
+- **Your agent now sees Long Beard in the cloud.** `init` and `update` put `@AGENTS.md` at the top of `CLAUDE.md` (made if missing, the rest kept). Claude Code reads `CLAUDE.md`, and a cloud session reads only that, so until now the router never reached it there. When a skill isn't in the agent's list, the router now says to read its `SKILL.md`, instead of asking you to type `/<name>`.
+- **One design skill instead of a pipeline.** `design` takes your references and does the work: it names the page a model would make with no references, then builds three or four routes as real pages (the first screen, the phone view and the hardest page, such as the booking form), every detail drawn in your references' logic. You pick one, and it builds every key page in that look. In a blind test on the same references it beat the old multi-step flow on every route: whole pages instead of one fixed screen each, and no stock forms or calendars.
+- **Small helpers, each optional:** `design-brief` (the questions), `design-identity` (type and colour across the pages, then `DESIGN.md`), `design-content`, `design-wordmark`, `design-figma`. `design-check` owns the design rules. The moodboard, direction and prototype steps are gone, and so are their canvas, sheets, picker, gallery search and page template.
+- **Your references, never a search.** Long Beard reads what you bring: a Taste export, a folder of pictures, or links. When a key page has no reference, it asks you once, or goes without.
+- **Smaller.** Nearly 10,000 fewer words of design skills, and 11 scripts instead of 25.
 
-If you already ran `init`: run `npx longbeard update`. A design in progress carries on: an existing `design-moodboard.md` or board is read as your references, and an existing `design-prototype.md` ledger can be renamed `design-pages.md`.
+If you already ran `init`: run `npx longbeard update`. A design in progress: your direction doc is read, and the pages are rebuilt into `docs/design/pages/` from your chosen route.
 
 ## 0.16.0 — 2026-11-28
 

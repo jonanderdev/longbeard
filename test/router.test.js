@@ -29,7 +29,7 @@ test("the router stays under 200 words before add-ons", () => {
 test("the design family is reached through design, not a router line each", () => {
   const generated = spawnSync(process.execPath, [join(root, "bin/long-beard.js"), "router"], { encoding: "utf8" });
   assert.match(generated.stdout, /^\| Design \| [^|]*\| design → /m);
-  for (const name of ["design-brief", "design-identity", "design-direction", "design-figma"]) assert.doesNotMatch(generated.stdout, new RegExp(`\\b${name}\\b`));
+  for (const name of ["design-brief", "design-identity", "design-figma"]) assert.doesNotMatch(generated.stdout, new RegExp(`\\b${name}\\b`));
 });
 
 test("the design-only router has the Idea and Design stages, fits the word limit, and names only what it installs", () => {

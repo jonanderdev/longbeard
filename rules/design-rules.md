@@ -1,6 +1,6 @@
 # Design rules
 
-How a screen is checked. `design-check` reads all of it on every frame and build. The skills that build read only the floor (`design-floor.md`: these opening sections and every hard check), so a better model's craft is never held to a textbook while drawing.
+How a screen is checked. `design-check` owns these rules and reads all of them on every frame and build; `design` checks its pages by script and leaves the full review to it, so a better model's craft is never held to a textbook while drawing.
 
 These rules decide execution, never the look. The direction and `DESIGN.md` decide the look. A rule that seems to ask for a colour, a typeface or a style is misread. It asks only that whatever was chosen is used with intent.
 

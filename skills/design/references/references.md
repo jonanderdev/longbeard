@@ -1,12 +1,12 @@
 # References: the format
 
-A references folder is how references reach Long Beard from anywhere: a library tool (Taste exports one), a folder someone made by hand, or this skill's own search. The design steps read it as **their board**: no search, no picker.
+A references folder is how references reach Long Beard from anywhere: a library tool (Taste exports one), or a folder someone made by hand. `design` reads it as **their board**: no search, no picker.
 
 ```
 <folder>/
   board.md        one card per reference (required)
   refs/           the pictures the cards' shot, frames and also lines point to
-  profiles.json   measured traits per card (optional; measure.mjs --profiles writes the same shape)
+  profiles.json   measured traits per card (optional)
 ```
 
 Check one before reading it:
@@ -46,4 +46,4 @@ Every line but the heading and a shot (or frames) is optional. `like`, `avoid` a
 
 - The board is the pool, every card kept. A starred card is a keep, as on their own board.
 - A `like` starts the card liked, with those words; an `avoid` fills its Leave out box.
-- **A part the board lacks:** say which, and offer to look. With a library tool connected (Taste's `taste_find`, or `npm run taste -- find`), ask it first (`part=footer`), then search outside. With Taste, outside finds go into its To review inbox, where the owner likes or noes them with the rest of their library; the likes come back in its next export.
+- **A part the board lacks:** say which, and ask once for links or pictures (from their library or anywhere), or "go without". Never search.

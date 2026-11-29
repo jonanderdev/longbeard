@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 
-const scripts = join(dirname(fileURLToPath(import.meta.url)), "../skills/design-direction/scripts");
+const scripts = join(dirname(fileURLToPath(import.meta.url)), "../skills/design/scripts");
 const { check, PARTS, KINDS } = await import(join(scripts, "check-refs.mjs"));
 
 function folder(board, pictures = ["a.jpg", "b.jpg"]) {

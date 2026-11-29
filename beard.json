@@ -97,25 +97,16 @@
       "author": "Long Beard",
       "license": "MIT",
       "source": "local",
-      "when": "A site, app or graphic brief, no DESIGN.md, or what next on the look",
-      "why": "Reads the project and suggests the next design skill. The way in."
+      "when": "A site, app or graphic brief, no DESIGN.md, or a look, options or pages to try",
+      "why": "Your references into three or four routes as real pages, every detail in their logic, never the generic default; then every key page of the one you pick. Never searches."
     },
     {
       "name": "design-brief",
       "author": "Long Beard",
       "license": "MIT",
       "source": "local",
-      "when": "Before any other design skill",
-      "why": "The designer's questions: feel, never, apart from, fixed. Writes docs/design/design-brief.md.",
-      "via": "design"
-    },
-    {
-      "name": "design-direction",
-      "author": "Long Beard",
-      "license": "MIT",
-      "source": "local",
-      "when": "A design brief and their references, no DESIGN.md yet, or a feature with screens",
-      "why": "Reads your references (never searches), names the generic default, then three or four routes, each one of your references carried to a few pages; you pick or graft. Then every key page in that look, one per session. Writes docs/design/design-direction.md.",
+      "when": "Before design, when they want to say how it should feel",
+      "why": "Optional. The designer questions: feel, never, apart from, fixed. Writes docs/design/design-brief.md.",
       "via": "design"
     },
     {
@@ -151,7 +142,7 @@
       "license": "MIT",
       "source": "local",
       "when": "An identity, and a mark wanted",
-      "why": "Optional, after the identity. A mark from its type, judged in the chosen screen.",
+      "why": "Optional, after the identity. A mark from its type, judged on the pages.",
       "via": "design"
     },
     {

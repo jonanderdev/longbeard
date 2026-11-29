@@ -238,7 +238,7 @@ const firstUrl = new Map([[startPath, start.split("#")[0]]]);
 const queue = [startPath];
 const broken = [], nowhere = [], deadEnds = [], outside = new Set();
 // When the links run out, every page in the folder not reached yet is opened by itself,
-// except a sheet of screenshots (sheet.mjs marks it): it shows the prototype, it is not a page of it.
+// except a sheet of screenshots (marked <meta name="generator" content="longbeard sheet">): it shows the prototype, it is not a page of it.
 const isSheet = (path) => { try { return /<meta name="generator" content="longbeard sheet">/.test(readFileSync(path, "utf8")); } catch { return false; } };
 const rest = () => readdirSync(dirname(startPath)).filter((f) => /\.html?$/i.test(f)).sort().map((f) => join(dirname(startPath), f)).filter((p) => !seen.has(p) && !isSheet(p));
 while (queue.length || (queue.push(...rest().slice(0, 1)), queue.length)) {

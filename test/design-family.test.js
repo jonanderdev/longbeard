@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const family = readdirSync(join(root, "skills")).filter((name) => name.startsWith("design-"));
+const family = readdirSync(join(root, "skills")).filter((name) => name === "design" || name.startsWith("design-"));
 const text = (name) => readFileSync(join(root, "skills", name, "SKILL.md"), "utf8");
 // The skills that do a step, not design-check, which checks any of them.
 const steps = family.filter((name) => name !== "design-check");
@@ -35,21 +35,13 @@ test("what a design skill needs, another one writes", () => {
   }
 });
 
-test("design lists every skill in the family, and every doc it names is one a skill writes", () => {
-  const hub = text("design");
-  const listed = [...hub.matchAll(/^\| `(design-[a-z-]+)` \|/gm)].map((m) => m[1]).sort();
-  assert.deepEqual(listed, [...family].sort());
-  const written = new Set([...outside, ...steps.flatMap((name) => paths(text(name), "Writes") || [])]);
-  for (const [, path] of hub.matchAll(/`(docs\/design\/design-[a-z-]+\.(?:md|html))`/g)) assert.ok(written.has(path), `design names ${path}, which no skill writes`);
-});
-
 test("the catalog installs every skill in the family, each reached through design", () => {
   const { items } = JSON.parse(readFileSync(join(root, "beard.json"), "utf8"));
   for (const name of steps) {
     const item = items.find((x) => x.name === name);
     assert.ok(item, `${name} is not in beard.json`);
     assert.equal(item.source, "local");
-    assert.equal(item.via, "design", `${name} should be reached through design`);
+    if (name !== "design") assert.equal(item.via, "design", `${name} should be reached through design`);
   }
 });
 
@@ -57,8 +49,8 @@ test("the catalog installs every skill in the family, each reached through desig
 // references/graphic.md, and the skill's main text grows by one line: the pointer in its Gate.
 const withGraphic = readdirSync(join(root, "skills")).filter((name) => existsSync(join(root, "skills", name, "references/graphic.md")));
 
-test("the skills that keep a graphic reference are the seven this pass names", () => {
-  assert.deepEqual([...withGraphic].sort(), ["design-brief", "design-direction", "design-figma", "design-identity", "idea"]);
+test("only idea keeps a graphic reference", () => {
+  assert.deepEqual([...withGraphic].sort(), ["idea"]);
 });
 
 test("a skill with a graphic reference names it once, in its gate, and no skill names one that is missing", () => {
