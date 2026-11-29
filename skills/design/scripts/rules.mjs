@@ -29,8 +29,8 @@
 //   rounds.json    per screen: a run on a changed page is a round. Fix after every run, then
 //                  run again: two runs with no fix between are one round, and so is a first run
 //                  of another state of the same screen (another url, same --screen). After
-//                  --rounds (2: a check and one re-check) it says "rounds used up": stop fixing,
-//                  report what is open.
+//                  --rounds (2: a check and one re-check) it says "rounds used up": no more rounds;
+//                  a real fault is still fixed, the rest reported as open.
 //   waivers.json   --waive <id> --reason "why this finding is false", one finding at a time. The id
 //                  is in the Where cell. A reason of fewer than three words is refused. Waived
 //                  findings are still listed, with the reason.
@@ -649,7 +649,7 @@ if (json) {
     for (const f of waived) console.log(`- ${f.rule}: ${f.where} [${f.id}]: ${waivers.find((w) => w.screen === screen && w.id === f.id).reason}`);
   }
   for (const n of notChecked) console.log(`not checked: ${n.check} at ${n.width} (${n.why})`);
-  if (open.length && !closed && round >= limit) console.log("rounds used up: stop fixing. Report the findings above as open.");
+  if (open.length && !closed && round >= limit) console.log("rounds used up: no more rounds. Still fix a finding that is a real fault you can fix inside the look; report every one left as open.");
   else if (open.length && !closed) console.log(`${open.length} hard finding${open.length > 1 ? "s" : ""} open. Fix them (or waive one that is false: --waive <id> --reason "…"), then run again.`);
 }
 process.exit(open.length && !closed ? 1 : notChecked.length ? 3 : 0);

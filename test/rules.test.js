@@ -143,7 +143,7 @@ test("rules: a run on a changed page is a round, and the rounds end", async (t) 
   assert.match(same.stdout, /round 1 of 2/);
   const two = await run(args(bad(2)), cwd);
   assert.match(two.stdout, /round 2 of 2/);
-  assert.match(two.stdout, /rounds used up: stop fixing/);
+  assert.match(two.stdout, /rounds used up: no more rounds\. Still fix a finding that is a real fault/);
   assert.equal(two.status, 1);
   const more = await run(args(bad(3)), cwd);
   assert.match(more.stdout, /round 2 of 2.*not counted/);
