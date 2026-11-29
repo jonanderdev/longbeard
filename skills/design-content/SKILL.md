@@ -40,7 +40,7 @@ Copy is made from facts the product has, never from plausible inventions. Before
 
 The voice is the design brief's `voice` line, as confirmed in its read-back. Do not add to it.
 
-An empty field stays empty. Never fill it with a likely fact. Each section is built from fields that have something in them. A section with none is shortened or dropped, and the doc lists what they must supply. A fact you assumed to go on is marked as assumed (see the prototype's stand-in marks), not stated as true.
+An empty field stays empty. Never fill it with a likely fact. Each section is built from fields that have something in them. A section with none is shortened or dropped, and the doc lists what they must supply. A fact you assumed to go on is marked as assumed (marked `data-standin="fact"` on the page), not stated as true.
 
 Each rhetorical device (a heading in two fragments, "X, not Y", a row of three figures) is used once per screen, where it lands hardest. A generic line gets a fact or a decision, never a synonym.
 

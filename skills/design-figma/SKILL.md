@@ -1,8 +1,8 @@
 ---
 name: design-figma
 description: >
-  Use when they ask to put the design in Figma, or for its frames or
-  components. Tokens, the identity board, components and every key screen
+  Optional: use when they keep the design in Figma and ask for it there, or
+  for its frames or components. Tokens, the identity board, components and every key screen
   and state, marked Ready on approval. Runs once DESIGN.md exists, or for a
   feature's screens.
 ---
@@ -12,14 +12,14 @@ description: >
 **Needs:** `DESIGN.md`, `docs/design/design-identity.html`  
 **Writes:** Ready Figma frames
 
-Figma is the truth for screens. `DESIGN.md` is the written summary of the rules behind them. This skill builds the first from the second, faithful to the approved pages.
+Figma is optional. With it, Figma is the truth for screens and `DESIGN.md` the written summary of the rules behind them; without it, `DESIGN.md` and the concept pages lead until the code ships, and the code is the design. This skill builds the first from the second, faithful to the approved pages.
 
 Load `figma-use`, `figma-generate-library` and `figma-generate-design`, and follow them. This skill adds only what they do not decide.
 
 ## Gate
 
 1. No `DESIGN.md` → `design-identity` first (or `design` while a page is not approved). Stop.
-2. No Figma connection → say Figma is required for UI projects, and stop.
+2. No Figma connection → say the design goes on without Figma (the code becomes the design), and stop.
 
 Open the approved concept pages (`docs/design/concepts/`) beside every screen you build.
 

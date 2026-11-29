@@ -65,7 +65,7 @@ Read the brief. Grill only what changes and what hangs off it: a new surface reo
 
 ## Key screens
 - <Screen>: <what is on it, which flow it serves>
-<2–4. The screens design prototypes first. No UI: "none".>
+<2–4. The screens design draws first. No UI: "none".>
 
 ## Surface
 <site | app | graphic | no UI (CLI, API, library)>. <One line why. A site is the page a person lands on to understand or choose; an app is the tool they come back to.>

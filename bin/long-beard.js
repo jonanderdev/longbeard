@@ -731,8 +731,8 @@ function generateRouter(items, manifest = curated(), shape = "full") {
     : "";
   // A shape says its own two paragraphs: the whole pipeline's name stages and skills it may not have.
   const notes = shapeDef(manifest, shape)?.notes ?? [
-    "Each stage offers the next; start it on yes. A skill not listed: read its SKILL.md in .agents/skills/. No UI: skip Design. A graphic ends at Figma. A feature with a brief: Plan; new terms: grill-with-docs.",
-    "UI follows DESIGN.md and its ticket's Ready Figma frame, else its concept page (deleted once shipped); a mismatch is a bug. A look or pages to try: design, never prototype.",
+    "Each stage offers the next; on yes, start it. Unlisted skill: read SKILL.md (.claude/skills/ or .agents/skills/). No UI: skip Design. Figma optional; a graphic ends at its chosen concept. A feature with a brief: Plan; new terms: grill-with-docs.",
+    "UI follows DESIGN.md and its ticket's Ready frame or concept page (deleted once shipped); a mismatch is a bug. A look or pages to try: design, never prototype.",
   ];
   return `# Long Beard
 
@@ -916,7 +916,7 @@ async function init(flags) {
     green("Done."),
     `${classified.missing.length} installed, ${classified.theirs.length + classified.ours.length + classified.edited.length} already there.`,
     flags.global ? "Skills are available in every project on this machine. A copy of the note is in ~/.longbeard/AGENTS.md." : "Wrote the AGENTS.md block and beard-lock.json.",
-    ...(flags.shape === "full" ? [] : [`${curated().shapes[flags.shape].label}. The design skills end in Figma, so connect Figma in your agent. npx longbeard init --full adds the rest.`]),
+    ...(flags.shape === "full" ? [] : [`${curated().shapes[flags.shape].label}. Connect Figma in your agent to keep the design there; without it, the code is the design. npx longbeard init --full adds the rest.`]),
   ]);
 }
 

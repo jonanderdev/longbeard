@@ -224,6 +224,8 @@ proc = spawn(
   exe,
   [
     "--headless=new",
+    // Chrome refuses to start as root (a cloud container) without this.
+    ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []),
     "--remote-debugging-port=0",
     `--user-data-dir=${dir}`,
     "--no-first-run",

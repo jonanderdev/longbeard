@@ -59,7 +59,7 @@ Called by `design-figma` after it composes or changes a Figma screen. Input: the
 
 ## Build mode
 
-After `implement-spec` builds a UI spec. This mode belongs to the Build stage: when the router has none (a design-only install), say that it needs the build stage and offer frame mode or docs mode. Input: the running app's URL for each screen, and the Ready frames the tickets link. A screen with no Ready frame has nothing to compare with: report it as "not checked" and send it to `design-figma`.
+After `implement-spec` builds a UI spec. This mode belongs to the Build stage: when the router has none (a design-only install), say that it needs the build stage and offer frame mode or docs mode. Input: the running app's URL for each screen, and the Ready frames the tickets link, or without Figma their concept pages (`docs/design/concepts/`). A screen with neither has nothing to compare with: report it as "not checked".
 
 1. **Render** each screen at phone and desktop:
    ```
@@ -68,7 +68,7 @@ After `implement-spec` builds a UI spec. This mode belongs to the Build stage: w
    ```
    Behind a login, pass `--cookie "name=value"` from a dev session the project already uses (a seed user, a test token). Never ask for real credentials. `--strict` exits 1 when the page lands elsewhere: a shot of the login page is not a check. Report it and stop for that screen.
 2. **Reach the states.** Render each state that has a frame the way the app allows: a fixture, a seed, a query flag, a test route. A state that cannot be reached is reported as "not checked", never as passed. With more than one theme, render each one too, the way the app sets it (a cookie, a query flag). The same applies to a theme that cannot be reached.
-3. **Compare with the Ready frame on meaning, not pixels:**
+3. **Compare with the Ready frame (or concept page) on meaning, not pixels:**
    - structure: the same sections, in the same order, with the same hierarchy
    - tokens: colours, type and spacing are `DESIGN.md`'s values (`scripts/contrast.mjs` for any pair that looks off)
    - copy: the frame's words, not placeholders or new ones
@@ -81,7 +81,7 @@ After `implement-spec` builds a UI spec. This mode belongs to the Build stage: w
    ```
    It measures sideways scroll, target size, visible labels, a visible focus, placeholder copy and clipped text, and its rows go into the findings as they are. Its "not checked" lines stay "not checked". What only an eye can judge (idea, hierarchy, grouping, the tells) is still yours. Frame mode cannot use it: a Figma frame is not a page.
 5. **Fix pass.** Hard findings get one fresh fix pass (a new agent or a clean context, with the findings as its brief), then one re-check. The script's round count is the limit. A run that could not open the page says what to do once, and the second time the screen is reported as "not checked" and the build goes on.
-6. **PR evidence.** Matt's `pr` writes the body. Put the shots in its Before/After: the Ready frame beside the build at each width. Then the findings table, with what remains open after the re-check.
+6. **PR evidence.** Matt's `pr` writes the body. Put the shots in its Before/After: the Ready frame or concept page beside the build at each width. Without Figma, a page that passes and ships: delete its concept page in the same PR. Then the findings table, with what remains open after the re-check.
 
 ## Docs mode
 

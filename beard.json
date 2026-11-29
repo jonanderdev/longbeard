@@ -20,7 +20,7 @@
         "figma-generate-library",
         "figma-generate-design"
       ],
-      "writes": "docs/design/, DESIGN.md, Ready Figma frames"
+      "writes": "docs/design/, DESIGN.md, Ready Figma frames (if Figma)"
     },
     {
       "name": "Architecture",
@@ -124,7 +124,7 @@
       "license": "MIT",
       "source": "local",
       "when": "DESIGN.md, no Ready frames",
-      "why": "Tokens, the identity board, components and Ready frames in Figma.",
+      "why": "Optional: tokens, the identity board, components and Ready frames in Figma, for a design kept there.",
       "via": "design"
     },
     {

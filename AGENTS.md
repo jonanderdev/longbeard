@@ -5,14 +5,14 @@ Each ask: find its stage in the files (this branch, else another) and run its sk
 | Stage | Starts when | Skills | Writes |
 |---|---|---|---|
 | Idea | No docs/brief.md, or the product changes | idea | docs/brief.md |
-| Design | A site, app or graphic brief, no DESIGN.md | design → figma-generate-library → figma-generate-design | docs/design/, DESIGN.md, Ready Figma frames |
+| Design | A site, app or graphic brief, no DESIGN.md | design → figma-generate-library → figma-generate-design | docs/design/, DESIGN.md, Ready Figma frames (if Figma) |
 | Architecture | No stack ADR, or new stack | grill-with-docs → framework-skills | GLOSSARY.md, ADRs |
 | Plan | A flow or feature | grilling → to-spec → to-tickets | specs, tickets, one session |
 | Build | Tickets | implement-spec → design-check | one PR per spec, red-green per slice |
 
-Each stage offers the next; start it on yes. A skill not listed: read its SKILL.md in .agents/skills/. No UI: skip Design. A graphic ends at Figma. A feature with a brief: Plan; new terms: grill-with-docs.
+Each stage offers the next; on yes, start it. Unlisted skill: read SKILL.md (.claude/skills/ or .agents/skills/). No UI: skip Design. Figma optional; a graphic ends at its chosen concept. A feature with a brief: Plan; new terms: grill-with-docs.
 
-UI follows DESIGN.md and its ticket's Ready Figma frame, else its concept page (deleted once shipped); a mismatch is a bug. A look or pages to try: design, never prototype.
+UI follows DESIGN.md and its ticket's Ready frame or concept page (deleted once shipped); a mismatch is a bug. A look or pages to try: design, never prototype.
 
 - A hard bug: diagnosing-bugs
 - Handing off, when asked: handoff

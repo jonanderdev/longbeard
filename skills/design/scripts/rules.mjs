@@ -184,7 +184,9 @@ function findChrome() {
 const exe = findChrome();
 if (!exe) couldNot("No Chrome/Edge/Chromium found. Install one or set CHROME_PATH.");
 const dir = mkdtempSync(join(tmpdir(), "rules-"));
-const proc = spawn(exe, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--force-color-profile=srgb", "--hide-scrollbars", "--allow-file-access-from-files", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const proc = spawn(exe, ["--headless=new",
+    // Chrome refuses to start as root (a cloud container) without this.
+    ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--force-color-profile=srgb", "--hide-scrollbars", "--allow-file-access-from-files", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 process.once("exit", () => {
   try {
     proc.kill("SIGKILL");

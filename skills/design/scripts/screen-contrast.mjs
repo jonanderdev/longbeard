@@ -123,7 +123,9 @@ const until = async (ms, step) => {
 };
 
 async function main() {
-  proc = spawn(exe, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--force-color-profile=srgb", "--hide-scrollbars", "--allow-file-access-from-files", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+  proc = spawn(exe, ["--headless=new",
+    // Chrome refuses to start as root (a cloud container) without this.
+    ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--force-color-profile=srgb", "--hide-scrollbars", "--allow-file-access-from-files", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   proc.on("exit", () => finished || fail("Chrome exited before the check was done"));
   let buf = "";
   const wsUrl = await new Promise((done, no) => {

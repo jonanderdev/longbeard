@@ -21,7 +21,7 @@ The product is Long Beard. The GitHub repo is `jonanderdev/longbeard`. The npm p
 - Every stage writes one file the next stage reads. No stage depends on chat history, so any stage can start once its input exists and an existing project can join mid-pipeline. A stage whose file already exists is done: a project with a `DESIGN.md` goes from its brief to Architecture.
 - Some of Matt's skills can only be started by the person, as he publishes them (`grill-with-docs`, `to-spec`, `to-tickets`, `implement-spec`). The router and our skills say to type the command rather than promise to start them.
 - No UI (CLI, API, library): the brief says so, and Design is skipped.
-- A graphic (a poster, a card or invitation, a social post): the brief says so, and Design runs the same skills on one piece. Its run ends at the exported Figma frame: nothing offers Architecture, Plan or Build.
+- A graphic (a poster, a card or invitation, a social post): the brief says so, and `design` draws its concepts as the piece itself. Its run ends at the chosen concept, exported: nothing offers Architecture, Plan or Build.
 - After the first pass, a feature loops: grill it (`grill-with-docs` when it brings new terms, so they land in `GLOSSARY.md`; plain `grilling` otherwise) → `design` on the feature's new parts only (links or pictures asked for a part no reference shows) → Plan → Build. Identity and Architecture rerun only for a rebrand or a new stack.
 - Long Beard owns everything before code. Matt Pocock's kit owns code, as he publishes it. Figma's skills own Figma mechanics. We do not rewire a step inside their flows.
 

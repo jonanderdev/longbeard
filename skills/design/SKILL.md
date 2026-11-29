@@ -18,9 +18,11 @@ Concepts are drawings in HTML for deciding the design, never kept as the design.
 **Uses if there:** `docs/design/design-brief.md`, `docs/design/design-content.md`  
 **Writes:** `docs/design/design-direction.md`, `docs/design/concepts/`; works in `.longbeard/design/` (add it to `.gitignore`)
 
+**A graphic** (a poster, a card, a social post): each concept is the piece itself, at its real size; it ends at the chosen one, exported with `capture.mjs`, and the graphics list of the rules applies.
+
 **Where they are.** `design-direction.md` with pages not approved: go on at **6**. `DESIGN.md` exists: design only a feature's new parts, on the pages around them. A site with no `DESIGN.md`: capture its pages first; they are the default the concepts move from. No design brief: offer `design-brief` once, and go on without it if they say no.
 
-1. **Their references.** Copy them to `.longbeard/design/references/` (`capture.mjs <url> --out …` for a link). Each `like:` and `avoid:` is their words; with none, ask what they like in each and why. Never search for references or pick them. Pictures of the subject: theirs, or stand-ins from `pictures.mjs "<query>"`.
+1. **Their references.** Read them where they are; a link: `capture.mjs <url> --out references/<name>.jpg` beside them, so a new session has it. Each `like:` and `avoid:` is their words; with none, ask what they like in each and why. Never search for references or pick them. Pictures of the subject: theirs, or stand-ins from `pictures.mjs "<query>"`, each marked `data-standin="picture"` (a fact the brief lacks: `data-standin="fact"`).
 2. **Understand each reference before you use it:** what they like and why, what they leave out. Then its goal (what it makes you feel) and its approach: the grid, the share of the screen each block takes, type sizes against the width, spacing, colour roles, faces (the closest free font), how pictures sit, how its small things are drawn: links, labels, rules, lists.
 3. **Name the default first:** the page a model makes for this product with no references (the stock hero, the card grid, the boxed form, the month calendar). Every choice moves away from it, and you say how.
 4. **Three or four concepts.** Each from one reference as its base (starred first), changed by one or two moves from their other likes, placed where their why says. Each concept is three pages in `.longbeard/design/concepts/`: `<concept>-first.html` (1440 by 900), `<concept>-phone.html` (the same page, 390 wide) and `<concept>-<key>.html`, the hardest key page (a form, the densest list).

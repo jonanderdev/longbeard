@@ -1,22 +1,22 @@
 #!/usr/bin/env node
-// Scan a clickable prototype: every page in its folder, from its first page on, for
+// Scan a set of linked pages (the concept pages): every page in its folder, from its first page on, for
 // links that break and pages with no way on, and for what it still stands in for.
 // Node 22+, an installed Chrome, no dependencies.
 //
-//   node links.mjs "file://$PWD/.longbeard/design/prototype/home.html"
+//   node links.mjs "file://$PWD/docs/design/concepts/home.html"
 //
 // Pages are rendered (links a script builds count). Links are followed from the first page, then
-// every other page in the prototype's folder is opened too, so a page behind a state (an empty
-// basket) is still scanned. A sheet of screenshots that sheet.mjs made there is skipped. A link elsewhere (a real site, mailto:) is listed, never followed. A form that submits to another page is a way on, and so is
+// every other page in the folder is opened too, so a page behind a state (an empty
+// basket) is still scanned. A link elsewhere (a real site, mailto:) is listed, never followed. A form that submits to another page is a way on, and so is
 // a button whose script navigates: each is clicked, and the page it lands on is followed. A query (?state=empty) or a hash is the same page, but the
-// page is opened with the query it was first reached by, so state a prototype keeps in
+// page is opened with the query it was first reached by, so state the pages keep in
 // the address (a basket, a chosen slot) carries on as it does for a person.
 //
 // Says, one line each:
 //   broken     a link to a page that is not there
 //   nowhere    a link or button that goes nowhere: href "#", "", "javascript:…", or a
 //              button outside a form with no onclick and no link around it
-//   dead end   a page with no way on to another page of the prototype (a link, a form, a button)
+//   dead end   a page with no way on to another page of the set (a link, a form, a button)
 // then the pages scanned.
 // Exit 1 when anything is broken, nowhere, a dead end or unmarked; 0 when the scan is clean.
 //
@@ -46,7 +46,7 @@ const width = Number(flag("width", "1440"));
 const wait = Number(flag("wait", "300"));
 const json = has("json");
 const [start] = args;
-const usage = 'usage: node links.mjs "file:///…/prototype/home.html" [--width 1440] [--wait 300] [--json]';
+const usage = 'usage: node links.mjs "file:///…/concepts/home.html" [--width 1440] [--wait 300] [--json]';
 if (!start || args.length !== 1 || !/^file:/.test(start) || !(width >= 200 && width <= 3840) || !(wait >= 0 && wait <= 10000)) {
   console.error(usage);
   process.exit(2);
@@ -86,7 +86,9 @@ if (!exe) {
   process.exit(1);
 }
 const dir = mkdtempSync(join(tmpdir(), "links-"));
-const proc = spawn(exe, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--allow-file-access-from-files", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const proc = spawn(exe, ["--headless=new",
+    // Chrome refuses to start as root (a cloud container) without this.
+    ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--allow-file-access-from-files", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 process.once("exit", () => {
   try {
     proc.kill("SIGKILL");
@@ -238,7 +240,7 @@ const firstUrl = new Map([[startPath, start.split("#")[0]]]);
 const queue = [startPath];
 const broken = [], nowhere = [], deadEnds = [], outside = new Set();
 // When the links run out, every page in the folder not reached yet is opened by itself,
-// except a sheet of screenshots (marked <meta name="generator" content="longbeard sheet">): it shows the prototype, it is not a page of it.
+// except a sheet of screenshots (marked <meta name="generator" content="longbeard sheet">): it shows the pages, it is not one of them.
 const isSheet = (path) => { try { return /<meta name="generator" content="longbeard sheet">/.test(readFileSync(path, "utf8")); } catch { return false; } };
 const rest = () => readdirSync(dirname(startPath)).filter((f) => /\.html?$/i.test(f)).sort().map((f) => join(dirname(startPath), f)).filter((p) => !seen.has(p) && !isSheet(p));
 while (queue.length || (queue.push(...rest().slice(0, 1)), queue.length)) {
@@ -253,7 +255,7 @@ while (queue.length || (queue.push(...rest().slice(0, 1)), queue.length)) {
   const name = pageName(path);
   await collectStandins(name);
   let out = 0;
-  // A way on to url: out of the prototype, to a page that is not there, to this page, or to another to walk.
+  // A way on to url: out of the set, to a page that is not there, to this page, or to another to walk.
   const take = (href, url, words) => {
     if (!/^file:/.test(url)) return void outside.add(url);
     const to = fileURLToPath(url.split(/[?#]/)[0]);
@@ -304,6 +306,6 @@ else {
   for (const u of unmarked) console.log(`unmarked   ${u.page}: picture ${u.file} is a stand-in (credits.tsv) and has no data-standin`);
   for (const s of standins) console.log(`stand-in   ${s.page}: ${s.kind} ${s.kind === "fact" ? `"${s.what}"` : s.what}${s.note ? ` (${s.note})` : ""}`);
   console.log(standins.length ? `stand-ins: ${standins.length} (${[...new Set(standins.map((s) => s.kind))].map((k) => `${standins.filter((s) => s.kind === k).length} ${k}`).join(", ")}), what they still need to supply` : "stand-ins: none marked");
-  console.log(`pages: ${pages.map((p) => p.page).join(", ")}${outside.size ? ` · ${outside.size} link${outside.size > 1 ? "s" : ""} out of the prototype, not followed` : ""}`);
+  console.log(`pages: ${pages.map((p) => p.page).join(", ")}${outside.size ? ` · ${outside.size} link${outside.size > 1 ? "s" : ""} out of the set, not followed` : ""}`);
 }
 process.exit(broken.length || nowhere.length || deadEnds.length || unmarked.length ? 1 : 0);

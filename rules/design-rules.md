@@ -94,7 +94,6 @@ A studio applies these while drawing each screen, not as a check after. Each is 
 - [hard] A product with more than one theme has one set of colour tokens, with a value for each theme, and passes every check here in each theme. A colour that stays the same when the theme changes, and should not, fails.
 - [soft] The accent comes from the board: one it clearly shows, or one the person names. With neither, there is no accent.
 - [soft] The accent colour marks action or state, and is not also used for decoration on the same screen.
-- [soft] The ground dominates, the primary supports and the accent stays small: about 60/30/10 of the screen's area. A board that clearly does otherwise wins, with a note.
 - [soft] Neutrals (greys, lines, quiet text) are steps of the board's own ground or primary, never a stock grey.
 - [soft] Status colours (error, warning, success) are used for status only.
 
@@ -148,7 +147,7 @@ A studio applies these while drawing each screen, not as a check after. Each is 
 - [soft] The voice matches `DESIGN.md`. Read three strings aloud: they sound like one product.
 - [soft] No genre filler: unlock, supercharge, seamless, elevate, effortless, all-in-one, and "not just X, it's Y". Sincerity is shown, not claimed ("honest", "simply").
 - [soft] A rhetorical device (a heading in two fragments, "X, not Y", a row of three figures) appears once on a screen, where it lands hardest.
-- [soft] No detail is invented. Every number, name and quote traces to the brief, or is marked as assumed (see the prototype's stand-in marks). A section with nothing true to say is shorter or gone.
+- [soft] No detail is invented. Every number, name and quote traces to the brief, or is marked as assumed (marked `data-standin` on the page). A section with nothing true to say is shorter or gone.
 - [soft] Voice test: would this voice suit a product in another trade? If yes, it is not this product's yet.
 
 ## 12. Imagery

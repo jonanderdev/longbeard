@@ -1,6 +1,6 @@
 # DESIGN.md template
 
-Write the whole file once, from the approved prototype. A builder follows it without the prototype or the references open. Short lines. Our words, never a reference's name.
+Write the whole file once, from the approved concept pages. A builder follows it without the concepts or the references open. Short lines. Our words, never a reference's name.
 
 The tables are the source. Write them, then run `tokens.mjs` (see the notes below): it puts the same tokens at the top of the file as a front-matter block, so a tool that reads the published DESIGN.md format can take the design without Long Beard. Never write the block by hand.
 
@@ -11,10 +11,10 @@ Figma: <file URL>. Figma is the truth for screens. This file is the rules behind
 
 ## Idea
 <one sentence: what this product's look says>
-- ownable: <the one element made from the product's own identity, as approved on the prototype>
+- ownable: <the one element made from the product's own identity, as approved on the concept pages>
 
 ## Principles
-- <three to five, from the direction, as the prototype proved them: what every screen of this design does>
+- <three to five, from the direction, as the concept pages proved them: what every screen of this design does>
 
 ## Voice
 - <three adjectives>
@@ -53,7 +53,7 @@ Contrast (scripts/contrast.mjs, at the level under Accessibility):
 - <component>: <what it is for, its variants, its states>
 
 ## Motion
-- <the design brief's picks as built: how much, driven by, character and where it applies, moments, or "none: state changes only"; what moves and when, as the direction's `motion:` line has it, or the motion option they picked; built with CSS or the motion library the prototype used, so the stack can carry it; reduced motion turns it off>
+- <the design brief's picks as built: how much, driven by, character and where it applies, moments, or "none: state changes only"; what moves and when, as the direction's `motion:` line has it, or the motion option they picked; built with CSS or the motion library the concept pages used, so the stack can carry it; reduced motion turns it off>
 
 | Token | Duration | Easing | Use |
 |---|---|---|---|

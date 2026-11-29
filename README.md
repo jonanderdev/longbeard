@@ -16,10 +16,10 @@ It is not an agent runtime or a marketplace, and it does not turn one prompt int
 | Stage | What happens | You get |
 |---|---|---|
 | 1. Idea | The agent grills the idea, each question with its recommendation | `docs/brief.md` |
-| 2. Design | Your references (a Taste export, any folder or links) become three or four concepts drawn as pages, every detail in their logic; you pick one, then every key page follows, then type and colour across them, each on your yes | `DESIGN.md` and Figma screens marked Ready |
+| 2. Design | Your references (a Taste export, any folder or links) become three or four concepts drawn as pages, every detail in their logic; you pick one, then every key page follows, then type and colour across them, each on your yes | `DESIGN.md`, and Figma screens marked Ready if you use Figma |
 | 3. Architecture | The stack and the words the product uses, then skills for that stack, on your yes | `GLOSSARY.md`, decisions |
 | 4. Plan | Each flow is grilled, then becomes a spec and tickets in the same session | specs and tickets |
-| 5. Build | One agent per ticket, red-green one slice at a time, reviewed, checked against its Figma frame. Type `/retro` after a build that went sideways | one pull request per spec |
+| 5. Build | One agent per ticket, red-green one slice at a time, reviewed, checked against its Figma frame or concept page. Type `/retro` after a build that went sideways | one pull request per spec |
 
 Each stage writes a file the next one reads, so you can stop anywhere and come back, or join with a project that already has some of them. A CLI, API or library skips Design.
 
@@ -34,7 +34,7 @@ Each stage writes a file the next one reads, so you can stop anywhere and come b
 
 - **Concepts are throwaway.** Each is deleted once what it drew exists for real, a Ready Figma frame or the shipped page; without Figma, the code is the design. A site you already have starts from its own pages.
 
-**You leave with** `DESIGN.md` with the reasons behind each choice, a Figma file that is yours, and code checked against those screens.
+**You leave with** `DESIGN.md` with the reasons behind each choice, a Figma file that is yours if you use Figma, and code checked against those screens.
 
 ## The kit
 
@@ -46,7 +46,7 @@ Long Beard's own skills live in [`skills/`](skills/). The others are installed f
 | [design](skills/design/SKILL.md) | Your references into concepts drawn as pages, you pick one; then every key page in that look. Concepts are throwaway: Figma or the shipped code is the design | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-brief](skills/design-brief/SKILL.md) | Optional: a studio's questions, in one message | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-identity](skills/design-identity/SKILL.md) | Type and colour, tuned across every page, then `DESIGN.md` | Long Beard |
-| &nbsp;&nbsp;&nbsp;↳ [design-figma](skills/design-figma/SKILL.md) | Tokens, components and Ready screens in Figma | Long Beard |
+| &nbsp;&nbsp;&nbsp;↳ [design-figma](skills/design-figma/SKILL.md) | Optional: tokens, components and Ready screens in Figma | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-content](skills/design-content/SKILL.md) | Optional: copy and the picture list | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-wordmark](skills/design-wordmark/SKILL.md) | Optional: a mark made from your type | Long Beard |
 | [design-check](skills/design-check/SKILL.md) | Checks a Figma or built screen against the rules and its Ready frame. Reports; never redesigns | Long Beard |
@@ -78,7 +78,7 @@ What the Design stage adds: your references, carried into every page, instead of
 ## You need
 
 - Node 18+ for the installer; Node 22+ and Chrome for the design skills' pages and checks.
-- The Figma connection in your agent, for a project with a UI.
+- Optional: the Figma connection in your agent, to keep the design in Figma.
 
 ## Install
 
@@ -100,7 +100,7 @@ npx longbeard init
 npx longbeard init --design
 ```
 
-Only the Idea and Design stages: `idea`, the design skills, `design-check` and the Figma skills. It ends in Figma and `DESIGN.md`. Take the rest later with `npx longbeard update --full`; your design files stay as they are.
+Only the Idea and Design stages: `idea`, the design skills, `design-check` and the Figma skills. It ends in `DESIGN.md`, and in Figma if you use it. Take the rest later with `npx longbeard update --full`; your design files stay as they are.
 
 ## Start
 

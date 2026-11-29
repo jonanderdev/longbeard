@@ -18,7 +18,7 @@ If a `DESIGN.md` exists: an identity change goes in as an entry, never a rewrite
 
 ## 1. Options, on the pages
 
-**Type, three to five pairings** (display and text face), the first as built. Neighbours are measured, never from memory: `fonts.mjs "<face>" --weight <n>` lists free faces of the same kind, nearest in shape first, with how widely each is used; at least two options from beyond the hundred most used. A face another of their references uses is an option too.
+**Type, three to five pairings** (display and text face), the first as built. Neighbours are measured, never from memory: `fonts.mjs "<face>" --weight <n>` lists free faces of the same kind, nearest in shape first, with how widely each is used. A face another of their references uses is an option too. No face none of their references points to.
 
 **Colour, three to five palettes** (ground, ink, accent, each colour with a role), the first as built: even steps around it from `colours.mjs --ground <#> --ink <#> --accent <#> --level <AA|AAA>`, a palette whole from another of their references, and theirs if they own one. The accent is asked even when the concept had one. A colour they liked by name is never stepped to pass contrast: fix the pair with its other colour, or keep it with its warning.
 
