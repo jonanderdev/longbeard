@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.17.0 — 2026-11-29
 
 - **Your agent now sees Long Beard in the cloud.** `init` and `update` put `@AGENTS.md` at the top of `CLAUDE.md` (made if missing, the rest kept). Claude Code reads `CLAUDE.md`, and a cloud session reads only that, so until now the router never reached it there. When a skill isn't in the agent's list, the router now says to read its `SKILL.md`, instead of asking you to type `/<name>`.
 - **One design skill instead of a pipeline.** `design` takes your references and does the work: it names the page a model would make with no references, then draws three or four concepts as pages (the first screen, the phone view and the hardest page, such as the booking form), every detail drawn in your references' logic. You pick one, and it is finished as the direction: its three pages, then type, colour and `DESIGN.md`, so the first pass ends instead of dragging on. Every other page comes later, one at a time, when a feature needs it, straight in Figma if you use it; a page far from your references asks you for new ones. Concepts are throwaway HTML: each is deleted once what it drew exists for real (a Ready Figma frame, or the page shipped), so Figma or the code is the design. A site with no `DESIGN.md` starts from its own pages. In a blind test on the same references it beat the old multi-step flow on every concept: whole pages instead of one fixed screen each, and no stock forms or calendars.
