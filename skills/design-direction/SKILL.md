@@ -93,7 +93,7 @@ Record each page in `.longbeard/design/direction/screens.json`, a row per route 
 [{ "n": "1-first", "route": 1, "row": "Route 1", "kind": "concept", "base": "<card name>", "idea": "<the concept, one line>", "away": "<how it moves off the default>", "moves": [{ "what": "<the move>", "from": "<card name>", "like": "<their words, or null>" }], "accent": "<#hex, or null>", "state": "built" }]
 ```
 
-`state` is `built`, or `failed` with `"failure": "<why>"`. Optional: `fault` (one line), `shot`, `of` and `part` (below). The default line goes in your message and in the direction doc.
+`state` is `built`, or `failed` with `"failure": "<why>"`. Optional: `fault` (one line), `shot`, `of` and `part` (below). The default lines go in your message, and on the pick into the direction doc.
 
 **Check every page by script:**
 
