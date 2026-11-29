@@ -30,7 +30,7 @@ Open the approved concept pages (`docs/design/concepts/`) beside every screen yo
 - **Build, do not capture.** Compose screens from tokens and components. Never run `generate_figma_design` on the pages. For pictures, create the image frames, then `upload_assets` the pages's own files.
 - **Themes are modes.** One colour collection, a mode per theme; each screen built once. If Figma refuses the modes, stop and ask.
 - **Pages:** Cover, Foundations, Components, one `Screens — <flow>` per flow in the brief, `Explorations` for anything kept for later.
-- **Order:** tokens and styles → the Cover board → only the components the approved screens need → those screens → their states. Each page `design` approves later gets its frames then. The library grows with features.
+- **Order:** tokens and styles → the Cover board → only the components the approved screens need → those screens → their states. A page asked for after the direction is composed here directly from the components and `DESIGN.md`, with no concept page first, and checked and approved the same way. The library grows with features.
 - **States:** a frame for each of empty, loading and error a person can reach, beside the default. One nobody can reach gets no frame: add it, with the reason, under Decisions in `DESIGN.md`.
 - **Names:** `<screen> — <state>`; `<screen> · <device> — <state>` when the layout differs by device. Never the theme.
 - **Components have their states:** focus and pressed for every control, before a screen uses it.

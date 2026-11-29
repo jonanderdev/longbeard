@@ -25,13 +25,13 @@ Each stage writes a file the next one reads, so you can stop anywhere and come b
 
 ## How it designs
 
-> A model left alone makes the same page everyone gets: the stock hero, the card grid, the boxed form. Your references are how it makes yours.
+> What matters is your eye and your references. A model left alone makes the same page everyone gets: the stock hero, the card grid, the boxed form. Long Beard does good work from your references; it can't make magic without them.
 
-- **You bring the references** and say what you like in each. Long Beard never searches for them: keep your own library (such as [Taste](https://github.com/jonanderdev/longbeard-taste)), or paste links.
+- **You bring the references** and say what you like in each. Long Beard never searches for them. Need good ones, or a place to keep them? [Taste](https://github.com/jonanderdev/longbeard-taste) is a free library of your own references that grows with every project, and it can search design galleries for you. Long Beard reads its export, a folder of pictures, or links, and needs none of it installed.
 - **The agent designs as their designer would.** It names the default it is moving away from, then draws three or four concepts as pages: the first screen, the phone view and the hardest page (a form, a dense list). Every detail, down to a date picker, is drawn in your references' logic; style comes only from them.
 - **Guardrails, not someone else's taste.** Scripts check the floor on the real page (contrast, nothing cut off, no sideways scroll, labelled fields, visible focus) before you see it and again in the build. Your look is never a finding: giant type, overlaps and crops your references use are kept.
 - **One core skill and small helpers.** `design` does the work; the brief questions, type and colour, a mark and Figma are separate skills you run when you need them.
-- **Concepts are throwaway.** Each is deleted once what it drew exists for real, a Ready Figma frame or the shipped page; without Figma, the code is the design. A site you already have starts from its own pages.
+- **Concepts are throwaway.** Each is deleted once what it drew exists for real, a Ready Figma frame or the shipped page; without Figma, the code is the design. A site you already have starts from its own pages. With Figma, every page after the direction is designed straight in Figma.
 
 **You leave with** `DESIGN.md` with the reasons behind each choice, a Figma file that is yours if you use Figma, and code checked against those screens.
 
