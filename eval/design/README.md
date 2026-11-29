@@ -22,7 +22,7 @@ node eval/design/usage.mjs ../lb-eval                                 # tokens a
 
 `run.mjs` builds a fresh project outside this repo (the brief, the references, the pictures, the answers, the design skills as an install lays them out, `AGENTS.md` and `CLAUDE.md`), runs the agent with one plain prompt and a time limit (`--timeout`, 60 minutes), and ends when the concepts are shown. Then `score.mjs` captures every concept page, runs `screen-contrast.mjs` and `rules.mjs` on each, looks for a reference's name in the committed files, and lists what the agent's `eval-log.md` says it could not follow. It needs Chrome and the network for Google Fonts.
 
-The score is facts, not a verdict. The look is judged by the owner on `compare.mjs`'s sheets, blind: which run is A changes from sheet to sheet, and `key.json` says which after the picks. A failing run is read, never fixed by adding a rule for it to the skills.
+Runs vary a lot from one to the next: compare runs made fresh the same day, never a new run against one saved best, and read a 3–1 split as a tie. The score is facts, not a verdict. The look is judged by the owner on `compare.mjs`'s sheets, blind: which run is A changes from sheet to sheet, and `key.json` says which after the picks. A failing run is read, never fixed by adding a rule for it to the skills.
 
 ## A second look
 
