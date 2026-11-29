@@ -32,7 +32,9 @@ Each stage writes a file the next one reads, so you can stop anywhere and come b
 - **Scripts check, they don't decide:** contrast on the real page, clipped text, broken links.
 - **One core skill and small helpers.** `design` does the work; the brief questions, type and colour, a mark and Figma are separate skills you run when you need them.
 
-**You leave with** the pages, `DESIGN.md` with the reasons behind each choice, a Figma file that is yours, and code checked against those screens.
+- **Concepts are throwaway.** Each is deleted once what it drew exists for real, a Ready Figma frame or the shipped page; without Figma, the code is the design. A site you already have starts from its own pages.
+
+**You leave with** `DESIGN.md` with the reasons behind each choice, a Figma file that is yours, and code checked against those screens.
 
 ## The kit
 
