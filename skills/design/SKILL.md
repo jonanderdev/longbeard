@@ -2,8 +2,8 @@
 name: design
 description: >
   Use when they want to design the look, share references, ask for
-  directions, options, a new page or a prototype of the design, or ask what's
-  next on it. Turns their references into three or four concepts drawn as pages,
+  directions, options, a new page or a prototype of the design, to improve or
+  redesign what's built, or ask what's next on it. Turns their references into three or four concepts drawn as pages,
   and finishes the one they pick as the direction; later, each new page on its
   own, in that direction. Writes docs/design/design-direction.md and
   docs/design/concepts/.
@@ -21,7 +21,7 @@ Concepts are drawings in HTML for deciding the design, never kept as the design.
 
 **A graphic** (a poster, a card, a social post): each concept is the piece itself, at its real size; it ends at the chosen one, exported with `capture.mjs`, and the graphics list of the rules applies.
 
-**Where they are.** `design-direction.md` with pages not approved: go on at **6**. `DESIGN.md` exists: a new page, at **7**. A site with no `DESIGN.md`: capture its pages first; they are the default the concepts move from. No design brief: offer `design-brief` once, and go on without it if they say no.
+**Where they are.** `design-direction.md` with pages not approved: go on at **6**. `DESIGN.md` exists: a new page, at **7**; improving what's built, at **8**. New references or a new direction (ask which, when unclear): concepts again from **1**. A site, with or without `DESIGN.md`: capture its pages first; they are the default the concepts move from, and a new pick has `design-identity` rewrite `DESIGN.md`. No design brief: offer `design-brief` once, and go on without it if they say no.
 
 1. **Their references.** Read them where they are; a link: `capture.mjs <url> --out references/<name>.jpg` beside them, so a new session has it. Each `like:` and `avoid:` is their words; with none, ask what they like in each and why. Never search for references or pick them. Pictures of the subject: theirs, or stand-ins from `pictures.mjs "<query>"`, each marked `data-standin="picture"` (a fact the brief lacks: `data-standin="fact"`).
 2. **Understand each reference before you use it:** what they like and why, what they leave out. Then its goal (what it makes you feel) and its approach: the grid, the share of the screen each block takes, type sizes against the width, spacing, colour roles, faces (the closest free font), how pictures sit, how its small things are drawn: links, labels, rules, lists.
@@ -34,6 +34,7 @@ Concepts are drawings in HTML for deciding the design, never kept as the design.
 5. **Show the pages themselves:** paths, or in a cloud session `bundle.mjs <page> --out <file>` each, published as one private page. One line per concept: its base, the default it leaves, the brief line it serves best. Recommend by the brief, never your taste. They pick, graft ("1 with 3's header"), or ask for more. On a pick, write `design-direction.md`.
 6. **Finish the direction, quickly.** A studio signs off a direction on a few pages, never the whole site. Finish only the chosen concept's pages (the first screen, its phone page, the key page) in `docs/design/concepts/` (committed only so a new session has them until Figma), linked: real content, every width down to 390, the states a person meets on them. All load one `look.css` with faces and colours as custom properties. Before showing a page, `design-check` page mode, and fix what you agree with. Mark each approved on their yes. All approved: `design-identity` (type, colour, `DESIGN.md`). The direction ends there; the rest of the site waits for 7.
 7. **A new page, later.** When a feature needs a page, or they ask for one, draw that page only. With Figma, where the direction's frames are Ready, it is drawn there, from its components, by `design-figma`, with no concept page. Without Figma: draw it from `DESIGN.md` and the pages around it, the same way (real content, every width, its states, `design-check`, approved on their yes), and add its row to the Pages table. A component or token it adds goes into `DESIGN.md` as an entry. A page far from anything their references and pages show: ask for references for it (from Taste if they use it), read them as in 1 and 2, and take only their layout and details, never a new style.
+8. **Improve what's built.** Capture the built pages (`capture.mjs`, 1440 and `--width 390`). Judge them only against their references, `DESIGN.md` and the floor, never your taste; with neither references nor `DESIGN.md`, ask for references first. List three to five candidates, the one furthest from their look first, each with its shot and one line: still the default (as in 3), off `DESIGN.md`, or a detail never drawn in their logic. They pick one; draw only that, as in 7, and add what it changes to `DESIGN.md`. One their references cannot fix: say so, and offer a new direction rather than stretching this one.
 
 ```markdown
 # Direction: <product>

@@ -12,7 +12,7 @@ Each ask: find its stage in the files (this branch, else another) and run its sk
 
 Each stage offers the next; on yes, start it. Unlisted skill: read SKILL.md (.claude/skills/ or .agents/skills/). No UI: skip Design. Figma optional; a graphic ends at its chosen concept. A feature with a brief: Plan; new terms: grill-with-docs.
 
-UI follows DESIGN.md and its ticket's Ready frame or concept page, else design it first; a mismatch is a bug. Looks or pages to try: design, never prototype.
+UI follows DESIGN.md and its ticket's Ready frame or concept page, else design it first; a mismatch is a bug. Looks, pages to try or a redesign: design, never prototype.
 
 - A hard bug: diagnosing-bugs
 - Handing off, when asked: handoff
@@ -21,4 +21,4 @@ UI follows DESIGN.md and its ticket's Ready frame or concept page, else design i
 
 Add-ons, offered once when needed (`npx longbeard update --skill <name>`): animate (motion), jury (scored review), web-design-guidelines, security-audit.
 
-Write so a person can use the reply in one read. End with what you did not check.
+Write so a reply is usable in one read. End with what you did not check.
