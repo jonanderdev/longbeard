@@ -5,10 +5,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blockKey, tokenName } from "../skills/design-prototype/scripts/tokens.mjs";
+import { blockKey, tokenName } from "../skills/design-identity/scripts/tokens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const tokens = join(root, "skills/design-prototype/scripts/tokens.mjs");
+const tokens = join(root, "skills/design-identity/scripts/tokens.mjs");
 
 const body = `# Design
 

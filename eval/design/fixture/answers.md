@@ -14,16 +14,13 @@ You are running the design flow for someone who is away. When a skill asks them 
 - 6. Apart from pet-shop and vet-clinic sites, and studio pet photographers. Distance 4.
 - 7. A new name. I own nothing yet but the pictures, and the ones here are stand-ins until I swap in mine. Light only. English. AA.
 - 8. Motion: quiet; on scroll; smooth character on everything; no moments; no link.
-- 9. My moodboard is the folder `moodboard/` in this project.
+- 9. My references are the folder `moodboard/` in this project.
 - 10. Pace: full. (In a quick run, `run.mjs --pace quick` rewrites this line to quick.)
 - Anyone else: only me.
 - Read-back: yes.
 
-## design-moodboard
-- Read our folder as our board. It is enough: no gap search.
-- Anything wrong in how you read it: no, that's right.
-
 ## design-direction
+- References: read our folder as our board. It is enough; a part it lacks: go without.
 - Pictures: none of mine in this project; stand-ins of the subject are fine.
 - Headline: take the first you offer.
 - Lead: `01-giant-serif-name`. Likes: `02-split-story`, `03-name-over-strip`, `04-face-and-orange`, `05-scattered-prints`, `06-framed-script`, `07-name-collage`, `08-thin-number`, `09-contact-grid`, `10-red-vertical-name`.
@@ -38,17 +35,17 @@ You are running the design flow for someone who is away. When a skill asks them 
   - `08-thin-number`: thin tall type, small pictures and one big number: airy, with a sense of order.
   - `09-contact-grid`: black-and-white pictures in a tight grid, like a contact sheet: honest, it shows the work as it was shot.
   - `10-red-vertical-name`: the red name running down the side, with prints scattered beside it: the name frames the page.
-- The grid: take the lowest-numbered screen on a light ground; if none, number 1. No more, no mix.
-- Change anything, or take it into the identity: take it into the identity.
+- The routes: take the lowest-numbered route on a light ground; if none, route 1. No more, no graft.
+- Principles and the direction: fine as they are.
+- The list of pages: fine as it is.
+- A part no reference shows (the booking form, the footer): take it from the chosen route's own system.
+- Options: no.
+- Is this the product: yes, for every page.
 
 ## design-identity
 - Type 1, colours 1. Refinement: go. The board: yes.
 
-## design-prototype
-- The list of screens: fine as it is.
-- A part no reference shows (the booking form, the footer): take it from the chosen screen's own system; no search.
-- Options: no.
-- Is this the product: yes. Write DESIGN.md: yes.
+- Write DESIGN.md: yes.
 
 ## design-figma
 - Not in this run. Stop once DESIGN.md is written.

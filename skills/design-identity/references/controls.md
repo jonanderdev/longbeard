@@ -46,13 +46,13 @@ The panel appears only with `?controls`, and never with `?capture`. No capture, 
 
 ## Read the copy-out
 
-They press Copy and paste the text back. It lists only what moved, as own to chosen, each with its factor. Record it in the screen's own CSS, never as a query string, because `design-prototype` opens the page as it is:
+They press Copy and paste the text back. It lists only what moved, as own to chosen, each with its factor. Record it in the screen's own CSS and in the pages' shared stylesheet, never as a query string, because every page is opened as it is:
 
 - **Type scale:** multiply every display size by the factor, to the nearest px. The text size stays.
 - **Line spacing:** multiply each display line height by the factor.
 - **Accent strength:** the colour given becomes the palette's accent in the identity (checked like any other: 3:1 on a ground at AA).
 - **Corner radius:** multiply each rounded corner by the factor.
 
-Nothing else changes. Keep the screen before, capture before and after side by side, and list each change in one line ("headline 96 to 110 px"). Add the lines to `design-identity.md` under **Adjusted**, so `design-prototype` builds with them.
+Nothing else changes. Keep the screen before, capture before and after side by side, and list each change in one line ("headline 96 to 110 px"). Add the lines to `design-identity.md` under **Adjusted**, so every page and `DESIGN.md` carry them.
 
 When a value breaks something (a headline past the edge), say so once and leave the choice with them. `CONTROLS` stays in the page; with the new values recorded, each control starts at the screen's new own value.

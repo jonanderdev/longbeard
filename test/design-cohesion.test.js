@@ -8,8 +8,7 @@ import assert from "node:assert/strict";
 
 const skills = join(dirname(fileURLToPath(import.meta.url)), "../skills");
 const canvas = join(skills, "design-direction", "scripts", "canvas.mjs");
-const drift = join(skills, "design-prototype", "scripts", "drift.mjs");
-const moodboard = join(skills, "design-moodboard", "scripts", "moodboard.mjs");
+const drift = join(skills, "design-direction", "scripts", "drift.mjs");
 
 function project(files = {}) {
   const dir = mkdtempSync(join(tmpdir(), "longbeard-cohesion-"));
@@ -76,7 +75,7 @@ test("canvas: any step's options sit in named rows under the step's title, and a
   assert.match(html, /<title>Identity<\/title>/);
   assert.match(html, /data-tip="[^"]+" data-done>Brief<\/li>/);
   assert.match(html, /aria-current="step">Identity<\/li>/);
-  assert.match(html, /data-tip="Every key page[^"]*">Prototype<\/li>/);
+  assert.match(html, /data-tip="Every key page[^"]*">Pages<\/li>/);
   assert.match(html, /<span class="rl">Type<\/span>/);
   assert.match(html, /"note":"from the crust"/);
   assert.match(html, /\$\("compare"\)\.hidden = !based/);
@@ -110,17 +109,6 @@ test("bundle: the canvas becomes one file, its pictures, scripts and styles writ
   assert.match(home, /href="https:\/\/fonts\.googleapis\.com/);
   assert.match(home, /<a href="menu\.html">/);
   assert.doesNotMatch(home, /dog\.png/);
-});
-
-test("moodboard: a card's other screens show with it, never as tiles of their own", () => {
-  const dir = project(files);
-  const r = run(moodboard, dir, ["board.md", "--out", "b.html"]);
-  assert.equal(r.status, 0, r.stderr);
-  const html = readFileSync(join(dir, "b.html"), "utf8");
-  assert.equal(html.match(/<figure class="tile"/g).length, 2);
-  assert.equal(html.match(/class="sib"/g).length, 2);
-  assert.match(html, /<span>index<\/span>/);
-  assert.match(html, /alt="Quiet &lt;b&gt;serif&lt;\/b&gt;: article"/);
 });
 
 test("drift: usage, and not checked without a browser", () => {

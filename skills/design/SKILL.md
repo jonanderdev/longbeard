@@ -19,11 +19,9 @@ Each skill's top lines say what it **Needs**, **Uses if there** and **Writes**: 
 
 | Skill | Job |
 |---|---|
-| `design-brief` | The questions a designer asks before looking: what the first screen must do, feel and never-feel, who to stand apart from, what is fixed |
-| `design-moodboard` | Read their board and fill its gaps, or find references they mark like or no; each like keeps its product's other screens; a big board is grouped by eye into headings |
-| `design-direction` | Pictures of the subject, then eight first screens, each one of their references adapted to the product as a designer would (never a copy), with a move or two from the others; nothing off the board, nothing they said to leave out. One agent builds them, scripts check contrast and clipped text; they choose, or ask for more or a mix |
-| `design-identity` | The chosen screen's type and colours, refined on it from rendered options and a few bounded controls; the identity board |
-| `design-prototype` | The key screens and their states in the chosen screen's frame, each page opening with its own job, one page per session, checked by script and shown as one set; every page approved → `DESIGN.md` |
+| `design-brief` | The questions a designer asks before looking: what the first screen must do, feel and never-feel, who to stand apart from, what is fixed, and their references |
+| `design-direction` | Reads their references (a Taste export, a folder, links; never a search). Names the generic default, then three or four routes, each one liked reference's concept carried to a first screen, its phone view and the hardest key screen; they pick or graft. Then every key page in that frame, one per session, checked by script |
+| `design-identity` | Type and colours tuned across every approved page from rendered options, the identity board; then `DESIGN.md` |
 | `design-figma` | Tokens, the identity board, components and Ready frames |
 | `design-content` | Optional, any time. What each screen says and shows: copy, and the full picture list |
 | `design-wordmark` | Optional, after the identity. A mark made from the chosen type |
@@ -37,23 +35,21 @@ Look at the repo; do not ask what is there. **Missing here is not missing:** loo
 
 1. No `docs/brief.md` → `idea`. The brief says no UI → nothing to design; say so.
 2. No `docs/design/design-brief.md` → `design-brief`.
-3. No moodboard (no `design-moodboard.md`, and no board or folder named) → `design-moodboard`. Never skipped.
-4. **The board's size:** under about 8, or a key screen nothing shows → `design-moodboard` for the gap only (at `quick`, three are enough).
-5. No `design-direction.md` → `design-direction`.
-6. No `design-identity.md` → `design-identity`.
-7. No `DESIGN.md` → `design-prototype`; its ledger, `docs/design/design-prototype.md`, names the next page.
-8. `DESIGN.md` and no Ready frames → `design-figma`.
-9. `DESIGN.md` exists → a feature: `design-prototype` (feature loop). A rebrand starts again at `design-direction`.
+3. No references (none named in the design brief or now) → ask once for them: a Taste export, a folder, screenshots or links, at least six covering the key screens. Long Beard never searches for references.
+4. No `design-direction.md`, or a page in `docs/design/design-pages.md` not `approved` → `design-direction`; its ledger names the next page.
+5. No `DESIGN.md` → `design-identity`.
+6. `DESIGN.md` and no Ready frames → `design-figma`.
+7. `DESIGN.md` exists → a feature: `design-direction` (feature loop). A rebrand starts again at `design-direction`.
 
 A graphic takes the same steps and ends at its exported Figma frame; never offer Architecture.
 
 Offered once, never pushed, not at `quick`: `design-content` when they ask about copy or imagery or need more pictures than the direction found; `design-wordmark` once the identity is chosen and the name is only set in the display face. A no stands.
 
-> You have a brief, a design brief and a moodboard of 34 references. Next: **design-direction**, eight first screens built from them, best in a new session: type `/design-direction`. Your board is small enough to skip sorting.
+> You have a brief, a design brief and 14 references from your Taste export. Next: **design-direction**, three or four routes built from them, best in a new session: type `/design-direction`.
 
 Then stop. They type the skill, or say yes and you load it.
 
-**A `DESIGN.md` they bring** has no token tables of ours (rows like `color/ink`). Until `design-prototype` writes ours, steps 7 to 9 treat it as none: say so once, and offer it as the identity's starting point, every value in it kept unless they change it.
+**A `DESIGN.md` they bring** has no token tables of ours (rows like `color/ink`). Until `design-identity` writes ours, steps 5 to 7 treat it as none: say so once, and offer it as the identity's starting point, every value in it kept unless they change it.
 
 ## Do not
 

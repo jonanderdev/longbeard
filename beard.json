@@ -110,21 +110,12 @@
       "via": "design"
     },
     {
-      "name": "design-moodboard",
-      "author": "Long Beard",
-      "license": "MIT",
-      "source": "local",
-      "when": "A design brief and no references, or a gap",
-      "why": "Read their board or search; they mark likes. Writes docs/design/design-moodboard.md.",
-      "via": "design"
-    },
-    {
       "name": "design-direction",
       "author": "Long Beard",
       "license": "MIT",
       "source": "local",
-      "when": "A moodboard, no direction",
-      "why": "A few pictures of the subject, then eight first screens, each one of your references rebuilt with your content and changed by a move or two borrowed from others, nothing off your board; you pick. Writes docs/design/design-direction.md.",
+      "when": "A design brief and their references, no DESIGN.md yet, or a feature with screens",
+      "why": "Reads your references (never searches), names the generic default, then three or four routes, each one of your references carried to a few pages; you pick or graft. Then every key page in that look, one per session. Writes docs/design/design-direction.md.",
       "via": "design"
     },
     {
@@ -132,17 +123,8 @@
       "author": "Long Beard",
       "license": "MIT",
       "source": "local",
-      "when": "A direction, no identity",
-      "why": "The chosen screen's type and colours refined on it from rendered options; the identity board. Writes docs/design/design-identity.md.",
-      "via": "design"
-    },
-    {
-      "name": "design-prototype",
-      "author": "Long Beard",
-      "license": "MIT",
-      "source": "local",
-      "when": "A direction, no DESIGN.md, or a feature with screens",
-      "why": "The key screens and states, approved, then DESIGN.md.",
+      "when": "Every page approved, no DESIGN.md",
+      "why": "Type and colours tuned across every page from rendered options; the identity board, then DESIGN.md.",
       "via": "design"
     },
     {

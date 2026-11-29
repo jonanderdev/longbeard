@@ -10,7 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const text = (name) => readFileSync(join(root, "skills", name, "SKILL.md"), "utf8");
 const floor = "references/design-floor.md#before-you-build";
 const split = "references/design-floor.md#how-to-use-this";
-const builders = ["design-direction", "design-prototype"];
+const builders = ["design-direction"];
 
 test("the rules file has the anchors the skills link", () => {
   const rules = readFileSync(join(root, "rules/design-rules.md"), "utf8");
@@ -23,14 +23,8 @@ test("direction links the floor before its first screens are built", () => {
   const body = text("design-direction");
   const at = body.indexOf(floor);
   assert.ok(at > -1, "design-direction does not link Before you build");
-  assert.ok(at < body.indexOf("**Every screen is a concept: one liked reference, developed as a designer would, never copied.**"), "the floor is linked after building starts");
-});
-
-test("prototype reads the floor before it builds anything", () => {
-  const body = text("design-prototype");
-  const at = body.indexOf(floor);
-  assert.ok(at > -1, "design-prototype does not link Before you build");
-  assert.ok(at < body.indexOf("### 1. Finish the first screen"), "the floor is linked after building starts");
+  assert.ok(at < body.indexOf("Each page is `screens/"), "the floor is linked after building starts");
+  assert.ok(at < body.indexOf("## 7. The pages"), "the floor is linked after the pages start");
 });
 
 test("no blanket 'the concept wins': text a person acts on passes, and the split is linked", () => {
@@ -46,14 +40,14 @@ test("direction acts on the text size finding", () => {
   assert.match(text("design-direction"), /`rules\.mjs`'s[^.\n]*text size/);
 });
 
-test("prototype builds each part in order: the chosen screen, liked references, ask, a marked stand-in", () => {
-  const body = text("design-prototype");
-  const steps = ["chosen screen's frame and concept", "**Leave out**", "One piece", "data-standin"];
-  const at = steps.map((s) => body.indexOf(s));
+test("the pages build each part in order: the frame, liked references, ask, a marked stand-in", () => {
+  const body = text("design-direction");
+  const line = body.split("\n").find((l) => l.startsWith("- **Every part**"));
+  assert.ok(line, "no part order");
+  const steps = ["frame and its concept", "leave-outs", "ask once", "data-standin"];
+  const at = steps.map((s) => line.indexOf(s));
   at.forEach((i, n) => assert.ok(i > -1, `the part order does not name ${steps[n]}`));
   assert.deepEqual([...at].sort((a, b) => a - b), at, "the part order is out of order");
-  const block = body.slice(body.lastIndexOf("\n", at[0]), at[3]);
-  assert.match(block, /^\s*1\. [\s\S]*\n\s*2\. [\s\S]*\n\s*3\. [\s\S]*\n\s*4\. /, "the parts are not a numbered order");
 });
 
 test("the skills that build read the floor: every hard check, no soft one, no tells", () => {
@@ -62,22 +56,22 @@ test("the skills that build read the floor: every hard check, no soft one, no te
   for (const line of rules.split("\n").filter((l) => l.startsWith("- [hard]"))) assert.ok(floorText.includes(line), `the floor lost: ${line}`);
   assert.doesNotMatch(floorText, /^- \[soft\]/m);
   assert.doesNotMatch(floorText, /^## 14\. Tells/m);
-  for (const name of ["design-direction", "design-identity", "design-prototype"]) {
+  for (const name of ["design-direction", "design-identity"]) {
     assert.doesNotMatch(text(name), /references\/design-rules\.md/, `${name} still reads the full rules while building`);
   }
 });
 
-test("every screen is a concept that keeps an idea and is never a copy", () => {
+test("every route is a concept that keeps an idea and is never a copy, away from the default", () => {
   const body = text("design-direction");
-  assert.match(body, /Every screen is a concept/);
-  assert.match(body, /The lead develops two/);
-  assert.match(body, /would a designer call it the same concept \(it must be yes\), and would they call it a copy \(it must be no\)\?/);
+  assert.match(body, /A route is one liked reference's concept, developed as a designer would, never copied/);
+  assert.match(body, /Would a designer call it the same concept \(yes\) and a copy \(no\)\?/);
+  assert.match(body, /\*\*Name the default first\.\*\*/);
   assert.match(body, /"kind": "concept"/);
 });
 
-test("principles are written at the pick and carried to the prototype, DESIGN.md and design-check", () => {
+test("principles are written at the pick and carried to the pages, DESIGN.md and design-check", () => {
   assert.match(text("design-direction"), /## Principles/);
-  assert.match(text("design-prototype"), /principles hold on every page/);
-  assert.match(readFileSync(join(root, "skills/design-prototype/references/design-md-template.md"), "utf8"), /## Principles/);
+  assert.match(text("design-direction"), /principles hold on every page/);
+  assert.match(readFileSync(join(root, "skills/design-identity/references/design-md-template.md"), "utf8"), /## Principles/);
   assert.match(text("design-check"), /every principle in `DESIGN.md`/);
 });

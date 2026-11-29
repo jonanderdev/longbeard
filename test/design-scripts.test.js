@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sheet = join(root, "skills/design-direction/scripts/sheet.mjs");
-const measure = join(root, "skills/design-moodboard/scripts/measure.mjs");
+const measure = join(root, "skills/design-direction/scripts/measure.mjs");
 
 const run = (script, dir, args) => spawnSync(process.execPath, [script, ...args], { cwd: dir, encoding: "utf8" });
 
@@ -269,7 +269,7 @@ test("screen template: the controls move measures inside the board's ranges, kee
   cpSync(join(root, "skills/design-direction/references/screen.js"), join(dir, "screen.js"));
   const url = `file://${join(dir, "first.html")}`;
   const shot = (query, name) => new Promise((done) => {
-    const child = spawn(process.execPath, [join(root, "skills/design-moodboard/scripts/capture.mjs"), url + query, "--out", join(dir, name), "--clip", "0,0,1440,900"]);
+    const child = spawn(process.execPath, [join(root, "skills/design-direction/scripts/capture.mjs"), url + query, "--out", join(dir, name), "--clip", "0,0,1440,900"]);
     let stderr = "";
     child.stderr.on("data", (d) => (stderr += d));
     child.on("exit", (status) => done({ status, stderr }));
@@ -648,7 +648,7 @@ test("links: scans every page of a prototype and says what breaks", (t) => {
   // A sheet of the screens, made in the folder by sheet.mjs: not a page of the prototype, so never a dead end.
   writeFileSync(join(dir, "a.png"), "x");
   spawnSync(process.execPath, [sheet, join(dir, "sheet.html"), join(dir, "a.png")], { encoding: "utf8" });
-  const result = spawnSync(process.execPath, [join(root, "skills/design-prototype/scripts/links.mjs"), `file://${join(dir, "home.html")}`, "--json"], { encoding: "utf8" });
+  const result = spawnSync(process.execPath, [join(root, "skills/design-direction/scripts/links.mjs"), `file://${join(dir, "home.html")}`, "--json"], { encoding: "utf8" });
   if (/No Chrome/.test(result.stderr)) return t.skip("no Chrome installed");
   assert.equal(result.status, 1, result.stderr);
   const out = JSON.parse(result.stdout);
@@ -680,7 +680,7 @@ document.getElementById("t").addEventListener("click", () => { document.title = 
   // A page whose only way on is a form to a page that is not there still fails (in a folder of its own, since every page of a folder is scanned).
   const stuckDir = mkdtempSync(join(tmpdir(), "longbeard-links-stuck-"));
   writeFileSync(join(stuckDir, "stuck.html"), `<form action="gone.html"><button>Go</button></form>`);
-  const links = join(root, "skills/design-prototype/scripts/links.mjs");
+  const links = join(root, "skills/design-direction/scripts/links.mjs");
   const result = spawnSync(process.execPath, [links, `file://${join(dir, "home.html")}`, "--json"], { encoding: "utf8" });
   if (/No Chrome/.test(result.stderr)) return t.skip("no Chrome installed");
   assert.equal(result.status, 0, result.stdout + result.stderr);
@@ -701,7 +701,7 @@ test("links: lists what is marked data-standin, says when nothing is, and finds 
   for (const f of ["loaf.jpg", "bench.jpg", "own.jpg"]) writeFileSync(join(dir, "pictures", f), "x");
   writeFileSync(join(dir, "pictures", "credits.tsv"), "# name\tfile\tsource\tauthor\tlicence\nloaf\tpictures/loaf.jpg\t\ta\tCC0\nbench\tpictures/bench.jpg\t\ta\tCC0\n");
   // Every page in a prototype's folder is scanned, so each case below is a prototype in a folder of its own.
-  const walk = (page, extra = [], folder = "proto") => spawnSync(process.execPath, [join(root, "skills/design-prototype/scripts/links.mjs"), `file://${join(dir, folder, page)}`, ...extra], { encoding: "utf8" });
+  const walk = (page, extra = [], folder = "proto") => spawnSync(process.execPath, [join(root, "skills/design-direction/scripts/links.mjs"), `file://${join(dir, folder, page)}`, ...extra], { encoding: "utf8" });
   // Two stand-in pictures (one inside a marked wrapper), one assumed price, one picture of theirs: exactly three listed.
   writeFileSync(join(dir, "proto", "home.html"), `<a href="menu.html">Menu</a>
 <img src="../pictures/loaf.jpg" alt="a rye loaf" data-standin="picture">

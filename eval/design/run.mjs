@@ -182,7 +182,7 @@ if (refs) {
     section("design-direction").split("\n").filter((l) => /Lead:|What I like|^\s+- `/.test(l)).join("\n"),
     "",
     "Pictures of the subject (stand-ins, CC0) are in pictures/.",
-    ...(method ? ["", "# How I choose among the first screens", "", section("design-direction").split("\n").filter((l) => /The grid:/.test(l)).join("\n")] : []),
+    ...(method ? ["", "# How I choose among the first screens", "", section("design-direction").split("\n").filter((l) => /The routes:/.test(l)).join("\n")] : []),
   ].join("\n");
   writeFileSync(join(work, "notes.md"), `${notes}\n`);
   if (method) cpSync(join(here, "method/METHOD.md"), join(work, "METHOD.md"));
@@ -313,11 +313,11 @@ if (short) {
 // The run ends when the agent's turn does, so nothing may still be working then.
 const helpers = "Ending your turn ends the run: wait for every helper you start to finish, and never end while one is still working.";
 const prompt = from ? [
-  "This project's design flow has been run up to design-direction step 2: the design brief, the moodboard, the pictures and the readings (`.longbeard/design/direction/library.json`) are done, and the person's answers so far are in answers.md.",
-  unread.length ? `Some liked references have no reading yet (${unread.join(", ")}): read those, and only those, as step 2 says, into library.json; then continue design-direction from step 3, following the skill exactly as written. Do not read the other references again or search for pictures; looking at a reference's picture beside your screen, as step 3 says, is not reading it again.` : "Continue design-direction from step 3, following the skill exactly as written, with the readings and pictures as they are: do not read the references or search for pictures again. Looking at a reference's picture beside your screen, as step 3 says, is not reading it again.",
+  "This project's design flow has been run up to design-direction step 4: the design brief, the references (`.longbeard/design/direction/board.md`), the pictures and the readings (`.longbeard/design/direction/library.json`) are done, and the person's answers so far are in answers.md.",
+  unread.length ? `Some liked references have no reading yet (${unread.join(", ")}): read those, and only those, as step 4 says, into library.json; then continue design-direction from step 5, following the skill exactly as written. Do not read the other references again or search for pictures; looking at a reference's picture beside your screen, as step 5 says, is not reading it again.` : "Continue design-direction from step 5, following the skill exactly as written, with the readings and pictures as they are: do not read the references or search for pictures again. Looking at a reference's picture beside your screen, as step 5 says, is not reading it again.",
   "The person is away. Whenever a skill asks them anything, take their answer from answers.md and go on; never stop to wait.",
   "Keep eval-log.md: one line per stop (skill, what you asked, the answer you used, and **uncovered** when answers.md did not cover it), and one line for anything in a skill you could not follow, and why.",
-  "Stop when you would show the person the first round's sheet of screens (after its checks): write the sheet, then end, going no further.",
+  "Stop when you would show the person the first round's routes (after their checks): write the canvas, then end, going no further.",
   short ? "The Chrome the skills' scripts find is already this run's (CHROME_PATH): offline, with the readings' faces installed. Run the scripts as they are; do not set CHROME_PATH or point them at another Chrome." : "",
   helpers,
 ].filter(Boolean).join(" ") : [

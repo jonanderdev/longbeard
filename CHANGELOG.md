@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Four design steps instead of six.** Design is now brief, direction, identity, Figma. The moodboard and the prototype are gone as separate steps: the direction reads your references and builds the pages, and the identity writes `DESIGN.md`.
+- **Your references, never a search.** Long Beard reads what you bring: a Taste export, a folder of pictures, or links. It no longer searches galleries or shows you a picker. Finding and picking references is your library's job. When a key screen has no reference, it asks you once for links or pictures, or builds it from the closest one you have if you say "go without".
+- **Three or four routes, each carried further.** The direction first names the generic page for your kind of product, then builds three or four routes from your references. Each route is carried to its first screen, its phone view and the hardest key screen, so you judge it on real content. You pick one, or graft parts of several ("1 with 3's header"). Routes are built in parallel where your agent can.
+- **The pages, one per session, then type and colour across all of them.** Once you pick, every key page is built in that look, one per session, tracked in `docs/design/design-pages.md`. Then the identity tunes type and colour on the whole set, not on one hero, and writes `DESIGN.md`.
+- **Smaller.** About 3,700 fewer words of skills to read, and the picker, gallery scrapers, grouping, Figma-board reading and card cropping are gone.
+
+If you already ran `init`: run `npx longbeard update`. A design in progress carries on: an existing `design-moodboard.md` or board is read as your references, and an existing `design-prototype.md` ledger can be renamed `design-pages.md`.
+
 ## 0.16.0 — 2026-11-28
 
 - **A new session finds where you are.** Ask in your own words ("let's do the prototype", "all the pages, so I can click through") and the agent runs that step's skill instead of building its own way: each skill's description now starts with how people ask for it, and the router says to find the stage from the files first. A design doc that lives on another branch (each cloud thread starts its own) is found there and brought over, instead of sending you back a step, and each step's ending names the branch its files are on.

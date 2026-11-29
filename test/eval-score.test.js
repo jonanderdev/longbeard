@@ -29,7 +29,7 @@ const good = {
 - decides: only them
 `,
   "answers.md": "- 10. Pace: full.\n",
-  "docs/design/design-moodboard.md": "# Moodboard\n\nLong serif headlines on cream; one huge word as the picture.\n",
+  "docs/design/design-pages.md": "# Pages\n\n| Page | State | Opens with |\n|---|---|---|\n| home | approved | the menu |\n",
   "docs/design/design-direction.md": "# Direction\n\n- takeaway: …\n- five seconds: what it is 3 of 3, what to do 2 of 3, feel: warm, plain\n",
   "docs/design/design-identity.md": '# Identity\n\n```json identity\n{"display":{"face":"Fraunces"},"colours":[{"name":"flour","hex":"#f6f1e7"}]}\n```\n',
   "docs/design/design-identity.html": '<link href="https://fonts.googleapis.com/css2?family=Fraunces">',
@@ -147,7 +147,7 @@ test("eval score: a leaked source, a gap in the brief, a failing pair and a scre
 test("eval score: a DESIGN.md with front matter is read as before, and a failing pair in it still fails", () => {
   const withBlock = (design) => {
     const dir = project({ ...good, "DESIGN.md": design });
-    const made = spawnSync(process.execPath, [join(root, "skills/design-prototype/scripts/tokens.mjs"), join(dir, "DESIGN.md"), "--name", "Hearth"], { encoding: "utf8" });
+    const made = spawnSync(process.execPath, [join(root, "skills/design-identity/scripts/tokens.mjs"), join(dir, "DESIGN.md"), "--name", "Hearth"], { encoding: "utf8" });
     assert.equal(made.status, 0, made.stderr);
     assert.match(readFileSync(join(dir, "DESIGN.md"), "utf8"), /^---\nversion: alpha\nname: Hearth\ncolors:\n/);
     return dir;
@@ -188,7 +188,7 @@ test("eval score: the token block must agree with the tables: no block, a block 
   assert.equal(withDesign(unreadable).status, "NOT RUN");
   assert.equal(withDesign(unreadable).hard, true);
   // A checker installed in the project that crashes did not run either, and fails the run.
-  const stubbed = project({ ...good, ...stub("design-prototype", "tokens.mjs", 'throw new Error("boom");\n') });
+  const stubbed = project({ ...good, ...stub("design-identity", "tokens.mjs", 'throw new Error("boom");\n') });
   const out = run(stubbed, "--no-browser");
   assert.equal(byId(out.stdout)[id].status, "NOT RUN");
   assert.equal(out.status, 1);
@@ -229,8 +229,8 @@ test("eval score: a checker that crashes is not run: never a pass, never soft, a
   const crashing = project({
     ...good,
     ...stub("design-direction", "screen-contrast.mjs", 'throw new Error("boom");\n'),
-    ...stub("design-prototype", "links.mjs", 'console.log("not a walk"); process.exit(0);\n'),
-    ...stub("design-prototype", "contrast.mjs", "process.exit(3);\n"),
+    ...stub("design-direction", "links.mjs", 'console.log("not a walk"); process.exit(0);\n'),
+    ...stub("design-identity", "contrast.mjs", "process.exit(3);\n"),
   });
   // The same checkers saying a text is under (asserted last) are scored alongside.
   const failing = project({ ...good, ...stub("design-direction", "screen-contrast.mjs", 'console.log("\\"Order\\"\\t2.1:1"); process.exit(1);\n') });

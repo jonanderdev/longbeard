@@ -14,7 +14,7 @@ description: >
 
 One doc comes out, `docs/design/design-brief.md`, committed. Every other design skill reads it, so nobody is asked the same question twice. It records what they want the look to do, in words. It chooses no look: no layout, colour, typeface or style name.
 
-**At every stop,** say what is new and the one question, in up to five lines: a path or a link instead of pasted content, one line per option, nothing they already know. Each yes is written to its doc when it is given, so the session can end at any stop. Open the first stop with where they are in the design (the steps done, this one, the ones after), what this step decides, and when it is done. An ask that belongs to another step (another page during the direction, a new colour during the prototype) is named as that step's: say so, and whether to finish this one first. **At the end,** say what is now decided, the next step and why, and to start it in a new session, with what to type; the files carry it once committed, so name their branch when a new session would not start on it; when the next step needs this working folder and the folder will not outlive the session (a cloud session), go on here and say why.
+**At every stop,** say what is new and the one question, in up to five lines: a path or a link instead of pasted content, one line per option, nothing they already know. Each yes is written to its doc when it is given, so the session can end at any stop. Open the first stop with where they are in the design (the steps done, this one, the ones after), what this step decides, and when it is done. An ask that belongs to another step (a new colour while the pages are built) is named as that step's: say so, and whether to finish this one first. **At the end,** say what is now decided, the next step and why, and to start it in a new session, with what to type; the files carry it once committed, so name their branch when a new session would not start on it; when the next step needs this working folder and the folder will not outlive the session (a cloud session), go on here and say why.
 
 ## Gate
 
@@ -47,7 +47,7 @@ Before any design, a few questions. Each has my suggestion in brackets: "yes" ta
    airy 1 · · · 5 dense
    [<a suggestion for each, leaning off 3 wherever the brief gives a reason>]
 4. How should it feel, and never feel? Anything you tried before and didn't like, and why?
-5. Sites, apps, brands, books or places you love for this? (They steer the moodboard; their names stay out of the docs.)
+5. Sites, apps, brands, books or places you love for this? Paste links or pictures: they join your references. (Their names stay out of the docs.)
 6. Who should it stand apart from? And how far from what that kind of product usually looks like: 1 familiar to its users · · · 5 nothing like the category? [<the alternatives the brief names, and a number>]
 7. What is fixed? A new brand, or a refresh (and what stays)? Colours, typefaces or a logo you own or refuse; light, dark or both; your own pictures, or none yet; languages; accessibility, AA or AAA. [<what the brief or the repo shows; AA unless the people need more>]
 8. Motion: pick what fits, or "none" (state changes only):
@@ -57,7 +57,7 @@ Before any design, a few questions. Each has my suggestion in brackets: "yes" ta
    moments, any: page transitions · type that splits and assembles · pictures that move on scroll
    A site whose motion you love? Paste the link, if any.
    [<a pick for each, or none, from the personality scales>]
-9. Do you have a moodboard already? A Figma link, a folder, screenshots or links.
+9. Your references: a Taste export (a references folder), a folder of pictures, screenshots or links. The design is built from them, so bring at least six, covering the key screens.
 10. How much design does this need? Full: the look is part of what the product is. Quick: an internal tool or a first version, done well but fast, with fewer stops. [<quick for an internal or admin tool, full otherwise>]
 
 Anyone else who has to say yes?
@@ -69,7 +69,7 @@ Never search, open references or propose a look in this turn.
 
 Two lines, then their yes or a correction. The second is the voice: how the product talks, drafted from the brief and their words, with one sample line in it. They have not been asked about the voice, so this is where they correct it; every headline and every piece of copy is written in it.
 
-> Leads with <takeaway>, first seen on <phone | desktop>; <pace>; <three words>, never <word>; loud 2, picture-led 4, cool 2, playful 1, new 4, dense 2; never <…>; apart from <kind of product>, 4 of 5 from the category; fixed: <…>, AA; motion present, driven by scroll, smooth character; a moodboard in Figma.
+> Leads with <takeaway>, first seen on <phone | desktop>; <pace>; <three words>, never <word>; loud 2, picture-led 4, cool 2, playful 1, new 4, dense 2; never <…>; apart from <kind of product>, 4 of 5 from the category; fixed: <…>, AA; motion present, driven by scroll, smooth character; references from a Taste export.
 > Voice: <how it talks>, e.g. "<one sample line>". Right?
 
 Give each number as the scale's right end (loud 2 is fairly quiet), so the read-back says what the doc will. A correction is one more line, not a second round. Several 3s left after the read-back: ask once which way they lean on those, in the same line. Answers that contradict the product brief are `grilling`, not this skill.
@@ -97,9 +97,9 @@ Give each number as the scale's right end (loud 2 is fairly quiet), so the read-
 - <date>: <what changed and why>
 ```
 
-**Motion is theirs.** The suggestion follows the personality scales, never the agent's opinion of good motion. Nothing is searched for here: a pasted link goes to `brief-loves.md` with what they like in its motion and why, and a request to "show me some" is noted there too, for `design-moodboard`.
+**Motion is theirs.** The suggestion follows the personality scales, never the agent's opinion of good motion. Nothing is searched for here: a pasted link goes to `brief-loves.md` with what they like in its motion and why, and a request to "show me some" is answered with: bring a few you like, from your library or anywhere.
 
-**Names stay out.** The sites and brands they love, and the competitors they named, go to `.longbeard/design/brief-loves.md` for `design-moodboard` to search from. Before that first write, add `.longbeard/design/` to `.gitignore` if it is missing, and say why in one line: the names must never be committed. The committed doc describes what those things do ("long editorial pages, one picture at a time"), never who. Owned colours and faces are theirs, so their values are written.
+**Names stay out.** The sites and brands they love, and the competitors they named, go to `.longbeard/design/brief-loves.md`; the links they pasted are references for `design-direction`. Before that first write, add `.longbeard/design/` to `.gitignore` if it is missing, and say why in one line: the names must never be committed. The committed doc describes what those things do ("long editorial pages, one picture at a time"), never who. Owned colours and faces are theirs, so their values are written.
 
 Every line is read by a later step, so nobody asks again and each answer changes something.
 
@@ -109,8 +109,8 @@ Every line is read by a later step, so nobody asks again and each answer changes
 
 Say the next step in one line, from what they answered:
 
-- A moodboard given → `design-moodboard` to read it.
-- None → `design-moodboard` to find references.
+- References given → `design-direction`.
+- None yet → ask for them once (at least six, covering the key screens: from their Taste library or anywhere), then `design-direction`. Long Beard never searches for them.
 
 ## Do not
 

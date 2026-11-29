@@ -101,7 +101,7 @@ test("run.mjs --short builds on the frozen readings, offline, and its pictures.m
   const run = spawnSync(process.execPath, [join(root, "eval/design/run.mjs"), "--short", "--out", out], { encoding: "utf8", env: { ...process.env, CHROME_PATH: process.execPath } });
   assert.equal(run.status, 0, run.stderr);
   assert.ok(existsSync(join(out, ".longbeard/design/direction/library.json")));
-  assert.match(readFileSync(join(out, "PROMPT.txt"), "utf8"), /Continue design-direction from step 3/);
+  assert.match(readFileSync(join(out, "PROMPT.txt"), "utf8"), /Continue design-direction from step 5/);
   // It stops at the first sheet, so the score skips what comes after.
   assert.ok(existsSync(join(out, ".longbeard/eval/first-round.txt")));
   const score = JSON.parse(spawnSync(process.execPath, [join(root, "eval/design/score.mjs"), out, "--json", "--no-browser"], { encoding: "utf8" }).stdout);

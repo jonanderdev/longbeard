@@ -58,7 +58,7 @@ test("the catalog installs every skill in the family, each reached through desig
 const withGraphic = readdirSync(join(root, "skills")).filter((name) => existsSync(join(root, "skills", name, "references/graphic.md")));
 
 test("the skills that keep a graphic reference are the seven this pass names", () => {
-  assert.deepEqual([...withGraphic].sort(), ["design-brief", "design-direction", "design-figma", "design-identity", "design-moodboard", "design-prototype", "idea"]);
+  assert.deepEqual([...withGraphic].sort(), ["design-brief", "design-direction", "design-figma", "design-identity", "idea"]);
 });
 
 test("a skill with a graphic reference names it once, in its gate, and no skill names one that is missing", () => {

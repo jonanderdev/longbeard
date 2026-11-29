@@ -16,7 +16,7 @@ It is not an agent runtime or a marketplace, and it does not turn one prompt int
 | Stage | What happens | You get |
 |---|---|---|
 | 1. Idea | The agent grills the idea, each question with its recommendation | `docs/brief.md` |
-| 2. Design | A short brief and your moodboard, then you pick a direction and variants of it. Type, colour and the other screens follow, each on your yes. [How it flows](assets/design-flow.png) | `DESIGN.md` and Figma screens marked Ready |
+| 2. Design | A short brief and your references (from your own library, such as Taste, or any folder or links), then three or four routes built from them; you pick or graft one. The key pages follow one at a time, then type and colour across all of them, each on your yes. [How it flows](assets/design-flow.png) | `DESIGN.md` and Figma screens marked Ready |
 | 3. Architecture | The stack and the words the product uses, then skills for that stack, on your yes | `GLOSSARY.md`, decisions |
 | 4. Plan | Each flow is grilled, then becomes a spec and tickets in the same session | specs and tickets |
 | 5. Build | One agent per ticket, red-green one slice at a time, reviewed, checked against its Figma frame. Type `/retro` after a build that went sideways | one pull request per spec |
@@ -49,10 +49,8 @@ Long Beard's own skills live in [`skills/`](skills/). The others are installed f
 | [idea](skills/idea/SKILL.md) | Grills an idea, or an existing repo, into `docs/brief.md` | Long Beard |
 | [design](skills/design/SKILL.md) | The way in: suggests which design skill to run next | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-brief](skills/design-brief/SKILL.md) | A studio's questions, in one message | Long Beard |
-| &nbsp;&nbsp;&nbsp;↳ [design-moodboard](skills/design-moodboard/SKILL.md) | Your board, or a search you mark like or no | Long Beard |
-| &nbsp;&nbsp;&nbsp;↳ [design-direction](skills/design-direction/SKILL.md) | First screens from your references; you pick a direction and variants of it | Long Beard |
-| &nbsp;&nbsp;&nbsp;↳ [design-identity](skills/design-identity/SKILL.md) | Type and colour, refined on the chosen screen | Long Beard |
-| &nbsp;&nbsp;&nbsp;↳ [design-prototype](skills/design-prototype/SKILL.md) | The key screens and their states, then `DESIGN.md` | Long Beard |
+| &nbsp;&nbsp;&nbsp;↳ [design-direction](skills/design-direction/SKILL.md) | Routes from your references, you pick or graft one; then every key page in that look | Long Beard |
+| &nbsp;&nbsp;&nbsp;↳ [design-identity](skills/design-identity/SKILL.md) | Type and colour, tuned across every page, then `DESIGN.md` | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-figma](skills/design-figma/SKILL.md) | Tokens, components and Ready screens in Figma | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-content](skills/design-content/SKILL.md) | Optional: copy and the picture list | Long Beard |
 | &nbsp;&nbsp;&nbsp;↳ [design-wordmark](skills/design-wordmark/SKILL.md) | Optional: a mark made from your type | Long Beard |

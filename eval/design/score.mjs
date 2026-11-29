@@ -96,7 +96,7 @@ const outcome = (r, hasFindings = (out) => out.trim().length > 0) => {
 // ------------------------------------------------------------------ the docs
 const brief = read("docs/design/design-brief.md");
 const pace = /^- pace:\s*quick/m.test(brief || "") ? "quick" : "full";
-const docs = ["docs/design/design-brief.md", "docs/design/design-moodboard.md", ...(firstRound ? [] : ["docs/design/design-direction.md", "docs/design/design-identity.md", "docs/design/design-identity.html", "DESIGN.md"])];
+const docs = ["docs/design/design-brief.md", ...(firstRound ? [] : ["docs/design/design-direction.md", "docs/design/design-pages.md", "docs/design/design-identity.md", "docs/design/design-identity.html", "DESIGN.md"])];
 const missing = docs.filter((d) => !existsSync(at(d)));
 check("docs", true, !missing.length, missing.length ? `missing: ${missing.join(", ")}` : `${docs.length} docs`);
 if (pace === "quick") {
@@ -211,7 +211,7 @@ if (design) {
     pairs.push(`${fg} on ${bg}${kind}`);
   }
   if (kept.length) check("DESIGN.md: liked colours kept under the level", false, false, `warned, not failed: ${kept.join("; ")}`);
-  const c = script("design-prototype", "contrast.mjs");
+  const c = script("design-identity", "contrast.mjs");
   if (!pairs.length) check("DESIGN.md: contrast pairs pass", true, false, "no contrast pair found on the colour tokens");
   else if (!c) notRun("DESIGN.md: contrast pairs pass", true, "no contrast.mjs to run");
   else {
@@ -224,7 +224,7 @@ if (design) {
     }
   }
   // The token block at the top is a copy of the tables: tokens.mjs --check exits 0 when they agree, 1 (with what differs, or "no front matter") when not, and 2 when the tables cannot be read.
-  const tk = script("design-prototype", "tokens.mjs") || script("design-check", "tokens.mjs");
+  const tk = script("design-identity", "tokens.mjs") || script("design-check", "tokens.mjs");
   if (!tk) notRun("DESIGN.md: token block agrees with its tables", true, "no tokens.mjs to run");
   else {
     const r = node(tk, [at("DESIGN.md"), "--check"]);
@@ -240,7 +240,7 @@ let walked = { why: "no prototype pages" };
 // ------------------------------------------------------------------ rendered: the chosen screen and the prototype
 // Rendering needs Chrome. --no-browser skips these on purpose; no Chrome, or a checker that crashed, is NOT RUN.
 const min = level === "AAA" ? ["--min", "7", "--large", "4.5"] : [];
-const sc = script("design-direction", "screen-contrast.mjs") || script("design-prototype", "screen-contrast.mjs");
+const sc = script("design-direction", "screen-contrast.mjs");
 // Runs a rendering check unless --no-browser (a skip, and nothing returned); the caller judges what it returns.
 const browser = (id, hard, run) => {
   if (noBrowser) return void check(id, hard, null, "--no-browser");
@@ -265,7 +265,7 @@ const protoPages = existsSync(protoDir) ? readdirSync(protoDir).filter((f) => f.
 if (!protoPages.length) check("prototype: pages", true, false, "no pages in .longbeard/design/prototype/");
 else {
   const start = ["home.html", "index.html"].find((f) => protoPages.includes(f)) || protoPages[0];
-  const linksScript = script("design-prototype", "links.mjs");
+  const linksScript = script("design-direction", "links.mjs");
   walked = { skip: true };
   const r = browser("prototype: links", true, () => (linksScript ? node(linksScript, [pathToFileURL(join(protoDir, start)).href, "--json"]) : { error: new Error("no links.mjs to run") }));
   if (r) {
@@ -514,7 +514,7 @@ if (otherArg && round.length) {
   const other = screensOf(otherArg);
   const sets = { a: round, b: other, plain: plainSet };
   const all = Object.values(sets).flat().filter((sc) => sc.png);
-  const measureScript = join(repo, "skills/design-moodboard/scripts/measure.mjs");
+  const measureScript = join(repo, "skills/design-direction/scripts/measure.mjs");
   const m = noBrowser ? null : spawnSync(process.execPath, [measureScript, ...all.map((sc) => sc.png)], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 600000 });
   let measured = [];
   try {

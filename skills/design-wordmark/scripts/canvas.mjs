@@ -8,7 +8,7 @@
 //
 //   node canvas.mjs .longbeard/design/direction/screens.json --board .longbeard/design/direction/board.md --shots .longbeard/design/direction/grid --out .longbeard/design/direction/canvas.html
 //
-// screens.json entries (the skill's step 3): n, base, moves [{ what, from, like }], state,
+// screens.json entries (the skill's step 5; a list, or { chosen, screens }): n, base, moves [{ what, from, like }], state,
 // kind ("concept", with idea: the concept it keeps, shown in place of "Base"),
 // failure, and optionally round (1 when left out), of (the screen it belongs to),
 // part (a part of that screen), fault (one line), shot
@@ -17,8 +17,8 @@
 // board.md cards give each reference's shot and like.
 //
 // Every design step shows on this page: the direction's rounds, the identity's
-// options (--title Identity, a row per choice), the prototype's pages
-// (--title Prototype, a row per width), the wordmark's marks. bundle.mjs makes it
+// options (--title Identity, a row per choice), the pages
+// (--title Pages, a row per width), the wordmark's marks. bundle.mjs makes it
 // one file to publish where the person cannot open this machine's files.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
@@ -51,6 +51,8 @@ if (!existsSync(screensArg)) {
 let screens;
 try {
   screens = JSON.parse(readFileSync(screensArg, "utf8"));
+  // Once a route is chosen the file is { chosen, screens: [...] }.
+  if (screens && !Array.isArray(screens) && Array.isArray(screens.screens)) screens = screens.screens;
 } catch (e) {
   console.error(`canvas: ${screensArg} could not be read: ${e.message}`);
   process.exit(1);
@@ -139,10 +141,9 @@ const strip = [...rows.entries()]
 // project the canvas is made in), this page's step marked, so a long run never loses its place.
 const STEPS = [
   ["Brief", "docs/design/design-brief.md", "What the first screen must do and feel, and who to stand apart from."],
-  ["Moodboard", "docs/design/design-moodboard.md", "Your references, and what you like in each and why."],
-  ["Direction", "docs/design/design-direction.md", "The look, decided on one first screen: concepts from your references, you pick one."],
-  ["Identity", "docs/design/design-identity.md", "The chosen screen's type and colours, refined and locked."],
-  ["Prototype", "DESIGN.md", "Every key page in that look, one per session; ends in DESIGN.md."],
+  ["Direction", "docs/design/design-direction.md", "Routes from your references, each carried to a few pages: you pick or graft one."],
+  ["Pages", "docs/design/design-pages.md", "Every key page in that look, one per session."],
+  ["Identity", "DESIGN.md", "Type and colour tuned across the pages; ends in DESIGN.md."],
   ["Figma", "", "Tokens, components and every screen as Ready frames."],
 ];
 const trail = STEPS.map(([name, doc, tip]) => {

@@ -2,7 +2,7 @@
 
 Read by `design-direction`, step 2. Each reference the screens are built from is a finished design: its sizes, spacing, type and colours were chosen together and work together. Reading it is understanding that system well enough to rebuild it at screen size, and measuring it so the rebuild can be checked. Nothing here is a choice.
 
-Write `.longbeard/design/direction/library.json`, one reading per reference (the lead and every like):
+Write `.longbeard/design/direction/library.json`, one reading per reference (every like):
 
 ```
 {
@@ -36,7 +36,7 @@ Write `.longbeard/design/direction/library.json`, one reading per reference (the
 **A reference that is only a picture** (a shot, a poster, a presentation frame): read it yourself, at full size: the layout as shares of the screen, the type sizes at 1440 wide, the colours, how much is empty. Its reading says `by: eye`. Scripts guess at pictures; your eye is the better reader, and gets better with every model. For a number you cannot read (a size on a busy shot, the exact ground), measure it:
 
 ```
-node <skill>/scripts/measure.mjs .longbeard/design/moodboard/refs/<name>.jpg --lines
+node <skill>/scripts/measure.mjs .longbeard/design/direction/refs/<name>.jpg --lines
 ```
 
 It reads inside a presentation frame, and gives the ground, the `ink`, the palette (`common`, `loud`), how much is `empty` and how much is `pictures`, and the type: the display line's `px1440`, `weight`, `case`, `box`, the body size, the `scale`, the headline's words and lines, the text `blocks`. `--lines` lists every line it read, with its box: that is the layout's measurements. Sizes are given as px at 1440 wide, which is the size to build at.
