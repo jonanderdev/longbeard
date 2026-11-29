@@ -731,7 +731,7 @@ function generateRouter(items, manifest = curated(), shape = "full") {
     : "";
   // A shape says its own two paragraphs: the whole pipeline's name stages and skills it may not have.
   const notes = shapeDef(manifest, shape)?.notes ?? [
-    "Each stage offers the next; start it on yes. A skill you can't load: they type /<name>. No UI: skip Design. A graphic ends at Figma. A feature with a brief: Plan; new terms: grill-with-docs.",
+    "Each stage offers the next; start it on yes. A skill not listed: read its SKILL.md in .agents/skills/. No UI: skip Design. A graphic ends at Figma. A feature with a brief: Plan; new terms: grill-with-docs.",
     "UI tickets link their Ready Figma frame. UI work follows DESIGN.md and that frame; a mismatch is a bug. A look or pages to try: design, never prototype.",
   ];
   return `# Long Beard
@@ -764,7 +764,7 @@ function pointerWrites(flags, agents) {
     const dirs = [...new Set(agents.map((agent) => agentDir(agent, true)))];
     return [join(home, "AGENTS.md"), join(home, "beard-lock.json"), ...dirs];
   }
-  return ["AGENTS.md", "beard-lock.json"];
+  return ["AGENTS.md", "CLAUDE.md", "beard-lock.json"];
 }
 
 function classify(skills, agents, flags) {
@@ -852,6 +852,17 @@ function writePointers(flags, skills) {
     return;
   }
   upsertBlock(join(process.cwd(), "AGENTS.md"), text);
+  importAgents(join(process.cwd(), "CLAUDE.md"));
+}
+
+// Claude Code reads CLAUDE.md, and a cloud session that opens above the
+// project reads only that, so CLAUDE.md must pull in AGENTS.md.
+function importAgents(file) {
+  const line = "@AGENTS.md";
+  if (!existsSync(file)) return writeFileSync(file, `${line}\n`);
+  const current = readFileSync(file, "utf8");
+  if (current.split("\n").some((l) => l.trim() === line)) return;
+  writeFileSync(file, `${line}\n\n${current}`);
 }
 
 function requireProject(flags) {

@@ -78,7 +78,7 @@
         ]
       },
       "notes": [
-        "Each stage offers the next; start it on yes. A skill you can't load: they type /<name>. Nothing here builds code: design-check runs on Figma frames and the design docs, and checking built UI needs the build stage.",
+        "Each stage offers the next; start it on yes. A skill not listed: read its SKILL.md in .agents/skills/. Nothing here builds code: design-check runs on Figma frames and the design docs, and checking built UI needs the build stage.",
         "UI work follows DESIGN.md and its Ready Figma frames; a mismatch is a bug."
       ]
     }
