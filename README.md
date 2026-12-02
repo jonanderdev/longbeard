@@ -130,6 +130,8 @@ npm install --save-dev @jonandev/longbeard@latest
 npx longbeard update
 ```
 
+An agent loads its skills and the `AGENTS.md` block when a session starts. Commit and merge the update, then start a new session: one already open, a cloud thread included, keeps working from the old ones.
+
 ## Skip or add
 
 Skip one:

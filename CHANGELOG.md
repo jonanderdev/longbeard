@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **`init` and `update` say to start a new session.** An agent loads skills and the `AGENTS.md` block only when a session starts, so a session left open, a cloud thread included, keeps the old ones after an update. The README says it too.
+
 ## 0.18.0 — 2026-11-29
 
 - **Improve what's built.** Ask to improve the design and `design` captures your built pages, then lists three to five places furthest from your references and `DESIGN.md` (a page still stock, a part that drifted, a detail never drawn in your look), each with its shot. You pick one, and it redraws only that. It never judges by its own taste, and it asks for references when there are none. A new direction, or new references, starts the concepts again from your built pages, even when `DESIGN.md` exists.
