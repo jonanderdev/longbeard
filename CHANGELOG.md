@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.18.1 — 2026-12-02
 
 - **`init` and `update` say to start a new session.** An agent loads skills and the `AGENTS.md` block only when a session starts, so a session left open, a cloud thread included, keeps the old ones after an update. The README says it too.
+
+If you already ran `init`: `npm install -D @jonandev/longbeard@latest`, then `npx longbeard update`. Merge it, then start new sessions or cloud threads.
 
 ## 0.18.0 — 2026-11-29
 
