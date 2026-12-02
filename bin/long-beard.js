@@ -916,9 +916,12 @@ async function init(flags) {
     green("Done."),
     `${classified.missing.length} installed, ${classified.theirs.length + classified.ours.length + classified.edited.length} already there.`,
     flags.global ? "Skills are available in every project on this machine. A copy of the note is in ~/.longbeard/AGENTS.md." : "Wrote the AGENTS.md block and beard-lock.json.",
+    ...(flags.global ? [] : [RESTART]),
     ...(flags.shape === "full" ? [] : [`${curated().shapes[flags.shape].label}. Connect Figma in your agent to keep the design there; without it, the code is the design. npx longbeard init --full adds the rest.`]),
   ]);
 }
+
+const RESTART = "Agents load skills and AGENTS.md when a session starts: commit and merge this, then start a new session. One already open keeps the old ones.";
 
 async function update(flags) {
   requireProject(flags);
@@ -999,6 +1002,7 @@ async function update(flags) {
     `${classified.missing.length} installed, ${copied + theirs.length} refreshed, ${drop.length} retired, ${held} left as they are.`,
     `This is Long Beard ${here}. Run npm install -D @jonandev/longbeard@latest first if a newer one is out.`,
     flags.global ? "Rewrote ~/.longbeard/AGENTS.md." : "Rewrote the AGENTS.md block.",
+    ...(flags.global ? [] : [RESTART]),
   ]);
 }
 
