@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **A cleaner Figma file.** `design-figma` makes the Cover a small card (the mark or wordmark, the name, at most one quiet line) and puts the identity board on its own Identity page. The board reads in groups (primary type, secondary type, colours), swatches lose dark borders (a soft shadow or light grey hairline at most), each label reads on its swatch in every theme, and every text box is read back so nothing is clipped.
+
 ## 0.18.1 — 2026-12-02
 
 - **`init` and `update` say to start a new session.** An agent loads skills and the `AGENTS.md` block only when a session starts, so a session left open, a cloud thread included, keeps the old ones after an update. The README says it too.

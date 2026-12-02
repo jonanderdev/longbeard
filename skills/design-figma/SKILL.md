@@ -2,7 +2,7 @@
 name: design-figma
 description: >
   Optional: use when they keep the design in Figma and ask for it there, or
-  for its frames or components. Tokens, the identity board, components and each approved screen
+  for its frames or components. Tokens, a small cover, the identity board, components and each approved screen
   and state, marked Ready on approval. Runs once DESIGN.md exists, or for a
   feature's screens.
 ---
@@ -29,8 +29,8 @@ Open the approved concept pages (`docs/design/concepts/`) beside every screen yo
 - **Our tokens, not a kit.** Variables and styles come from `DESIGN.md`. New files can come with community kits attached; their steps say to reuse them. Do not: search the file only, and build what is missing from `DESIGN.md`. Read its tables or the token block at the top (the same tokens, written from the tables); if they differ, the tables win and `design-check` docs mode reports it.
 - **Build, do not capture.** Compose screens from tokens and components. Never run `generate_figma_design` on the pages. For pictures, create the image frames, then `upload_assets` the pages's own files.
 - **Themes are modes.** One colour collection, a mode per theme; each screen built once. If Figma refuses the modes, stop and ask.
-- **Pages:** Cover, Foundations, Components, one `Screens — <flow>` per flow in the brief, `Explorations` for anything kept for later.
-- **Order:** tokens and styles → the Cover board → only the components the approved screens need → those screens → their states. A page asked for after the direction is composed here directly from the components and `DESIGN.md`, with no concept page first, and checked and approved the same way. The library grows with features.
+- **Pages:** Cover, Identity, Components, one `Screens — <flow>` per flow in the brief, `Explorations` for anything kept for later.
+- **Order:** tokens and styles → the Cover → the identity board → only the components the approved screens need → those screens → their states. A page asked for after the direction is composed here directly from the components and `DESIGN.md`, with no concept page first, and checked and approved the same way. The library grows with features.
 - **States:** a frame for each of empty, loading and error a person can reach, beside the default. One nobody can reach gets no frame: add it, with the reason, under Decisions in `DESIGN.md`.
 - **Names:** `<screen> — <state>`; `<screen> · <device> — <state>` when the layout differs by device. Never the theme.
 - **Components have their states:** focus and pressed for every control, before a screen uses it.
@@ -42,11 +42,18 @@ Open the approved concept pages (`docs/design/concepts/`) beside every screen yo
 - **Check each screen** with `design-check` frame mode, passing the pages shot. Fix its hard findings.
 - **Ready:** on their yes to a frame, add `— Ready` to its name. Tickets link Ready frames.
 
-## The Cover: the identity board
+## The Cover
 
-Rebuild `docs/design/design-identity.html` on one frame, `Identity`, on the Cover page: the same board they approved, now bound to the variables and styles. Primary and secondary type at size with their names; every colour as a squircle swatch with its token name and value, for each theme. Add the wordmark if `design-wordmark` made one.
+A small card, like a file thumbnail: the wordmark or mark beside the name, and at most one quiet line under them. One auto-layout frame on the ground colour, bound to variables. Nothing else: no type specimens, no swatches.
 
-- Every fill, text and radius bound to a variable or style, so the board changes when the tokens do.
+## The identity board
+
+Rebuild `docs/design/design-identity.html` on one frame, `Identity`, on the Identity page (never the Cover): the same board they approved, now bound to the variables and styles. Read top to bottom in clear groups: primary type at size with its name, secondary type the same, then the colours. Each colour is a squircle swatch with its token name and value, for each theme. Add the wordmark if `design-wordmark` made one.
+
+- **Swatches carry no dark stroke.** The colour is the edge. If a light swatch melts into the ground, give it a soft bottom shadow or a hairline in a light grey, never black or the ink.
+- **Labels read on their swatch.** Bind each label to ink or ground, whichever contrasts with that swatch, so a dark swatch keeps light text in every theme.
+- **Nothing clipped.** Every text box hugs its content (auto width, or fixed width with hug height); read each back and check no frame cuts it. Leave room: groups breathe, the board is never packed to its edge.
+- Every fill, text and radius bound to a variable or style, so the board changes when the tokens do. A face Figma lacks gets a stand-in, noted on the board.
 - Real copy: the name and one line in the voice. No reference's name or picture.
 - Screenshot it, read the text back, and show it. A no is a change to `DESIGN.md` first, then the board again. It is not marked Ready: it is not a screen.
 
