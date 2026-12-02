@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **The same clean Figma file for every product.** `design-figma` always makes the same pages: Cover, Identity, Components, one Screens page per flow, Explorations, and Foundations only when it shows what variables cannot (text sizes per device, spacing, grids, their exceptions). The Cover is the project's share image, or else a small card with the mark and name. The identity board has one fixed layout, the same as the HTML board you approved (primary type, secondary type, a row of square colour cards per theme), so it looks right whatever the faces and colours. Swatches lose dark borders, each label reads on its swatch in every theme, and every text box is read back so nothing is clipped.
+- **The same clean Figma file for every product.** `design-figma` always makes the same pages: Cover, Identity, Components, one Screens page per flow, Explorations, and Foundations only when it shows what variables cannot (text sizes per device, spacing, grids, their exceptions). The Cover is the project's share image, or else a small card with the mark and name. The identity board, in HTML and in Figma, is one fixed bento for every product: primary type paired with a line in both faces, secondary type, up to two of the product's own pictures (a sticker, the main image) beside them, then square colour cards, so it looks right whatever the faces and colours. Type cards show the face's name, all cards share one height, and without pictures the type cards run full width. Swatches lose dark borders, each label reads on its swatch in every theme, and every text box is read back so nothing is clipped.
 
 ## 0.18.1 — 2026-12-02
 

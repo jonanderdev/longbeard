@@ -54,14 +54,14 @@ The project's share image (the card a shared link shows), placed whole, if it ha
 
 ## The identity board
 
-One frame, `Identity`, on the Identity page, rebuilt from `docs/design/design-identity.html` and bound to the variables and styles. Every product gets the same layout, so only its faces and colours change it:
+One frame, `Identity`, on the Identity page, rebuilt from `docs/design/design-identity.html` and bound to the variables and styles. Every product gets the same bento, so only its faces, colours and pictures change it:
 
-- **Frame:** 1440 wide on the ground colour, content 1120 wide and centred, auto layout, sections 72 apart.
-- **Header:** the name on the left, `Identity` on the right, a hairline under them.
-- **Each section** starts with a label row: what it is and the face or theme on the left (`Primary type · <face>`), its role on the right, in the muted colour.
-- **Primary type:** the name set large in the display face, as the identity sets it (weight, case, tracking).
-- **Secondary type:** the face's name set large on the left; on the right, the alphabet and figures, and under them one line in the voice.
-- **Colour:** one row per theme (`Colour · Light`, `Colour · Dark`), equal square cards in each, at most six to a row (more wrap). Each card is an auto-layout frame with even padding: its name top left, its value and token at the bottom, labels in ink or ground, whichever reads on that colour, so a dark card keeps light text in every theme. The card's corner is the board's own (about a quarter of the card's width, squircle), never the product's radius, so a label never sits on the curve.
+- **Frame:** 1440 wide on the ground colour, content 1120 wide and centred, auto layout. A header first: the name on the left, `Identity` on the right, a hairline under them.
+- **Cards:** a 12-column grid, 16 apart; every bento card the same height, with the same radius, padding and soft shadow, each starting with a label row (what it is and the face on the left, its role on the right, muted).
+- **Row 1:** primary type (8 columns): the face's name set large, never the product's name, and beside it the line in the voice with one word in the secondary face, so the pair is seen together. Then the first picture (4 columns).
+- **Row 2:** the second picture (4 columns), then secondary type (8 columns): its name set large, and the alphabet and figures.
+- **Pictures** are the product's own and approved (a sticker, the main image), at most two, each on a neutral card with a short caption. A row without one gives its type card the full width; never a stand-in, never a reference.
+- **Colour:** a label row, then one row per theme of square cards, six columns wide whatever the count (more wrap). Each card is an auto-layout frame with even padding: its name top left, its value and token stacked at the bottom, labels in ink or ground, whichever reads on that colour, so a dark card keeps light text in every theme. The card's corner is the board's own (about a fifth of the card's width, squircle), never the product's radius.
 - **Swatches carry no stroke.** The colour is the edge. A soft drop shadow lifts a card that melts into the ground; a light grey hairline at most, never black or the ink.
 - **Nothing clipped.** Every text box, and every frame holding text, hugs its content (auto width, or fixed width with hug height), never a fixed height; read each back and check no frame cuts it.
 - Add the wordmark to the header if `design-wordmark` made one. A face Figma lacks gets a stand-in, noted under its label.
