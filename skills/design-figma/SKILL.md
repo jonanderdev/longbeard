@@ -31,7 +31,8 @@ Open the approved concept pages (`docs/design/concepts/`) beside every screen yo
 - **Themes are modes.** One colour collection, a mode per theme; each screen built once. If Figma refuses the modes, stop and ask.
 - **The same pages in every file, in this order, and no others:**
   - `Cover`: the file's thumbnail (below).
-  - `Identity`: the identity board (below). The tokens themselves live as variables and styles, so there is no separate Foundations page.
+  - `Identity`: the identity board (below).
+  - `Foundations`, only when it shows what variables cannot: text styles at each device size side by side, the spacing scale, grids, and the exceptions to them. Never a page that repeats the variables.
   - `Components`: only what the screens use, each with its states.
   - `Screens — <flow>`: one per flow in the brief.
   - `Explorations`: anything kept for later.
@@ -60,7 +61,7 @@ One frame, `Identity`, on the Identity page, rebuilt from `docs/design/design-id
 - **Each section** starts with a label row: what it is and the face or theme on the left (`Primary type · <face>`), its role on the right, in the muted colour.
 - **Primary type:** the name set large in the display face, as the identity sets it (weight, case, tracking).
 - **Secondary type:** the face's name set large on the left; on the right, the alphabet and figures, and under them one line in the voice.
-- **Colour:** one row per theme (`Colour · Light`, `Colour · Dark`), equal cards in each, at most six to a row (more wrap). Each card: its name top left, its value and token bottom left and right, labels in ink or ground, whichever reads on that colour, so a dark card keeps light text in every theme. The card's corner follows the radius tokens.
+- **Colour:** one row per theme (`Colour · Light`, `Colour · Dark`), equal cards in each, at most six to a row (more wrap). Each card: its name top left, its value and token bottom left and right, labels in ink or ground, whichever reads on that colour, so a dark card keeps light text in every theme. The card's corner is the board's own (about a quarter of the card's width, squircle), never the product's radius, so a label never sits on the curve.
 - **Swatches carry no stroke.** The colour is the edge. A soft drop shadow lifts a card that melts into the ground; a light grey hairline at most, never black or the ink.
 - **Nothing clipped.** Every text box hugs its content (auto width, or fixed width with hug height); read each back and check no frame cuts it.
 - Add the wordmark to the header if `design-wordmark` made one. A face Figma lacks gets a stand-in, noted under its label.
