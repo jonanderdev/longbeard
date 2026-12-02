@@ -63,7 +63,7 @@ One frame, `Identity`, on the Identity page, rebuilt from `docs/design/design-id
 - **Secondary type:** the face's name set large on the left; on the right, the alphabet and figures, and under them one line in the voice.
 - **Colour:** one row per theme (`Colour · Light`, `Colour · Dark`), equal square cards in each, at most six to a row (more wrap). Each card is an auto-layout frame with even padding: its name top left, its value and token at the bottom, labels in ink or ground, whichever reads on that colour, so a dark card keeps light text in every theme. The card's corner is the board's own (about a quarter of the card's width, squircle), never the product's radius, so a label never sits on the curve.
 - **Swatches carry no stroke.** The colour is the edge. A soft drop shadow lifts a card that melts into the ground; a light grey hairline at most, never black or the ink.
-- **Nothing clipped.** Every text box hugs its content (auto width, or fixed width with hug height); read each back and check no frame cuts it.
+- **Nothing clipped.** Every text box, and every frame holding text, hugs its content (auto width, or fixed width with hug height), never a fixed height; read each back and check no frame cuts it.
 - Add the wordmark to the header if `design-wordmark` made one. A face Figma lacks gets a stand-in, noted under its label.
 - Real copy: the name and one line in the voice. No reference's name or picture.
 - Screenshot it, read the text back, and show it. A no is a change to `DESIGN.md` first, then the board again. It is not marked Ready: it is not a screen.
