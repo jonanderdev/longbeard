@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **A cleaner Figma file.** `design-figma` makes the Cover a small card (the mark or wordmark, the name, at most one quiet line) and puts the identity board on its own Identity page. The board reads in groups (primary type, secondary type, colours), swatches lose dark borders (a soft shadow or light grey hairline at most), each label reads on its swatch in every theme, and every text box is read back so nothing is clipped.
+- **The same clean Figma file for every product.** `design-figma` always makes the same pages: Cover, Identity, Components, one Screens page per flow, Explorations (no Foundations page: the tokens live as variables and styles). The Cover is the project's share image, or else a small card with the mark and name. The identity board has one fixed layout, the same as the HTML board you approved (primary type, secondary type, a row of colour cards per theme), so it looks right whatever the faces and colours. Swatches lose dark borders, each label reads on its swatch in every theme, and every text box is read back so nothing is clipped.
 
 ## 0.18.1 — 2026-12-02
 
