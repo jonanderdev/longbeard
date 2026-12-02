@@ -2,7 +2,7 @@
 name: design-figma
 description: >
   Optional: use when they keep the design in Figma and ask for it there, or
-  for its frames or components. Tokens, the identity board, components and each approved screen
+  for its frames or components. Tokens, the cover, the identity board, components and each approved screen
   and state, marked Ready on approval. Runs once DESIGN.md exists, or for a
   feature's screens.
 ---
@@ -29,8 +29,14 @@ Open the approved concept pages (`docs/design/concepts/`) beside every screen yo
 - **Our tokens, not a kit.** Variables and styles come from `DESIGN.md`. New files can come with community kits attached; their steps say to reuse them. Do not: search the file only, and build what is missing from `DESIGN.md`. Read its tables or the token block at the top (the same tokens, written from the tables); if they differ, the tables win and `design-check` docs mode reports it.
 - **Build, do not capture.** Compose screens from tokens and components. Never run `generate_figma_design` on the pages. For pictures, create the image frames, then `upload_assets` the pages's own files.
 - **Themes are modes.** One colour collection, a mode per theme; each screen built once. If Figma refuses the modes, stop and ask.
-- **Pages:** Cover, Foundations, Components, one `Screens — <flow>` per flow in the brief, `Explorations` for anything kept for later.
-- **Order:** tokens and styles → the Cover board → only the components the approved screens need → those screens → their states. A page asked for after the direction is composed here directly from the components and `DESIGN.md`, with no concept page first, and checked and approved the same way. The library grows with features.
+- **The same pages in every file, in this order, and no others:**
+  - `Cover`: the file's thumbnail (below).
+  - `Identity`: the identity board (below).
+  - `Foundations`, only when it shows what variables cannot: text styles at each device size side by side, the spacing scale, grids, and the exceptions to them. Never a page that repeats the variables.
+  - `Components`: only what the screens use, each with its states.
+  - `Screens — <flow>`: one per flow in the brief.
+  - `Explorations`: anything kept for later.
+- **Order:** tokens and styles → the Cover → the identity board → only the components the approved screens need → those screens → their states. A page asked for after the direction is composed here directly from the components and `DESIGN.md`, with no concept page first, and checked and approved the same way. The library grows with features.
 - **States:** a frame for each of empty, loading and error a person can reach, beside the default. One nobody can reach gets no frame: add it, with the reason, under Decisions in `DESIGN.md`.
 - **Names:** `<screen> — <state>`; `<screen> · <device> — <state>` when the layout differs by device. Never the theme.
 - **Components have their states:** focus and pressed for every control, before a screen uses it.
@@ -42,11 +48,23 @@ Open the approved concept pages (`docs/design/concepts/`) beside every screen yo
 - **Check each screen** with `design-check` frame mode, passing the pages shot. Fix its hard findings.
 - **Ready:** on their yes to a frame, add `— Ready` to its name. Tickets link Ready frames.
 
-## The Cover: the identity board
+## The Cover
 
-Rebuild `docs/design/design-identity.html` on one frame, `Identity`, on the Cover page: the same board they approved, now bound to the variables and styles. Primary and secondary type at size with their names; every colour as a squircle swatch with its token name and value, for each theme. Add the wordmark if `design-wordmark` made one.
+The project's share image (the card a shared link shows), placed whole, if it has one: it already stands for the product. If not, a small card: the wordmark or mark beside the name, and at most one quiet line under them, on the ground colour. Nothing else: no type specimens, no swatches. Set it as the file's thumbnail.
 
-- Every fill, text and radius bound to a variable or style, so the board changes when the tokens do.
+## The identity board
+
+One frame, `Identity`, on the Identity page, rebuilt from `docs/design/design-identity.html` and bound to the variables and styles. Every product gets the same bento, so only its faces, colours and pictures change it:
+
+- **Frame:** 1440 wide on the ground colour, content 1120 wide and centred, auto layout. A header first: the name on the left, `Identity` on the right, a hairline under them.
+- **Cards:** a 12-column grid, 16 apart; every bento card the same height, with the same radius, padding and soft shadow, each starting with a label row (what it is and the face on the left, its role on the right, muted).
+- **Row 1:** primary type (8 columns): the face's name set large, never the product's name, and beside it the line in the voice with one word in the secondary face, so the pair is seen together. Then the first picture (4 columns).
+- **Row 2:** the second picture (4 columns), then secondary type (8 columns): its name set large, and the alphabet and figures.
+- **Pictures** are the product's own and approved (a sticker, the main image), at most two, each on a card filled with one of the palette's own neutrals (bound to its variable, never a new colour) and a short caption. A row without one gives its type card the full width; never a stand-in, never a reference.
+- **Colour:** a label row, then one row per theme of square cards, six columns wide whatever the count (more wrap). Each card is an auto-layout frame with even padding: its name top left, its value and token stacked at the bottom, labels in ink or ground, whichever reads on that colour, so a dark card keeps light text in every theme. The card's corner is the board's own (about a fifth of the card's width, squircle), never the product's radius.
+- **Swatches carry no stroke.** The colour is the edge. A soft drop shadow lifts a card that melts into the ground; a light grey hairline at most, never black or the ink.
+- **Nothing clipped.** Every text box, and every frame holding text, hugs its content (auto width, or fixed width with hug height), never a fixed height; read each back and check no frame cuts it.
+- Add the wordmark to the header if `design-wordmark` made one. A face Figma lacks gets a stand-in, noted under its label.
 - Real copy: the name and one line in the voice. No reference's name or picture.
 - Screenshot it, read the text back, and show it. A no is a change to `DESIGN.md` first, then the board again. It is not marked Ready: it is not a screen.
 

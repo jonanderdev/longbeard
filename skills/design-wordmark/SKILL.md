@@ -55,7 +55,7 @@ On their pick, two or three variations of it (spacing, weight, the device's size
   docs/design/wordmark.svg — <what it does, in one line>. Smallest size: <px>. On: <grounds>.
   ```
 
-- Add it to `docs/design/design-identity.html` (the header), to the pages in place of the plain name, and to the Figma Cover if `design-figma` has run.
+- Add it to `docs/design/design-identity.html` (the header), to the pages in place of the plain name, and to the Figma Cover and identity board if `design-figma` has run.
 
 ## Do not
 

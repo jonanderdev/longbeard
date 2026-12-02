@@ -30,7 +30,7 @@ One round of nearby choices on what they picked, then the board.
 
 ## 2. The board
 
-Copy [identity-board.html](references/identity-board.html) to `docs/design/design-identity.html`, fill its `IDENTITY` block (the real name, one line in the voice, the faces, the colours with roles), render it and check every face loaded and nothing is clipped. Show it beside the pages in the new look.
+Copy [identity-board.html](references/identity-board.html) to `docs/design/design-identity.html`, fill its `IDENTITY` block (the real name, one line in the voice with a word in the other face, the faces, the colours with roles, and up to two of the product's own approved pictures, such as a sticker or the main image, if it has any; never a stand-in or a reference), render it and check every face loaded and nothing is clipped. Show it beside the pages in the new look.
 
 > Is this us?
 
