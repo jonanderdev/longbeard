@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="logo.png" alt="Long Beard" width="350">
+  <img src="logo.svg" alt="Long Beard" width="138" height="288">
   <h1>Long Beard</h1>
   <p><strong>Designs from your references, not the model's defaults. Codes like a Senior Engineer.</strong></p>
 </div>
